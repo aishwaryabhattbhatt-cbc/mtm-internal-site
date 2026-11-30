@@ -1,5 +1,12 @@
 const years = Array.from({ length: 23 }, (_, index) => 2009 + index)
 const colors = ["#1659f3", "#8252bd", "#bd5b37", "#39795a", "#aa456f", "#397687"]
+const filterIcons = {
+  bag: '<rect x="4" y="5" width="16" height="16" rx="2" /><path d="m4 5 2-3h12l2 3M8 9a4 4 0 0 0 8 0" />',
+  globe: '<circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />',
+  devices: '<rect x="3" y="4" width="13" height="10" rx="1" /><path d="M7 20h5m-2.5-6v6m7-12h5v12h-5z" />',
+}
+const marketDashes = { National: [], Anglophone: [1, 6], Francophone: [10, 4, 1, 4] }
+const forecastStart = years.indexOf(2026)
 const chartCanvas = document.querySelector("#forecast-chart")
 const chartError = document.querySelector("#chart-error")
 const emptyPrompt = document.querySelector("#empty-prompt")
@@ -14,18 +21,44 @@ const chartDisplayButton = document.querySelector("#chart-display-button")
 const chartDisplayPanel = document.querySelector("#chart-display-panel")
 const chartToolbar = document.querySelector(".chart-toolbar")
 const chartScroll = document.querySelector(".chart-scroll")
+const valueLabelSize = document.querySelector("#value-label-size")
+const valueLabelSizeOutput = document.querySelector("#value-label-size-output")
 const filterChipList = document.querySelector("#filter-chip-list")
 let toastTimer
 let forecastChart
 
 const analysisPanel = document.querySelector(".analysis-panel")
 const filterPanel = document.querySelector("#filter-panel")
-const filterHeading = document.querySelector("#filters-heading")
 const filterToggleButton = document.querySelector("#filter-toggle-button")
+const filterPanelContent = document.querySelector("#filter-panel-content")
+const filtersTab = document.querySelector("#filters-tab")
+const settingsTabs = [filtersTab, chartDisplayButton]
+
+function selectSettingsTab(selectedTab) {
+  settingsTabs.forEach((tab) => {
+    const selected = tab === selectedTab
+    tab.setAttribute("aria-selected", String(selected))
+    tab.tabIndex = selected ? 0 : -1
+    document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected
+  })
+}
+
+settingsTabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => selectSettingsTab(tab))
+  tab.addEventListener("keydown", (event) => {
+    let nextIndex
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") nextIndex = 1 - index
+    else if (event.key === "Home") nextIndex = 0
+    else if (event.key === "End") nextIndex = settingsTabs.length - 1
+    else return
+    event.preventDefault()
+    selectSettingsTab(settingsTabs[nextIndex])
+    settingsTabs[nextIndex].focus()
+  })
+})
 
 function setFiltersVisible(visible) {
-  filterPanel.hidden = !visible
-  filterHeading.hidden = !visible
+  filterPanelContent.hidden = !visible
   analysisPanel.classList.toggle("filters-hidden", !visible)
   filterToggleButton.setAttribute("aria-expanded", String(visible))
   const label = visible ? "Hide filters" : "Show filters"
@@ -51,11 +84,13 @@ function sampleValue(seriesIndex, yearIndex, name) {
 }
 
 function selectedSeries() {
-  return selectedValues("technology").map((technology, index) => ({
+  return selectedValues("technology").flatMap((technology, index) => selectedValues("market").map((market) => ({
     technology,
+    market,
+    dash: marketDashes[market],
     color: colors[index % colors.length],
-    values: years.map((_, yearIndex) => sampleValue(index, yearIndex, technology)),
-  }))
+    values: years.map((_, yearIndex) => sampleValue(index, yearIndex, market === "National" ? technology : `${technology} ${market}`)),
+  })))
 }
 
 const forecastPeriodPlugin = {
@@ -98,7 +133,7 @@ const pointValuesPlugin = {
     if (mode === "none") return
     const { ctx } = chart
     ctx.save()
-    ctx.font = "500 14px Roboto, Arial, sans-serif"
+    ctx.font = `500 ${valueLabelSize.value}px Roboto, Arial, sans-serif`
     ctx.textAlign = "center"
     ctx.textBaseline = "bottom"
     ctx.strokeStyle = "#fff"
@@ -136,27 +171,25 @@ function renderChart(series) {
 
   const pointStyle = selectedValues("point-shape")[0]
   const datasets = series.map((item) => ({
-    label: item.technology,
+    label: `${item.technology} · ${item.market}`,
     data: item.values,
     borderColor: item.color,
     backgroundColor: item.color,
-    borderWidth: 2.5,
+    borderWidth: 2,
+    borderDash: item.dash,
     borderCapStyle: "round",
     borderJoinStyle: "round",
     tension: 0.28,
     fill: false,
     pointRadius: 5,
     pointStyle,
-    pointBackgroundColor: item.color,
-    pointBorderColor: "#fff",
+    pointBackgroundColor: years.map((_, index) => index >= forecastStart ? "#fff" : item.color),
+    pointBorderColor: years.map((_, index) => index >= forecastStart ? item.color : "#fff"),
     pointBorderWidth: 1.5,
     pointHoverRadius: 7,
     pointHoverBackgroundColor: "#fff",
     pointHoverBorderColor: item.color,
     pointHoverBorderWidth: 2,
-    segment: {
-      borderDash: (context) => context.p0DataIndex >= years.indexOf(2026) ? [5, 4] : [],
-    },
   }))
 
   if (!forecastChart) {
@@ -170,7 +203,7 @@ function renderChart(series) {
         responsive: true,
         maintainAspectRatio: false,
         animation: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? false : { duration: 250 },
-        layout: { padding: { top: 28, right: 12, bottom: 4, left: 0 } },
+        layout: { padding: { top: Number(valueLabelSize.value) + 14, right: 12, bottom: 4, left: 0 } },
         interaction: { mode: "index", intersect: false },
         plugins: {
           legend: { display: false },
@@ -216,15 +249,24 @@ function renderChart(series) {
 
   forecastChart.data.labels = years
   forecastChart.data.datasets = datasets
+  forecastChart.options.layout.padding.top = Number(valueLabelSize.value) + 14
   forecastChart.update("none")
 }
 
 function renderLegend(series) {
-  legend.innerHTML = series.map((item) => `
+  const technologies = [...new Map(series.map((item) => [item.technology, item])).values()]
+  const markets = [...new Map(series.map((item) => [item.market, item])).values()]
+  const pointSymbol = document.querySelector('input[name="point-shape"]:checked + span svg').innerHTML
+  const key = (name, color, dash) => `
     <span class="legend-item">
-      <svg class="legend-line" viewBox="0 0 24 8" style="--series-color:${item.color}" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" /></svg>
-      <span class="legend-name">${item.technology}</span>
-    </span>`).join("")
+      ${dash === undefined
+        ? `<svg class="legend-marker" viewBox="4 4 16 16" style="--series-color:${color}" aria-hidden="true">${pointSymbol}</svg>`
+        : `<svg class="legend-line" viewBox="0 0 24 8" style="--series-color:${color}" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" stroke-dasharray="${dash.join(" ")}" /></svg>`}
+      <span class="legend-name">${name}</span>
+    </span>`
+  legend.innerHTML = series.length ? `
+    <span class="legend-group" role="group" aria-label="Market line styles"><span class="filter-category-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${filterIcons.globe}</svg></span><span class="legend-keys">${markets.map((item) => key(item.market, "var(--color-text-muted)", item.dash)).join("")}</span></span>
+    <span class="legend-group" role="group" aria-label="Technology colors"><span class="filter-category-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${filterIcons.devices}</svg></span><span class="legend-keys">${technologies.map((item) => key(item.technology, item.color)).join("")}</span></span>` : ""
 }
 
 function renderFilterChips() {
@@ -235,11 +277,6 @@ function renderFilterChips() {
     ...selectedValues("technology").map((value) => ({ type: "technology", label: "Technology", icon: "devices", value })),
   ]
 
-  const icons = {
-    bag: '<rect x="4" y="5" width="16" height="16" rx="2" /><path d="m4 5 2-3h12l2 3M8 9a4 4 0 0 0 8 0" />',
-    globe: '<circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />',
-    devices: '<rect x="3" y="4" width="13" height="10" rx="1" /><path d="M7 20h5m-2.5-6v6m7-12h5v12h-5z" />',
-  }
   selections.forEach(({ type, label, icon, value }) => {
     const chip = document.createElement("span")
     chip.className = `filter-chip ${type}`
@@ -247,7 +284,7 @@ function renderFilterChips() {
     category.className = "filter-category-icon"
     category.setAttribute("role", "img")
     category.setAttribute("aria-label", label)
-    category.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[icon]}</svg>`
+    category.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${filterIcons[icon]}</svg>`
     const name = document.createElement("span")
     name.textContent = value
     chip.append(category, name)
@@ -297,7 +334,7 @@ filterChipList.addEventListener("click", (event) => {
   if (input) {
     input.checked = false
     render()
-    if (filterPanel.hidden) filterToggleButton.focus()
+    if (filterPanel.hidden || filterPanelContent.hidden) filterToggleButton.focus()
     else input.focus()
   }
 })
@@ -306,11 +343,12 @@ exportButton.addEventListener("click", () => {
   const markets = selectedValues("market")
   const series = selectedSeries()
   const rows = [
-    ["Data status", "Illustrative prototype values", "", ""],
-    ["Markets", markets.join("; "), "", ""],
-    ["Technology", "Year", "Period", "Penetration (%)"],
+    ["Data status", "Illustrative prototype values", "", "", ""],
+    ["Markets", markets.join("; "), "", "", ""],
+    ["Technology", "Market", "Year", "Period", "Penetration (%)"],
     ...series.flatMap((item) => item.values.map((value, index) => [
       item.technology,
+      item.market,
       years[index],
       years[index] < 2026 ? "Actual" : "Forecast",
       value,
@@ -335,24 +373,18 @@ helpButton.addEventListener("click", () => {
   helpPanel.hidden = expanded
 })
 
-function positionChartDisplay() {
-  if (!chartDisplayPanel.matches(":popover-open")) return
-  const anchor = chartDisplayButton.getBoundingClientRect()
-  const panel = chartDisplayPanel.getBoundingClientRect()
-  const margin = parseFloat(getComputedStyle(analysisPanel).paddingRight)
-  const headerBottom = document.querySelector(".topbar").getBoundingClientRect().bottom
-  const footerTop = document.querySelector(".analysis-footer").getBoundingClientRect().top
-  chartDisplayPanel.style.left = `${Math.max(margin, anchor.right - panel.width)}px`
-  chartDisplayPanel.style.top = `${Math.max(headerBottom + 8, Math.min(anchor.bottom + 8, footerTop - panel.height - 8))}px`
-}
-
-chartDisplayPanel.addEventListener("toggle", (event) => {
-  chartDisplayButton.setAttribute("aria-expanded", String(event.newState === "open"))
-  positionChartDisplay()
+valueLabelSize.addEventListener("input", () => {
+  valueLabelSizeOutput.value = `${valueLabelSize.value} px`
+  if (forecastChart) {
+    forecastChart.options.layout.padding.top = Number(valueLabelSize.value) + 14
+    forecastChart.update("none")
+  }
 })
-new ResizeObserver(positionChartDisplay).observe(chartDisplayPanel)
-window.addEventListener("resize", positionChartDisplay)
 chartDisplayPanel.addEventListener("change", (event) => {
+  if (event.target.name === "point-shape") {
+    render()
+    return
+  }
   if (event.target.name === "legend-placement") {
     if (event.target.value === "bottom") chartScroll.after(legend)
     else chartToolbar.prepend(legend)
@@ -362,7 +394,6 @@ chartDisplayPanel.addEventListener("change", (event) => {
     forecastChart.data.datasets.forEach((dataset) => { dataset.pointStyle = pointStyle })
     forecastChart.update()
   }
-  positionChartDisplay()
 })
 
 document.addEventListener("pointerdown", (event) => {
@@ -373,12 +404,6 @@ document.addEventListener("pointerdown", (event) => {
 })
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && chartDisplayPanel.matches(":popover-open")) {
-    event.preventDefault()
-    chartDisplayPanel.hidePopover()
-    chartDisplayButton.focus()
-    return
-  }
   if (event.key === "Escape" && !helpPanel.hidden) {
     helpPanel.hidden = true
     helpButton.setAttribute("aria-expanded", "false")

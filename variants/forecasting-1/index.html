@@ -61,7 +61,7 @@
             </div>
             <div class="help-panel" id="help-panel" hidden>
               <strong>Build a forecast view</strong>
-              <p>Select a market and one or more technologies. Filters stay open until you collapse them, and the chart fills the available space. Use Chart display to change point shapes, value labels or legend placement. Hover for details, or export the raw data for individual values. On smaller screens, scroll the chart horizontally to see every year.</p>
+              <p>Select a market and one or more technologies. The selected pills show the market line styles and technology colours used in the chart. Filters stay open until you collapse them, and the chart fills the available space. Use Chart display to change point shapes, value labels or label font size. Hover for details, or export the raw data for individual values. On smaller screens, scroll the chart horizontally to see every year.</p>
             </div>
           </div>
           <div class="language-switch" aria-label="Language">
@@ -74,20 +74,21 @@
       <main class="forecast-workspace">
         <section class="analysis-panel" aria-labelledby="plot-title">
           <div class="forecast-filter-area open" id="filter-area">
-            <div class="selected-filters" id="selected-filters">
-              <button class="filter-button active" id="filter-button" type="button" aria-label="Filter forecasting data" aria-expanded="true" aria-controls="filter-panel">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h8m4 0h6M3 12h2m4 0h12M3 19h12m4 0h2M11 2v6M5 9v6m10 1v6" /></svg>
-              </button>
-              <div class="filter-chip-list" id="filter-chip-list" aria-label="Selected filters"></div>
+            <div class="filter-toolbar">
+              <div class="selected-filters" id="selected-filters">
+                <button class="filter-button active" id="filter-button" type="button" aria-label="Filter forecasting data" aria-expanded="true" aria-controls="filter-panel">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h8m4 0h6M3 12h2m4 0h12M3 19h12m4 0h2M11 2v6M5 9v6m10 1v6" /></svg>
+                </button>
+                <div class="filter-chip-list" id="filter-chip-list" aria-label="Selected filters and chart legend"></div>
+              </div>
+              <div class="chart-display-actions card-actions">
+                <div class="report-action-group">
+                  <button class="preview-action" id="chart-display-button" type="button" popovertarget="chart-display-panel" aria-expanded="false" aria-controls="chart-display-panel">Chart display <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+                </div>
+              </div>
             </div>
             <div class="filter-panel open" id="filter-panel" aria-hidden="false">
               <div class="forecast-filter-groups">
-                <div class="forecast-filter-group" role="group" aria-labelledby="product-filter-heading">
-                  <h3 class="filter-group-title" id="product-filter-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2" /><path d="m4 5 2-3h12l2 3M8 9a4 4 0 0 0 8 0" /></svg>Product</h3>
-                  <div class="filter-options">
-                    <label class="filter-option"><input type="checkbox" name="product" value="MTM 18+" checked /><span class="design-check" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="m3.5 9 3.5 3.5 7.5-7.5" /></svg></span><span class="option-label">MTM 18+</span></label>
-                  </div>
-                </div>
                 <div class="forecast-filter-group" role="group" aria-labelledby="market-filter-heading">
                   <h3 class="filter-group-title" id="market-filter-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" /></svg>Markets</h3>
                   <div class="filter-options">
@@ -119,13 +120,6 @@
             </div>
           </div>
 
-          <div class="chart-toolbar">
-            <div class="series-legend" id="series-legend" aria-label="Chart series"></div>
-            <div class="chart-display-actions card-actions">
-              <div class="report-action-group">
-                <button class="preview-action" id="chart-display-button" type="button" popovertarget="chart-display-panel" aria-expanded="false" aria-controls="chart-display-panel">Chart display <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
-              </div>
-            </div>
             <div class="chart-display-panel" id="chart-display-panel" popover="auto" role="region" aria-labelledby="chart-display-title">
               <div class="chart-display-heading">
                 <h3 id="chart-display-title">Chart display</h3>
@@ -148,19 +142,18 @@
                   <label><input type="radio" name="value-labels" value="endpoints" /><span>First &amp; last</span></label>
                 </div>
               </div>
-              <div class="display-setting" role="group" aria-labelledby="legend-placement-label">
-                <span id="legend-placement-label">Legend placement</span>
-                <div class="display-segments">
-                  <label><input type="radio" name="legend-placement" value="top" checked /><span><svg viewBox="0 0 32 24" aria-hidden="true"><rect x="1" y="1" width="30" height="22" rx="2" /><path d="M7 6h7m4 0h7M5 19l7-6 6 3 9-6" /></svg>Top</span></label>
-                  <label><input type="radio" name="legend-placement" value="bottom" /><span><svg viewBox="0 0 32 24" aria-hidden="true"><rect x="1" y="1" width="30" height="22" rx="2" /><path d="m5 13 7-6 6 3 9-6M7 19h7m4 0h7" /></svg>Bottom</span></label>
+              <div class="display-setting">
+                <label for="value-label-size">Label font size</label>
+                <div class="label-size-control">
+                  <input id="value-label-size" type="range" min="8" max="16" step="1" value="12" aria-describedby="value-label-size-output" />
+                  <output id="value-label-size-output" for="value-label-size">12 px</output>
                 </div>
               </div>
-              <p class="display-hint">Changes apply immediately. Display choices stay selected when you change filters.</p>
+              <p class="display-hint">Market lines: National solid, Anglophone dotted, Francophone dash-dot. Hollow markers identify forecasts. Changes apply immediately and stay selected when you change filters.</p>
             </div>
-          </div>
           <div class="chart-scroll" role="region" aria-label="Forecast chart. On smaller screens, scroll horizontally to view all years." tabindex="0">
             <div class="chart-surface">
-              <p class="empty-prompt" id="empty-prompt" role="status">Select a product, a market and at least one technology to display a forecast.</p>
+              <p class="empty-prompt" id="empty-prompt" role="status">Select a market and at least one technology to display a forecast.</p>
               <p class="chart-error" id="chart-error" role="alert" hidden>Chart could not load. Check your connection and reload the page.</p>
               <canvas id="forecast-chart" role="img" aria-label="Percentage penetration chart from 2009 through 2031. The forecast period begins in 2026.">
                 Percentage penetration chart. Export Raw Data provides individual values in CSV format.
