@@ -111,6 +111,29 @@ and grid dates, `body-small` covers small chips/inputs/menu links, `caption` cov
 badges/tags/compact dates/supporting text, and `control` covers language/filter
 options. Do not recreate the retired component-specific recipes listed in the
 guide or add a new role solely because the component has a different name.
+For new or updated tables and lists, use `body-large` for column headings and
+row text instead of smaller `body-small` or `caption` recipes.
+
+## Buttons and tabs
+
+Use the approved Reports and YourData controls as the reference, with shared
+colors, spacing, radius, and typography tokens from `tokens.css`.
+
+- **Primary buttons:** Black `--color-text-primary` background and border with
+  white `--color-surface` text and icons; use `--color-text-dark` on hover.
+  Reserve this treatment for the primary action, not selected toggle states.
+- **Secondary and icon buttons:** Use a surface background, a neutral border,
+  and strong text; use the existing light hover treatment. Label icon-only
+  buttons accessibly. Disabled buttons use muted text and an inset surface,
+  remain non-interactive, and do not receive hover styling.
+- **Tabs:** Follow YourData's tab pattern: transparent buttons, a neutral
+  divider, and `--color-brand` text and underline for the selected tab.
+  Use the `control` typography recipe and a minimum height of `2.75rem`.
+  Implement `tablist`, `tab`, and `tabpanel` semantics, selected state,
+  keyboard navigation, and a visible focus indicator.
+- Keep actions as native buttons and toggle state exposed via `aria-pressed`.
+  Use existing control patterns and appropriate sizes rather than introducing
+  page-specific button or tab systems.
 
 ## Local design-decision journal
 

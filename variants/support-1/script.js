@@ -1,0 +1,475 @@
+import { loadState, saveState, newId, localText, approveDue, selectIdeas, findSimilar } from "./data.js"
+import { messages } from "./translations.js"
+
+const $ = (selector) => document.querySelector(selector)
+const $$ = (selector) => [...document.querySelectorAll(selector)]
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char])
+const areas = ["dashboard", "reports", "forecasting", "yourdata", "overall", "other"]
+const kinds = ["problem", "improvement", "feature", "general"]
+const eligible = (kind) => kind === "improvement" || kind === "feature"
+const text = (value) => localText(value, language)
+let language = "en"
+let state = null
+let source = "header"
+let hasDraft = false
+let image = ""
+let lastFocus = null
+let supportFocus = null
+let pageScroll = 0
+let navigatingHistory = false
+let reviewTimer
+let toastTimer
+const t = (key) => messages[language][key]
+
+function options(element, keys, fallback) {
+  const previous = element.value || fallback
+  element.innerHTML = keys.map((key) => `<option value="${key}">${escapeHtml(t(key))}</option>`).join("")
+  element.value = keys.includes(previous) ? previous : fallback
+}
+
+function radioValue(id) {
+  return $(`#${id} input:checked`)?.value
+}
+
+function radioOptions(id, keys, fallback) {
+  const selected = radioValue(id) || fallback
+  $(`#${id}`).innerHTML = keys.map((key) => `<label><input type="radio" name="${id}" value="${key}"${key === selected ? " checked" : ""}><span>${escapeHtml(t(key))}</span></label>`).join("")
+  if (!radioValue(id)) setRadio(id, fallback)
+}
+
+function setRadio(id, value) {
+  const input = $(`#${id} input[value="${value}"]`)
+  if (input) input.checked = true
+}
+
+function toast(message) {
+  const node = $("#support-toast")
+  node.textContent = message
+  node.hidden = false
+  clearTimeout(toastTimer)
+  toastTimer = setTimeout(() => { node.hidden = true }, 5000)
+}
+
+function commit(change) {
+  if (!state) { toast(t("loadError")); return false }
+  const next = structuredClone(state)
+  change(next)
+  try {
+    saveState(next)
+  } catch (error) {
+    console.error("Could not save local feedback", error)
+    toast(t("storageError"))
+    return false
+  }
+  state = next
+  scheduleReview()
+  return true
+}
+
+function scheduleReview() {
+  clearTimeout(reviewTimer)
+  if (!state) return
+  const pending = state.records.filter((record) => record.visibility === "pending")
+  if (!pending.length) return
+  const wait = Math.max(0, Math.min(...pending.map((record) => record.reviewAt)) - Date.now())
+  reviewTimer = setTimeout(() => {
+    const now = Date.now()
+    if (commit((next) => approveDue(next, now))) render()
+  }, wait)
+}
+
+function browserName() {
+  const ua = navigator.userAgent
+  if (ua.includes("Edg/")) return "Edge"
+  if (ua.includes("Firefox/")) return "Firefox"
+  if (ua.includes("Chrome/")) return "Chrome"
+  if (ua.includes("Safari/")) return "Safari"
+  return t("browserUnknown")
+}
+
+function currentArea() {
+  if (!$("#support-view").hidden) return "overall"
+  const active = $(".nav-item.active[data-page]")?.dataset.page
+  return areas.includes(active) ? active : "overall"
+}
+
+function contextPage() {
+  return $("#support-view").hidden ? currentArea() : "support"
+}
+
+function updateContext() {
+  $("#context-info").textContent = `${t("contextPage")}: ${t(contextPage())} · ${t("contextBrowser")}: ${browserName()}`
+  $("#context-info").hidden = !$("#include-context").checked
+}
+
+function translate() {
+  for (const selector of ["#support-view", "#feedback-drawer", "#support-toast", "#support-open", "#feedback-open"]) $(selector).lang = language
+  $$("[data-i18n]").forEach((node) => { node.textContent = t(node.dataset.i18n) })
+  $$("[data-i18n-aria]").forEach((node) => node.setAttribute("aria-label", t(node.dataset.i18nAria)))
+  $$("[data-i18n-title]").forEach((node) => { node.title = t(node.dataset.i18nTitle) })
+  $$("[data-i18n-placeholder]").forEach((node) => node.placeholder = t(node.dataset.i18nPlaceholder))
+  $$("[data-i18n-alt]").forEach((node) => node.alt = t(node.dataset.i18nAlt))
+  $$("[data-language]").forEach((button) => {
+    const active = button.dataset.language === language
+    button.classList.toggle("active", active)
+    button.setAttribute("aria-pressed", String(active))
+  })
+  radioOptions("feedback-kind", kinds, "problem")
+  radioOptions("feedback-area", areas, currentArea())
+  options($("#board-area"), ["allAreas", ...areas], "allAreas")
+  options($("#board-sort"), ["popular", "newest"], "popular")
+  if (!$("#support-view").hidden) $("#page-title").textContent = t("support")
+  updateFields()
+  updateContext()
+  render()
+}
+
+function updateFields() {
+  const kind = radioValue("feedback-kind")
+  $("#description-label").textContent = t(kind === "problem" ? "problemDescription" : kind === "general" ? "generalDescription" : "ideaDescription")
+  $("#extra-fields").hidden = kind === "general"
+  $("#feedback-extra-field").hidden = !eligible(kind)
+  $("#extra-label").textContent = t("benefit")
+  $("#impact-label").textContent = t(kind === "problem" ? "impact" : "frequency")
+  const impactOptions = kind === "problem" ? ["unspecified", "minor", "workaround", "blocked"] : ["unspecified", "occasionally", "regularly", "daily"]
+  radioOptions("feedback-impact", impactOptions, "unspecified")
+  if (!$("#description-error").hidden) $("#description-error").textContent = t("descriptionRequired")
+  renderSimilar()
+}
+
+function setView(view) {
+  $("#board-view").hidden = view !== "board"
+  $("#mine-view").hidden = view !== "mine"
+  for (const name of ["board", "mine"]) {
+    const active = name === view
+    $(`#${name}-tab`).setAttribute("aria-selected", String(active))
+    $(`#${name}-tab`).tabIndex = active ? 0 : -1
+  }
+  render()
+}
+
+function showSupport(show, focus = true) {
+  const wasOpen = !$("#support-view").hidden
+  if (show && !wasOpen) {
+    supportFocus = document.activeElement
+    pageScroll = window.scrollY
+  }
+  $("#support-view").hidden = !show
+  $("#app-shell").classList.toggle("support-active", show)
+  if (show) {
+    $("#support-open").setAttribute("aria-current", "page")
+    $("#page-title").textContent = t("support")
+    $("#page-title").lang = language
+    setView("board")
+    if (!wasOpen) window.scrollTo(0, 0)
+    if (focus) $("#board-tab").focus()
+  } else {
+    $("#support-open").removeAttribute("aria-current")
+    $("#page-title").removeAttribute("lang")
+    $("#page-title").textContent = $(".nav-item.active[data-page] .nav-label")?.textContent || "Reports"
+    if (wasOpen) window.scrollTo(0, pageScroll)
+    if (wasOpen && focus) supportFocus?.focus()
+  }
+  const communityUrl = new URL(window.location.href)
+  communityUrl.searchParams.set("view", "community")
+  $("#support-open").href = communityUrl.href
+}
+
+function openSupport(view = "board") {
+  if ($("#support-view").hidden) {
+    const url = new URL(window.location.href)
+    url.searchParams.set("view", "community")
+    history.pushState(history.state, "", url)
+    showSupport(true, false)
+  }
+  setView(view)
+  $(`#${view}-tab`).focus()
+}
+
+function openFeedback(entry) {
+  lastFocus = document.activeElement
+  if (!hasDraft) {
+    source = entry
+    setRadio("feedback-kind", entry === "community" ? "improvement" : "problem")
+    setRadio("feedback-area", currentArea())
+    updateFields()
+  } else if (source !== entry) {
+    toast(t("draftRestored"))
+  }
+  $("#feedback-scrim").hidden = false
+  $("#feedback-drawer").hidden = false
+  $("#feedback-open").setAttribute("aria-expanded", "true")
+  updateContext()
+  $("#feedback-kind input:checked").focus()
+}
+
+function closeFeedback(restoreFocus = true) {
+  $("#feedback-drawer").hidden = true
+  $("#feedback-scrim").hidden = true
+  $("#feedback-open").setAttribute("aria-expanded", "false")
+  if (restoreFocus) lastFocus?.focus()
+}
+
+function resetForm() {
+  $("#feedback-form").reset()
+  hasDraft = false
+  image = ""
+  $("#image-box").hidden = true
+  $("#image-preview").removeAttribute("src")
+  $("#image-error").hidden = true
+  $("#feedback-error").hidden = true
+  $("#description-error").hidden = true
+  $("#feedback-description").removeAttribute("aria-invalid")
+}
+
+function validateDescription() {
+  const invalid = !$("#feedback-description").value.trim()
+  $("#description-error").hidden = !invalid
+  $("#description-error").textContent = invalid ? t("descriptionRequired") : ""
+  $("#feedback-description").setAttribute("aria-invalid", String(invalid))
+  return !invalid
+}
+
+function renderSimilar() {
+  const container = $("#similar-ideas")
+  if (!state || !eligible(radioValue("feedback-kind"))) { container.innerHTML = ""; return }
+  const matches = findSimilar(state.records, $("#feedback-description").value, language)
+  container.innerHTML = matches.length ? `<div class="similar-list"><p>${escapeHtml(t("similar"))}</p>${matches.map((record) => `<button type="button" class="support-button" data-similar="${escapeHtml(record.id)}">${escapeHtml(text(record.description))} — ${escapeHtml(t("viewIdea"))}</button>`).join("")}</div>` : ""
+}
+
+function recordMarkup(record, mine = false) {
+  const description = escapeHtml(text(record.description))
+  const area = escapeHtml(t(record.area))
+  if (mine) {
+    const status = escapeHtml(t(record.status))
+    const update = record.visibility === "pending" ? "pendingUpdate" : record.mine && record.visibility === "published" ? "publishedUpdate" : record.mine ? "privateUpdate" : "seededUpdate"
+    return `<tr role="row"><th scope="row" role="rowheader" class="idea-description">${description}${record.voted ? `<span class="board-voted">${escapeHtml(t("voted"))}</span>` : ""}</th><td role="cell"><span class="board-mobile-label" aria-hidden="true">${escapeHtml(t("area"))}</span>${area}</td><td role="cell"><span class="board-mobile-label" aria-hidden="true">${escapeHtml(t("kind"))}</span>${escapeHtml(t(record.kind))}</td><td role="cell"><span class="board-mobile-label" aria-hidden="true">${escapeHtml(t("status"))}</span>${status}</td><td role="cell"><span class="board-mobile-label" aria-hidden="true">${escapeHtml(t("boardVisibility"))}</span>${escapeHtml(t(record.visibility))}</td><td role="cell" class="board-details"><span class="board-mobile-label" aria-hidden="true">${escapeHtml(t("update"))}</span>${escapeHtml(t(update))}</td></tr>`
+  }
+  const votes = Number(record.votes) || 0
+  const voteLabel = `${t(record.voted ? "unvote" : "vote")}: ${text(record.description)} (${votes} ${t("votes")})`
+  return `<tr id="idea-${escapeHtml(record.id)}" role="row"><th scope="row" role="rowheader" class="idea-description">${description}</th><td role="cell"><span class="board-mobile-label" aria-hidden="true">${escapeHtml(t("area"))}</span>${area}</td><td role="cell"><span class="board-mobile-label" aria-hidden="true">${escapeHtml(t("kind"))}</span>${escapeHtml(t(record.kind))}</td><td role="cell" class="board-vote"><button type="button" class="support-button vote-button" data-vote="${escapeHtml(record.id)}" aria-pressed="${Boolean(record.voted)}" aria-label="${escapeHtml(voteLabel)}"><span>${votes}</span><span aria-hidden="true">↑</span></button></td></tr>`
+}
+
+function render() {
+  if (!state) {
+    $("#board-list").textContent = t("loadError")
+    $("#mine-list").textContent = t("loadError")
+    return
+  }
+  const records = selectIdeas(state.records, {
+    query: $("#board-search").value, area: $("#board-area").value, status: "allStatuses",
+    sort: $("#board-sort").value, language,
+  })
+  $("#board-list").innerHTML = records.length ? `<table class="board-table" role="table" aria-label="${escapeHtml(t("board"))}"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">${escapeHtml(t("boardIdea"))}</th><th scope="col" role="columnheader">${escapeHtml(t("area"))}</th><th scope="col" role="columnheader">${escapeHtml(t("kind"))}</th><th scope="col" role="columnheader">${escapeHtml(t("boardVotes"))}</th></tr></thead><tbody role="rowgroup">${records.map((record) => recordMarkup(record)).join("")}</tbody></table>` : `<p class="support-empty">${escapeHtml(t("noIdeas"))}</p>`
+  const mine = state.records.filter((record) => record.mine || record.voted).sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
+  $("#mine-list").innerHTML = mine.length ? `<table class="board-table my-table" role="table" aria-label="${escapeHtml(t("mine"))}"><thead role="rowgroup"><tr role="row">${["boardIdea", "area", "kind", "status", "boardVisibility", "update"].map((key) => `<th scope="col" role="columnheader">${escapeHtml(t(key))}</th>`).join("")}</tr></thead><tbody role="rowgroup">${mine.map((record) => recordMarkup(record, true)).join("")}</tbody></table>` : `<p class="support-empty">${escapeHtml(t("noMine"))}</p>`
+  renderSimilar()
+}
+
+function showImage(data) {
+  image = data
+  hasDraft = true
+  $("#image-preview").src = data
+  $("#image-box").hidden = false
+  $("#image-error").hidden = true
+}
+
+function imageError(key) {
+  $("#image-error").textContent = t(key)
+  $("#image-error").hidden = false
+}
+
+async function capture() {
+  if (!navigator.mediaDevices?.getDisplayMedia) { imageError("captureUnavailable"); return }
+  const button = $("#capture")
+  button.disabled = true
+  button.textContent = t("capturing")
+  $("#feedback-drawer").hidden = true
+  $("#feedback-scrim").hidden = true
+  let stream
+  try {
+    stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false, preferCurrentTab: true })
+    const video = document.createElement("video")
+    video.muted = true
+    video.srcObject = stream
+    await video.play()
+    await new Promise((resolve) => setTimeout(resolve, 300))
+    if (!video.videoWidth || !video.videoHeight) throw new Error("No video frame available")
+    const canvas = document.createElement("canvas")
+    const scale = Math.min(1, 1200 / video.videoWidth, 1200 / video.videoHeight)
+    canvas.width = Math.round(video.videoWidth * scale)
+    canvas.height = Math.round(video.videoHeight * scale)
+    const context = canvas.getContext("2d")
+    if (!context) throw new Error("Canvas unavailable")
+    context.drawImage(video, 0, 0, canvas.width, canvas.height)
+    const data = canvas.toDataURL("image/jpeg", 0.75)
+    if (data.length > 1400000) throw new Error("Screenshot exceeds local storage limit")
+    showImage(data)
+  } catch (error) {
+    console.error("Screenshot capture failed", error)
+    imageError("captureFailed")
+  } finally {
+    stream?.getTracks().forEach((track) => track.stop())
+    $("#feedback-drawer").hidden = false
+    $("#feedback-scrim").hidden = false
+    button.disabled = false
+    button.textContent = t("capture")
+    button.focus()
+  }
+}
+
+$("#support-open").addEventListener("click", (event) => {
+  if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+  event.preventDefault()
+  openSupport()
+})
+$("#board-tab").addEventListener("click", () => setView("board"))
+$("#mine-tab").addEventListener("click", () => setView("mine"))
+$$(".support-tab").forEach((tab, index, tabs) => tab.addEventListener("keydown", (event) => {
+  let next
+  if (event.key === "ArrowRight") next = (index + 1) % tabs.length
+  else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length
+  else if (event.key === "Home") next = 0
+  else if (event.key === "End") next = tabs.length - 1
+  else return
+  event.preventDefault()
+  setView(tabs[next].id === "board-tab" ? "board" : "mine")
+  tabs[next].focus()
+}))
+$("#feedback-open").addEventListener("click", () => openFeedback("header"))
+$("#suggest-open").addEventListener("click", () => openFeedback("community"))
+$("#feedback-close").addEventListener("click", () => closeFeedback())
+$("#feedback-scrim").addEventListener("click", () => closeFeedback())
+$("#feedback-kind").addEventListener("change", updateFields)
+$("#include-context").addEventListener("change", updateContext)
+$("#feedback-form").addEventListener("input", () => { hasDraft = true })
+$("#feedback-form").addEventListener("change", () => { hasDraft = true })
+$("#feedback-description").addEventListener("input", () => {
+  renderSimilar()
+  if (!$("#description-error").hidden && validateDescription()) $("#feedback-error").hidden = true
+})
+$("#feedback-description").addEventListener("blur", () => { if ($("#feedback-description").value) validateDescription() })
+$("#capture").addEventListener("click", capture)
+$("#upload-button").addEventListener("click", () => $("#upload").click())
+$("#upload").addEventListener("change", () => {
+  const file = $("#upload").files[0]
+  if (!file) return
+  if (!["image/png", "image/jpeg", "image/webp"].includes(file.type) || file.size > 1000000) {
+    imageError("invalidImage")
+    $("#upload").value = ""
+    return
+  }
+  const reader = new FileReader()
+  reader.onload = () => showImage(reader.result)
+  reader.onerror = () => imageError("imageReadError")
+  reader.readAsDataURL(file)
+})
+$("#remove-image").addEventListener("click", () => {
+  image = ""
+  hasDraft = true
+  $("#upload").value = ""
+  $("#image-preview").removeAttribute("src")
+  $("#image-box").hidden = true
+  $("#image-error").hidden = true
+})
+$("#feedback-form").addEventListener("submit", (event) => {
+  event.preventDefault()
+  if (!validateDescription()) {
+    $("#feedback-error").innerHTML = `${escapeHtml(t("errorTitle"))} <a href="#feedback-description">${escapeHtml(t("descriptionRequired"))}</a>`
+    $("#feedback-error").hidden = false
+    $("#feedback-error").focus()
+    return
+  }
+  const button = $("#feedback-submit")
+  button.disabled = true
+  button.textContent = t("saving")
+  const kind = radioValue("feedback-kind")
+  const isPublic = source === "community" && eligible(kind)
+  const now = new Date()
+  const record = {
+    id: newId(), kind, area: radioValue("feedback-area"), description: $("#feedback-description").value.trim(),
+    extra: eligible(kind) ? $("#feedback-extra").value.trim() : "",
+    impact: kind === "general" ? "unspecified" : radioValue("feedback-impact"),
+    screenshot: image, context: $("#include-context").checked ? { page: contextPage(), browser: browserName() } : null,
+    contact: $("#contact-consent").checked, status: "received", visibility: isPublic ? "pending" : "private",
+    reviewAt: isPublic ? now.getTime() + 15000 : null, createdAt: now.toISOString(), updatedAt: now.toISOString(),
+    mine: true, votes: 0, voted: false, comments: [],
+  }
+  if (commit((next) => { next.records.unshift(record) })) {
+    resetForm()
+    closeFeedback()
+    render()
+    toast(`${t("saved")} ${record.id}`)
+  }
+  button.disabled = false
+  button.textContent = t("submit")
+})
+
+for (const selector of ["#board-search", "#board-area", "#board-sort"]) $(selector).addEventListener(selector === "#board-search" ? "input" : "change", render)
+$("#support-view").addEventListener("click", (event) => {
+  const vote = event.target.closest("[data-vote]")
+  if (vote && commit((next) => {
+    const record = next.records.find((item) => item.id === vote.dataset.vote)
+    if (!record) return
+    record.voted = !record.voted
+    record.votes += record.voted ? 1 : -1
+  })) { render(); $(`[data-vote="${CSS.escape(vote.dataset.vote)}"]`)?.focus() }
+})
+$("#similar-ideas").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-similar]")
+  if (!button) return
+  closeFeedback(false)
+  lastFocus?.focus()
+  $("#board-search").value = ""
+  $("#board-area").value = "allAreas"
+  openSupport("board")
+  const item = $(`#idea-${CSS.escape(button.dataset.similar)}`)
+  item?.scrollIntoView({ block: "center" })
+  item?.querySelector("[data-vote]")?.focus()
+})
+$$("[data-language]").forEach((button) => button.addEventListener("click", () => { language = button.dataset.language; translate() }))
+$$(".nav-item[data-page]").forEach((button) => button.addEventListener("click", () => {
+  if ($("#support-view").hidden) return
+  if (!navigatingHistory) {
+    const url = new URL(window.location.href)
+    url.searchParams.delete("view")
+    history.pushState(history.state, "", url)
+  }
+  showSupport(false, false)
+}, true))
+window.addEventListener("popstate", () => {
+  const url = new URL(window.location.href)
+  const page = url.searchParams.get("page") === "dashboard" ? "dashboard" : "reports"
+  if ($(".nav-item.active[data-page]")?.dataset.page !== page) {
+    navigatingHistory = true
+    $(`.nav-item[data-page="${page}"]`).click()
+    navigatingHistory = false
+    history.replaceState(history.state, "", url)
+  }
+  showSupport(url.searchParams.get("view") === "community")
+})
+document.addEventListener("keydown", (event) => {
+  if ($("#feedback-drawer").hidden) {
+    if (!$("#support-view").hidden && event.key === "Escape") event.stopImmediatePropagation()
+    return
+  }
+  if (event.key === "Escape") { event.preventDefault(); event.stopImmediatePropagation(); closeFeedback(); return }
+  if (event.key !== "Tab") return
+  const focusable = $$("#feedback-drawer button, #feedback-drawer input, #feedback-drawer select, #feedback-drawer textarea, #feedback-drawer a").filter((node) => !node.disabled && node.getClientRects().length)
+  if (event.shiftKey && document.activeElement === focusable[0]) { event.preventDefault(); focusable.at(-1).focus() }
+  else if (!event.shiftKey && document.activeElement === focusable.at(-1)) { event.preventDefault(); focusable[0].focus() }
+}, true)
+
+$("#board-list").textContent = t("loading")
+$("#mine-list").textContent = t("loading")
+try {
+  state = loadState()
+  scheduleReview()
+} catch (error) {
+  console.error("Could not load local feedback", error)
+  $("#board-list").textContent = t("loadError")
+  $("#mine-list").textContent = t("loadError")
+}
+translate()
+showSupport(new URL(window.location.href).searchParams.get("view") === "community", false)
+$("#feedback-open").disabled = false

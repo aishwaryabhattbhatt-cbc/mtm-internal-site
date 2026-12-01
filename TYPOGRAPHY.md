@@ -24,7 +24,7 @@ Only **uppercase** is a CSS transformation.
 | Role (`--type-…`) | Font | Size / line height | Weight | Tracking | Casing | Use when |
 | --- | --- | --- | --- | --- | --- | --- |
 | `page-title` | Roboto | 1.25 / 1.375 | 400 | -0.03125 | Preserve page name | Top-bar page name, such as Reports |
-| `body-large` | Roboto | 1 / 1.2 | 400 | -0.03125 | Sentence headings; preserve names/dates | Filter/chat section headings and grid-view report dates |
+| `body-large` | Roboto | 1 / 1.2 | 400 | -0.03125 | Sentence headings; preserve names/dates | Filter/chat section headings, grid-view report dates, and new or updated table/list headings and row text |
 | `card-title` | Roboto | 0.9375 / 1.125 | 400 | -0.03125 | Preserve report title | Report title in both grid and list views |
 | `preview-title` | Roboto | 0.9375 / 1.3125 | 400 | -0.03125 | Preserve report title | Same report title in the preview panel |
 | `search` | Roboto | 1 / 1.4 | 400 | -0.03125 | Sentence placeholder; preserve input/results | Search input and suggestion rows |
@@ -124,6 +124,8 @@ its uppercase display.
 - Filter headings use `--type-filter-heading-case`.
 - Grid-view dates use `--type-body-large`; list-view dates use `--type-caption`.
   Preserve the formatted date in both cases.
+- For new or updated tables and lists, use `--type-body-large` for column
+  headings and row text rather than the smaller `body-small` or `caption` roles.
 - Choose semantic HTML (`h1`, `h2`, `p`, `button`) independently of visual size.
   Do not select a heading element solely to obtain its browser-default font.
 - Do not substitute compact label styles for paragraph text. Match existing
