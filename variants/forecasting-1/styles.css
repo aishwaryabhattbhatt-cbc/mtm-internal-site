@@ -21,8 +21,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .forecast-shell.nav-open { --nav-width: 14.8125rem; padding-left: var(--nav-width); }
 .nav-item { text-decoration: none; }
 .topbar { height: var(--header-height); }
-.topbar-heading { min-width: 0; flex: 1; display: flex; align-items: baseline; gap: var(--space-4); }
-.metric-title { display: flex; align-items: baseline; gap: var(--space-3); white-space: nowrap; }
+.topbar-heading { min-width: 0; flex: 1; display: flex; align-items: center; gap: var(--space-4); }
+.metric-title { display: flex; align-items: center; gap: var(--space-3); white-space: nowrap; }
 .topbar-heading h2 { margin: 0; color: var(--color-text-strong); font: var(--type-body-large); font-weight: var(--font-weight-medium); letter-spacing: var(--type-body-large-tracking); }
 .topbar-actions { flex-shrink: 0; }
 .grid-overlay { top: var(--header-height); }
