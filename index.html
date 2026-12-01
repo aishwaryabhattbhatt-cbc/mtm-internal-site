@@ -6,6 +6,7 @@
     <title>Reports 1 | MTM</title>
     <link rel="stylesheet" href="./tokens.css" />
     <link rel="stylesheet" href="./reports.css" />
+    <link rel="stylesheet" href="./support.css" />
   </head>
   <body>
     <div class="app-shell" id="app-shell">
@@ -48,12 +49,14 @@
 
       <header class="topbar">
         <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
-        <h1 id="page-title">Dashboard</h1>
+        <h1 class="page-title-with-icon" id="page-title"><img class="page-title-icon" id="page-title-icon" src="/assets/1f0f6.svg" alt="" /><span id="page-title-text">Dashboard</span></h1>
         <div class="topbar-actions">
-          <button class="topbar-grid-toggle" id="grid-toggle" type="button" aria-label="Toggle 12-column grid" aria-pressed="false" title="Toggle 12-column grid"><i data-lucide="grid-3x3" aria-hidden="true"></i><span>Grid</span></button>
+          <!-- Grid overlay control is temporarily disabled; uncomment to restore.
+          <button class="topbar-grid-toggle grid-text-toggle" id="grid-toggle" type="button" aria-label="Toggle 12-column grid" aria-pressed="false" title="Toggle 12-column grid"><span>Grid</span></button>
+          -->
           <div class="language-switch" aria-label="Language">
-            <button><img src="/assets/c265a.svg" alt="" /> FR</button>
-            <button class="active"><img src="/assets/d2a77.svg" alt="" /> EN</button>
+            <button type="button" data-language="fr"><img src="/assets/c265a.svg" alt="" /> FR</button>
+            <button type="button" class="active" data-language="en"><img src="/assets/d2a77.svg" alt="" /> EN</button>
           </div>
         </div>
       </header>
@@ -112,5 +115,6 @@
     </aside>
     <script src="https://unpkg.com/lucide@0.468.0"></script>
     <script type="module" src="./reports.js"></script>
+    <script type="module" src="./support.js"></script>
   </body>
 </html>

@@ -6,6 +6,7 @@
     <title>Support iteration 1 | MTM</title>
     <link rel="stylesheet" href="../../tokens.css" />
     <link rel="stylesheet" href="../../reports.css" />
+    <link rel="stylesheet" href="../../support.css" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -49,15 +50,15 @@
 
       <header class="topbar">
         <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
-        <h1 id="page-title">Dashboard</h1>
+        <h1 class="page-title-with-icon" id="page-title"><img class="page-title-icon" id="page-title-icon" src="/assets/1f0f6.svg" alt="" /><svg class="page-title-icon community-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.2a3 3 0 0 1 0 5.6M18 14a5 5 0 0 1 3 4.6V20"/></svg><span id="page-title-text">Dashboard</span></h1>
         <div class="topbar-actions">
-          <button class="topbar-grid-toggle" id="grid-toggle" type="button" aria-label="Toggle 12-column grid" aria-pressed="false" title="Toggle 12-column grid"><i data-lucide="grid-3x3" aria-hidden="true"></i><span>Grid</span></button>
+          <!-- Grid overlay control is temporarily disabled; uncomment to restore.
+          <button class="topbar-grid-toggle grid-text-toggle" id="grid-toggle" type="button" aria-label="Toggle 12-column grid" aria-pressed="false" title="Toggle 12-column grid"><span>Grid</span></button>
+          -->
           <div class="language-switch" aria-label="Language">
             <button type="button" data-language="fr" aria-pressed="false"><img src="/assets/c265a.svg" alt="" /> FR</button>
             <button type="button" data-language="en" aria-pressed="true" class="active"><img src="/assets/d2a77.svg" alt="" /> EN</button>
           </div>
-          <a href="?view=community" class="filter-button support-topbar-button" id="support-open" data-i18n-aria="support" data-i18n-title="support" aria-label="Community" title="Community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.2a3 3 0 0 1 0 5.6M18 14a5 5 0 0 1 3 4.6V20"/></svg></a>
-          <button type="button" class="filter-button support-topbar-button" id="feedback-open" aria-controls="feedback-drawer" aria-expanded="false" data-i18n-aria="giveFeedback" data-i18n-title="giveFeedback" aria-label="Give feedback" title="Give feedback" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M12 8v5M9.5 10.5h5"/></svg></button>
         </div>
       </header>
 
@@ -135,37 +136,8 @@
       <div class="chat-suggestions" id="chat-suggestions"></div>
       <form class="chat-form" id="chat-form"><input id="chat-input" type="text" placeholder="Ask about this report" aria-label="Ask about this report" autocomplete="off" /><button type="submit" aria-label="Send">Send</button></form>
     </aside>
-    <div class="feedback-scrim" id="feedback-scrim" hidden></div>
-    <aside class="feedback-drawer" id="feedback-drawer" role="dialog" aria-modal="true" aria-labelledby="feedback-title" hidden>
-      <div class="feedback-heading"><h2 id="feedback-title" data-i18n="feedbackTitle">Help us improve</h2><button type="button" id="feedback-close" class="feedback-close" data-i18n-aria="close" aria-label="Close feedback">×</button></div>
-      <form id="feedback-form" novalidate>
-        <div class="support-error" id="feedback-error" role="alert" tabindex="-1" hidden></div>
-        <fieldset class="radio-field"><legend data-i18n="kind">Feedback type</legend><div class="radio-grid" id="feedback-kind"></div></fieldset>
-        <fieldset class="radio-field" aria-describedby="area-hint"><legend data-i18n="area">Product area</legend><div class="radio-grid" id="feedback-area"></div><small id="area-hint" data-i18n="areaHint">Suggested from your current page; you can change it.</small></fieldset>
-        <label for="feedback-description" id="description-label"></label>
-        <textarea id="feedback-description" rows="4" required maxlength="2000" aria-describedby="description-error"></textarea>
-        <small id="description-error" class="field-error" hidden></small>
-        <div id="similar-ideas"></div>
-        <div id="extra-fields">
-          <div id="feedback-extra-field"><label for="feedback-extra" id="extra-label"></label><textarea id="feedback-extra" rows="2" maxlength="2000"></textarea></div>
-          <fieldset class="radio-field"><legend id="impact-label"></legend><div class="radio-grid" id="feedback-impact"></div></fieldset>
-        </div>
-        <fieldset class="attachment-field">
-          <legend data-i18n="screenshot">Screenshot</legend>
-          <div class="support-actions"><button type="button" class="support-button" id="capture" data-i18n="capture">Take screenshot</button><button type="button" class="support-button" id="upload-button" data-i18n="upload">Upload image</button><input id="upload" type="file" accept="image/png,image/jpeg,image/webp" hidden /></div>
-          <small data-i18n="captureHint">Choose this tab or window in the browser picker. Review the image and avoid sensitive information.</small>
-          <div id="image-box" hidden><img id="image-preview" alt="" data-i18n-alt="screenshotPreview" /><button type="button" class="support-button" id="remove-image" data-i18n="removeImage">Remove screenshot</button></div>
-          <p id="image-error" class="field-error" role="alert" hidden></p>
-        </fieldset>
-        <label class="support-check"><input id="include-context" type="checkbox" checked /><span data-i18n="includeContext">Include page and browser context</span></label>
-        <small id="context-info"></small>
-        <label class="support-check"><input id="contact-consent" type="checkbox" /><span data-i18n="contact">You may contact me about this feedback</span></label>
-        <button type="submit" id="feedback-submit" class="support-button support-primary" data-i18n="submit">Submit feedback</button>
-      </form>
-    </aside>
-    <div id="support-toast" class="support-toast" role="status" aria-live="polite" hidden></div>
     <script src="https://unpkg.com/lucide@0.468.0"></script>
     <script type="module" src="../../reports.js"></script>
-    <script type="module" src="./script.js"></script>
+    <script type="module" src="../../support.js"></script>
   </body>
 </html>

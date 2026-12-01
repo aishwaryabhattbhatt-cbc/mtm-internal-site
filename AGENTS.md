@@ -7,6 +7,7 @@ This project is a static HTML, CSS, and JavaScript site deployed to GitHub Pages
 - `index.html` - Main page showing the approved Reports iteration 1
 - `reports.css` and `reports.js` - Main-page styles and behavior
 - `tokens.css` - Shared fonts and design tokens
+- `support.html`, `support.css`, and `support.js` - Shared icon-only header actions and feedback drawer; Community opens `variants/support-1/`
 - `variants/index.html` - Iteration chooser at `/variants`
 - `variants/reports-1/` and `variants/reports-2/` - Alternate report iterations
 - `archive/` - Retired variants kept for reference; not deployed

@@ -41,6 +41,8 @@ body { margin: var(--space-0); min-width: 20rem; }
 .topbar-grid-toggle { height: 2.25rem; display: inline-flex; align-items: center; gap: 0.4375rem; padding: var(--space-0) var(--space-control-inline); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); color: var(--color-text-strong); background: var(--color-surface); font: var(--type-toolbar); }
 .topbar-grid-toggle:hover, .topbar-grid-toggle[aria-pressed="true"] { border-color: var(--color-border-hover); color: var(--color-brand); background: var(--color-surface-hover); }
 .topbar-grid-toggle svg { width: 1.0625rem; height: 1.0625rem; stroke-width: 1.8; }
+.topbar-grid-toggle.grid-text-toggle, .topbar-grid-toggle.grid-text-toggle:hover, .topbar-grid-toggle.grid-text-toggle[aria-pressed="true"] { border-color: transparent; color: var(--color-brand); background: transparent; text-decoration: underline; text-underline-offset: 0.125rem; }
+.topbar-grid-toggle.grid-text-toggle[aria-pressed="true"] { color: var(--color-text-primary); }
 .brand { height: 3.375rem; display: flex; align-items: center; gap: 0.9375rem; padding-left: 0.5625rem; overflow: hidden; }
 .brand img { width: 1.4375rem; height: 2.25rem; flex: 0 0 auto; }
 .brand-logo-expanded { display: none; }
@@ -93,6 +95,8 @@ nav { display: flex; flex-direction: column; gap: var(--space-0-5); margin-top: 
 .topbar { position: fixed; inset: 0 0 auto 3.5625rem; z-index: 60; height: 3.9375rem; display: flex; align-items: center; justify-content: space-between; padding: 0.6875rem var(--grid-margin); border-bottom: var(--border-width) solid var(--color-border-subtle); background: var(--color-surface); }
 .nav-open .topbar { left: 14.8125rem; }
 .topbar h1 { margin: var(--space-0); font: var(--type-page-title); letter-spacing: var(--type-page-title-tracking); }
+.topbar .page-title-with-icon { min-width: 0; display: flex; align-items: center; gap: var(--space-2); }
+.page-title-icon { width: 1.625rem; height: 1.625rem; flex: 0 0 1.625rem; object-fit: contain; }
 .mobile-menu { width: 2.25rem; height: 2.25rem; display: none; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); margin-right: var(--space-2); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
 .mobile-menu span { width: 0.9375rem; height: 0.0625rem; background: #182235; }
 .language-switch { height: 2.5rem; display: flex; gap: var(--space-1); align-items: center; padding: var(--space-1); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-subtle); }

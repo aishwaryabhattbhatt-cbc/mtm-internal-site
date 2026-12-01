@@ -111,7 +111,7 @@ collapseButton.addEventListener("click", () => {
 
 const gridToggle = $("#grid-toggle")
 const gridOverlay = $("#grid-overlay")
-gridToggle.addEventListener("click", () => {
+gridToggle?.addEventListener("click", () => {
   const visible = gridToggle.getAttribute("aria-pressed") !== "true"
   gridToggle.setAttribute("aria-pressed", String(visible))
   gridToggle.classList.toggle("active", visible)
@@ -123,7 +123,8 @@ function setPage(page, updateUrl = true) {
   const isReports = page === "reports"
   $("#dashboard-page").hidden = isReports
   $("#reports-page").hidden = !isReports
-  $("#page-title").textContent = isReports ? "Reports" : "Dashboard"
+  $("#page-title-text").textContent = isReports ? "Reports" : "Dashboard"
+  $("#page-title-icon").src = $(`.nav-item[data-page="${isReports ? "reports" : "dashboard"}"] .nav-icon img`).src
   document.querySelectorAll("[data-page]").forEach((item) => item.classList.toggle("active", item.dataset.page === page))
   if (updateUrl) window.history.replaceState({}, "", `?page=${page}&variant=${reportVariant}`)
   if (isReports) {

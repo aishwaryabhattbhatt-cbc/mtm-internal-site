@@ -414,7 +414,7 @@ document.addEventListener("click", (event) => {
   if (!event.target.closest("#profile-card")) setProfileMenu(false)
 })
 
-document.querySelector("#grid-toggle").addEventListener("click", (event) => {
+document.querySelector("#grid-toggle")?.addEventListener("click", (event) => {
   const visible = event.currentTarget.getAttribute("aria-pressed") !== "true"
   event.currentTarget.setAttribute("aria-pressed", String(visible))
   event.currentTarget.classList.toggle("active", visible)

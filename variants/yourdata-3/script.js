@@ -171,16 +171,13 @@ function makeViewIcon(type) {
   return icon
 }
 
-function createRowAction(label, action, view) {
-  const isEdit = action === "edit-view"
-  const button = makeElement("button", isEdit ? "action-button secondary icon-action" : "text-action destructive icon-action")
+function createRowAction(view) {
+  const button = makeElement("button", "action-button secondary icon-action")
   button.type = "button"
-  button.dataset.demoAction = action
-  button.setAttribute("aria-label", `${label}: ${view.title}; not connected in prototype`)
-  button.title = label
-  button.insertAdjacentHTML("afterbegin", isEdit
-    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-.8 4.8L8 20l11-11-4-4zM13 6l4 4"/></svg>'
-    : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 10v7m4-7v7"/></svg>')
+  button.dataset.demoAction = "edit-view"
+  button.setAttribute("aria-label", `Edit saved view: ${view.title}; not connected in prototype`)
+  button.title = "Edit saved view"
+  button.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-.8 4.8L8 20l11-11-4-4zM13 6l4 4"/></svg>')
   return button
 }
 
@@ -206,7 +203,6 @@ function renderGroups() {
       option.prepend(makeViewIcon(type))
       createOptions.append(option)
     })
-    panel.querySelector('[data-demo-action="delete-group"]').setAttribute("aria-label", `Delete group ${group.title}; not connected in prototype`)
     const product = panel.querySelector(".detail-product")
     product.hidden = !group.product
     product.textContent = group.product || ""
@@ -276,8 +272,7 @@ function renderGroups() {
       exportButton.addEventListener("click", () => openExport([{ group, view }], true))
       actions.append(
         exportButton,
-        createRowAction("Edit saved view", "edit-view", view),
-        createRowAction("Delete saved view", "delete-view", view),
+        createRowAction(view),
       )
       optionsCell.append(actions)
       row.append(selectionCell, typeCell, nameCell, detailsCell, dateCell, optionsCell)
@@ -290,6 +285,8 @@ function renderGroups() {
 
 function updateSelection() {
   const total = selectedViews.size
+  $("#delete-selected").hidden = total === 0
+  $("#delete-selected span").textContent = `Delete selected (${total})`
   $("#export-selected").disabled = total === 0
   $("#export-selected span").textContent = total ? `Export selected (${total})` : "Export selected"
 
@@ -392,10 +389,10 @@ document.addEventListener("click", (event) => {
     toggle.focus()
     showToast(`Creating a ${button.dataset.viewType.toLowerCase()} is not connected in this prototype.`)
   }
-  else if (button.dataset.demoAction === "delete-group") showToast("Deleting groups is not connected in this prototype.")
   else if (button.dataset.demoAction === "edit-view") showToast("Editing saved views is not connected in this prototype.")
-  else if (button.dataset.demoAction === "delete-view") showToast("Deleting saved views is not connected in this prototype.")
 })
+
+$("#delete-selected").addEventListener("click", () => showToast("Deleting selected saved views is not connected in this prototype. No data was removed."))
 
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return
@@ -492,7 +489,7 @@ document.querySelectorAll("button.nav-item").forEach((button) => {
   })
 })
 
-$("#grid-toggle").addEventListener("click", () => {
+$("#grid-toggle")?.addEventListener("click", () => {
   const visible = $("#grid-toggle").getAttribute("aria-pressed") !== "true"
   $("#grid-toggle").setAttribute("aria-pressed", String(visible))
   $("#grid-overlay").setAttribute("aria-hidden", String(!visible))
@@ -505,7 +502,7 @@ function toggleNavigation() {
   $("#collapse-button").setAttribute("aria-label", open ? "Collapse navigation" : "Expand navigation")
   $("#mobile-menu").setAttribute("aria-expanded", String(open))
   $("#mobile-menu").setAttribute("aria-label", open ? "Close navigation" : "Open navigation")
-  $("#grid-overlay").classList.toggle("visible", $("#grid-toggle").getAttribute("aria-pressed") === "true")
+  $("#grid-overlay").classList.toggle("visible", $("#grid-toggle")?.getAttribute("aria-pressed") === "true")
 }
 
 $("#collapse-button").addEventListener("click", toggleNavigation)

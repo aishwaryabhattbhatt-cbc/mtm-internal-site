@@ -1,8 +1,33 @@
-import { loadState, saveState, newId, localText, approveDue, selectIdeas, findSimilar } from "./data.js"
-import { messages } from "./translations.js"
+import { loadState, saveState, newId, localText, approveDue, selectIdeas, findSimilar } from "./variants/support-1/data.js"
+import { messages } from "./variants/support-1/translations.js"
+
+const communityUrl = new URL("./variants/support-1/?view=community", import.meta.url)
+
+async function loadSupport() {
+  const response = await fetch(new URL("./support.html", import.meta.url))
+  if (!response.ok) throw new Error(`Could not load support UI: ${response.status}`)
+  const markup = new DOMParser().parseFromString(await response.text(), "text/html")
+  const actions = markup.querySelector("#support-actions")
+  document.querySelector(".topbar-actions").append(actions.content)
+  actions.remove()
+  document.body.append(...markup.body.childNodes)
+  document.querySelector(".topbar").classList.add("global-support-header")
+  document.querySelector("#support-open").href = communityUrl.href
+}
+
+await loadSupport().catch((error) => {
+  console.error("Could not initialize support", error)
+  const notice = document.createElement("p")
+  notice.className = "support-error"
+  notice.setAttribute("role", "alert")
+  notice.textContent = "Feedback is unavailable. Reload the page to try again."
+  document.querySelector("main").prepend(notice)
+  throw error
+})
 
 const $ = (selector) => document.querySelector(selector)
 const $$ = (selector) => [...document.querySelectorAll(selector)]
+const supportView = $("#support-view")
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char])
 const areas = ["dashboard", "reports", "forecasting", "yourdata", "overall", "other"]
 const kinds = ["problem", "improvement", "feature", "general"]
@@ -88,13 +113,13 @@ function browserName() {
 }
 
 function currentArea() {
-  if (!$("#support-view").hidden) return "overall"
+  if (supportView && !supportView.hidden) return "overall"
   const active = $(".nav-item.active[data-page]")?.dataset.page
   return areas.includes(active) ? active : "overall"
 }
 
 function contextPage() {
-  return $("#support-view").hidden ? currentArea() : "support"
+  return supportView && !supportView.hidden ? "support" : currentArea()
 }
 
 function updateContext() {
@@ -103,7 +128,7 @@ function updateContext() {
 }
 
 function translate() {
-  for (const selector of ["#support-view", "#feedback-drawer", "#support-toast", "#support-open", "#feedback-open"]) $(selector).lang = language
+  $$("#support-view, #feedback-drawer, #support-toast, #support-open, #feedback-open").forEach((node) => { node.lang = language })
   $$("[data-i18n]").forEach((node) => { node.textContent = t(node.dataset.i18n) })
   $$("[data-i18n-aria]").forEach((node) => node.setAttribute("aria-label", t(node.dataset.i18nAria)))
   $$("[data-i18n-title]").forEach((node) => { node.title = t(node.dataset.i18nTitle) })
@@ -116,9 +141,11 @@ function translate() {
   })
   radioOptions("feedback-kind", kinds, "problem")
   radioOptions("feedback-area", areas, currentArea())
-  options($("#board-area"), ["allAreas", ...areas], "allAreas")
-  options($("#board-sort"), ["popular", "newest"], "popular")
-  if (!$("#support-view").hidden) $("#page-title").textContent = t("support")
+  if (supportView) {
+    options($("#board-area"), ["allAreas", ...areas], "allAreas")
+    options($("#board-sort"), ["popular", "newest"], "popular")
+    if (!supportView.hidden) $("#page-title-text").textContent = t("support")
+  }
   updateFields()
   updateContext()
   render()
@@ -126,11 +153,11 @@ function translate() {
 
 function updateFields() {
   const kind = radioValue("feedback-kind")
-  $("#description-label").textContent = t(kind === "problem" ? "problemDescription" : kind === "general" ? "generalDescription" : "ideaDescription")
+  $("#description-label-text").textContent = t(kind === "problem" ? "problemDescription" : kind === "general" ? "generalDescription" : "ideaDescription")
   $("#extra-fields").hidden = kind === "general"
   $("#feedback-extra-field").hidden = !eligible(kind)
-  $("#extra-label").textContent = t("benefit")
-  $("#impact-label").textContent = t(kind === "problem" ? "impact" : "frequency")
+  $("#extra-label-text").textContent = t("benefit")
+  $("#impact-label-text").textContent = t(kind === "problem" ? "impact" : "frequency")
   const impactOptions = kind === "problem" ? ["unspecified", "minor", "workaround", "blocked"] : ["unspecified", "occasionally", "regularly", "daily"]
   radioOptions("feedback-impact", impactOptions, "unspecified")
   if (!$("#description-error").hidden) $("#description-error").textContent = t("descriptionRequired")
@@ -158,7 +185,7 @@ function showSupport(show, focus = true) {
   $("#app-shell").classList.toggle("support-active", show)
   if (show) {
     $("#support-open").setAttribute("aria-current", "page")
-    $("#page-title").textContent = t("support")
+    $("#page-title-text").textContent = t("support")
     $("#page-title").lang = language
     setView("board")
     if (!wasOpen) window.scrollTo(0, 0)
@@ -166,7 +193,7 @@ function showSupport(show, focus = true) {
   } else {
     $("#support-open").removeAttribute("aria-current")
     $("#page-title").removeAttribute("lang")
-    $("#page-title").textContent = $(".nav-item.active[data-page] .nav-label")?.textContent || "Reports"
+    $("#page-title-text").textContent = $(".nav-item.active[data-page] .nav-label")?.textContent || "Reports"
     if (wasOpen) window.scrollTo(0, pageScroll)
     if (wasOpen && focus) supportFocus?.focus()
   }
@@ -176,6 +203,10 @@ function showSupport(show, focus = true) {
 }
 
 function openSupport(view = "board") {
+  if (!supportView) {
+    window.location.assign(communityUrl)
+    return
+  }
   if ($("#support-view").hidden) {
     const url = new URL(window.location.href)
     url.searchParams.set("view", "community")
@@ -251,6 +282,7 @@ function recordMarkup(record, mine = false) {
 }
 
 function render() {
+  if (!supportView) { renderSimilar(); return }
   if (!state) {
     $("#board-list").textContent = t("loadError")
     $("#mine-list").textContent = t("loadError")
@@ -319,12 +351,13 @@ async function capture() {
 }
 
 $("#support-open").addEventListener("click", (event) => {
+  if (!supportView) return
   if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
   event.preventDefault()
   openSupport()
 })
-$("#board-tab").addEventListener("click", () => setView("board"))
-$("#mine-tab").addEventListener("click", () => setView("mine"))
+$("#board-tab")?.addEventListener("click", () => setView("board"))
+$("#mine-tab")?.addEventListener("click", () => setView("mine"))
 $$(".support-tab").forEach((tab, index, tabs) => tab.addEventListener("keydown", (event) => {
   let next
   if (event.key === "ArrowRight") next = (index + 1) % tabs.length
@@ -337,7 +370,7 @@ $$(".support-tab").forEach((tab, index, tabs) => tab.addEventListener("keydown",
   tabs[next].focus()
 }))
 $("#feedback-open").addEventListener("click", () => openFeedback("header"))
-$("#suggest-open").addEventListener("click", () => openFeedback("community"))
+$("#suggest-open")?.addEventListener("click", () => openFeedback("community"))
 $("#feedback-close").addEventListener("click", () => closeFeedback())
 $("#feedback-scrim").addEventListener("click", () => closeFeedback())
 $("#feedback-kind").addEventListener("change", updateFields)
@@ -405,8 +438,8 @@ $("#feedback-form").addEventListener("submit", (event) => {
   button.textContent = t("submit")
 })
 
-for (const selector of ["#board-search", "#board-area", "#board-sort"]) $(selector).addEventListener(selector === "#board-search" ? "input" : "change", render)
-$("#support-view").addEventListener("click", (event) => {
+for (const selector of ["#board-search", "#board-area", "#board-sort"]) $(selector)?.addEventListener(selector === "#board-search" ? "input" : "change", render)
+supportView?.addEventListener("click", (event) => {
   const vote = event.target.closest("[data-vote]")
   if (vote && commit((next) => {
     const record = next.records.find((item) => item.id === vote.dataset.vote)
@@ -418,6 +451,12 @@ $("#support-view").addEventListener("click", (event) => {
 $("#similar-ideas").addEventListener("click", (event) => {
   const button = event.target.closest("[data-similar]")
   if (!button) return
+  if (!supportView) {
+    const url = new URL(communityUrl)
+    url.hash = `idea-${button.dataset.similar}`
+    window.location.assign(url)
+    return
+  }
   closeFeedback(false)
   lastFocus?.focus()
   $("#board-search").value = ""
@@ -429,7 +468,7 @@ $("#similar-ideas").addEventListener("click", (event) => {
 })
 $$("[data-language]").forEach((button) => button.addEventListener("click", () => { language = button.dataset.language; translate() }))
 $$(".nav-item[data-page]").forEach((button) => button.addEventListener("click", () => {
-  if ($("#support-view").hidden) return
+  if (!supportView || supportView.hidden) return
   if (!navigatingHistory) {
     const url = new URL(window.location.href)
     url.searchParams.delete("view")
@@ -438,6 +477,7 @@ $$(".nav-item[data-page]").forEach((button) => button.addEventListener("click", 
   showSupport(false, false)
 }, true))
 window.addEventListener("popstate", () => {
+  if (!supportView) return
   const url = new URL(window.location.href)
   const page = url.searchParams.get("page") === "dashboard" ? "dashboard" : "reports"
   if ($(".nav-item.active[data-page]")?.dataset.page !== page) {
@@ -450,7 +490,7 @@ window.addEventListener("popstate", () => {
 })
 document.addEventListener("keydown", (event) => {
   if ($("#feedback-drawer").hidden) {
-    if (!$("#support-view").hidden && event.key === "Escape") event.stopImmediatePropagation()
+    if (supportView && !supportView.hidden && event.key === "Escape") event.stopImmediatePropagation()
     return
   }
   if (event.key === "Escape") { event.preventDefault(); event.stopImmediatePropagation(); closeFeedback(); return }
@@ -460,16 +500,24 @@ document.addEventListener("keydown", (event) => {
   else if (!event.shiftKey && document.activeElement === focusable.at(-1)) { event.preventDefault(); focusable[0].focus() }
 }, true)
 
-$("#board-list").textContent = t("loading")
-$("#mine-list").textContent = t("loading")
+if (supportView) {
+  $("#board-list").textContent = t("loading")
+  $("#mine-list").textContent = t("loading")
+}
 try {
   state = loadState()
   scheduleReview()
 } catch (error) {
   console.error("Could not load local feedback", error)
-  $("#board-list").textContent = t("loadError")
-  $("#mine-list").textContent = t("loadError")
+  toast(t("loadError"))
 }
 translate()
-showSupport(new URL(window.location.href).searchParams.get("view") === "community", false)
+if (supportView) {
+  showSupport(new URL(window.location.href).searchParams.get("view") === "community", false)
+  const idea = window.location.hash && document.getElementById(window.location.hash.slice(1))
+  if (idea) {
+    idea.scrollIntoView({ block: "center" })
+    idea.querySelector("[data-vote]")?.focus()
+  }
+}
 $("#feedback-open").disabled = false

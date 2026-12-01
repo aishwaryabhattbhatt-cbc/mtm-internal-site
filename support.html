@@ -1,0 +1,33 @@
+<template id="support-actions">
+  <a href="./variants/support-1/?view=community" class="filter-button support-topbar-button" id="support-open" data-i18n-aria="support" data-i18n-title="support" aria-label="Community" title="Community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.2a3 3 0 0 1 0 5.6M18 14a5 5 0 0 1 3 4.6V20"/></svg></a>
+  <button type="button" class="filter-button support-topbar-button" id="feedback-open" aria-controls="feedback-drawer" aria-expanded="false" data-i18n-aria="giveFeedback" data-i18n-title="giveFeedback" aria-label="Give feedback" title="Give feedback" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M12 8v5M9.5 10.5h5"/></svg></button>
+</template>
+<div class="feedback-scrim" id="feedback-scrim" hidden></div>
+<aside class="feedback-drawer" id="feedback-drawer" role="dialog" aria-modal="true" aria-labelledby="feedback-title" hidden>
+  <div class="feedback-heading"><h2 id="feedback-title" data-i18n="feedbackTitle">Help us improve</h2><button type="button" id="feedback-close" class="feedback-close" data-i18n-aria="close" aria-label="Close feedback">&times;</button></div>
+  <form id="feedback-form" novalidate>
+    <div class="support-error" id="feedback-error" role="alert" tabindex="-1" hidden></div>
+    <fieldset class="radio-field"><legend><span class="feedback-question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"/></svg><span data-i18n="kind">Feedback type</span></span></legend><div class="radio-grid" id="feedback-kind"></div></fieldset>
+    <fieldset class="radio-field" aria-describedby="area-hint"><legend><span class="feedback-question"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-i18n="area">Product area</span></span></legend><div class="radio-grid" id="feedback-area"></div><small id="area-hint" data-i18n="areaHint">Suggested from your current page; you can change it.</small></fieldset>
+    <label for="feedback-description" id="description-label" class="feedback-question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg><span id="description-label-text"></span></label>
+    <textarea id="feedback-description" rows="4" required maxlength="2000" aria-describedby="description-error"></textarea>
+    <small id="description-error" class="field-error" hidden></small>
+    <div id="similar-ideas"></div>
+    <div id="extra-fields">
+      <div id="feedback-extra-field"><label for="feedback-extra" id="extra-label" class="feedback-question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7L21 9.6l-4.5 4.4 1.1 6.2-5.6-3-5.6 3L7.5 14 3 9.6l6.2-.9z"/></svg><span id="extra-label-text"></span></label><textarea id="feedback-extra" rows="2" maxlength="2000"></textarea></div>
+      <fieldset class="radio-field"><legend id="impact-label"><span class="feedback-question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10h4v10M10 20V4h4v16M16 20v-7h4v7"/></svg><span id="impact-label-text"></span></span></legend><div class="radio-grid" id="feedback-impact"></div></fieldset>
+    </div>
+    <fieldset class="attachment-field">
+      <legend><span class="feedback-question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h4l2-3h4l2 3h4v14H4z"/><circle cx="12" cy="12" r="4"/></svg><span data-i18n="screenshot">Screenshot</span></span></legend>
+      <div class="support-actions"><button type="button" class="support-button" id="capture" data-i18n="capture">Take screenshot</button><button type="button" class="support-button" id="upload-button" data-i18n="upload">Upload image</button><input id="upload" type="file" accept="image/png,image/jpeg,image/webp" hidden /></div>
+      <small data-i18n="captureHint">Choose this tab or window in the browser picker. Review the image and avoid sensitive information.</small>
+      <div id="image-box" hidden><img id="image-preview" alt="" data-i18n-alt="screenshotPreview" /><button type="button" class="support-button" id="remove-image" data-i18n="removeImage">Remove screenshot</button></div>
+      <p id="image-error" class="field-error" role="alert" hidden></p>
+    </fieldset>
+    <label class="support-check"><input id="include-context" type="checkbox" checked /><span data-i18n="includeContext">Include page and browser context</span></label>
+    <small id="context-info"></small>
+    <label class="support-check"><input id="contact-consent" type="checkbox" /><span data-i18n="contact">You may contact me about this feedback</span></label>
+    <button type="submit" id="feedback-submit" class="support-button support-primary" data-i18n="submit">Submit feedback</button>
+  </form>
+</aside>
+<div id="support-toast" class="support-toast" role="status" aria-live="polite" hidden></div>
