@@ -6,7 +6,7 @@
     <title>YourData iteration 3 | MTM</title>
     <link rel="stylesheet" href="../../tokens.css" />
     <link rel="stylesheet" href="../../reports.css" />
-    <link rel="stylesheet" href="./styles.css?v=20261201-35" />
+    <link rel="stylesheet" href="./styles.css?v=20261208-10" />
     <link rel="stylesheet" href="../../support.css" />
   </head>
   <body>
@@ -49,9 +49,7 @@
         <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation" aria-expanded="false" type="button"><span></span><span></span><span></span></button>
         <h1 class="page-title-with-icon" id="page-title"><img class="page-title-icon" src="/assets/32fa6.svg" alt="" /><span>YourData</span></h1>
         <div class="topbar-actions">
-          <!-- Grid overlay control is temporarily disabled; uncomment to restore.
           <button class="topbar-grid-toggle grid-text-toggle" id="grid-toggle" type="button" aria-label="Toggle 12-column grid" aria-pressed="false" title="Toggle 12-column grid"><span>Grid</span></button>
-          -->
           <div class="language-switch" role="group" aria-label="Language">
             <button type="button" data-language="fr" aria-pressed="false"><img src="/assets/c265a.svg" alt="" /> FR</button>
             <button class="active" type="button" data-language="en" aria-pressed="true"><img src="/assets/d2a77.svg" alt="" /> EN</button>
@@ -91,13 +89,20 @@
                 </header>
 
                 <div class="group-context">
-                  <div class="context-row variable-row"><span class="context-label">Variables</span><div class="variable-list"></div></div>
-                  <div class="context-row filter-row" hidden><span class="context-label">Filters</span><div class="filter-list"></div></div>
+                  <div class="context-summary">
+                    <div class="context-row row-variable-row" hidden><span class="context-label">Row variables</span><div class="row-variable-list variable-list"></div></div>
+                    <div class="context-row column-variable-row" hidden><span class="context-label">Column variables</span><div class="column-variable-list variable-list"></div></div>
+                    <div class="context-row filter-row" hidden><span class="context-label">Filters</span><div class="filter-list"></div></div>
+                  </div>
+                  <button class="action-button secondary table-toggle" type="button" aria-expanded="false">
+                    <span class="table-toggle-label">View tables</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                  </button>
                 </div>
-                <div class="table-wrap">
+                <div class="table-wrap" hidden>
                   <table class="saved-table">
-                    <colgroup><col /><col /><col /><col /><col /><col /></colgroup>
-                    <thead><tr><th scope="col"><span class="sr-only">Select</span></th><th scope="col">Type</th><th scope="col">Saved view</th><th scope="col">Details</th><th scope="col">Last updated</th><th scope="col">Actions</th></tr></thead>
+                    <colgroup><col /><col /><col /><col /><col /></colgroup>
+                    <thead><tr><th scope="col"><span class="sr-only">Select</span></th><th scope="col">Type</th><th scope="col">Saved view</th><th scope="col">Details</th><th scope="col">Actions</th></tr></thead>
                     <tbody class="saved-view-list"></tbody>
                   </table>
                 </div>
@@ -149,7 +154,7 @@
       </div>
     </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-    <script type="module" src="./script.js?v=20261130-33"></script>
+    <script type="module" src="./script.js?v=20261208-05"></script>
     <script type="module" src="../../support.js"></script>
   </body>
 </html>

@@ -212,9 +212,19 @@ function renderGroups() {
     panel.querySelector(".group-name-text").textContent = group.title.startsWith(productPrefix)
       ? group.title.slice(productPrefix.length)
       : group.title
-    const variables = panel.querySelector(".variable-list")
-    panel.querySelector(".variable-row").hidden = group.variables.length === 0
-    group.variables.forEach((variable) => variables.append(makeElement("span", "variable-item", variable)))
+    const tableWrap = panel.querySelector(".table-wrap")
+    const tableToggle = panel.querySelector(".table-toggle")
+    tableWrap.id = `saved-views-${group.id}`
+    tableToggle.setAttribute("aria-controls", tableWrap.id)
+    tableToggle.setAttribute("aria-label", `View saved tables for ${group.title}`)
+    const rowVariables = group.variables.slice(0, 1)
+    const columnVariables = group.variables.slice(1)
+    const rowVariableRow = panel.querySelector(".row-variable-row")
+    const columnVariableRow = panel.querySelector(".column-variable-row")
+    rowVariableRow.hidden = rowVariables.length === 0
+    columnVariableRow.hidden = columnVariables.length === 0
+    rowVariables.forEach((variable) => panel.querySelector(".row-variable-list").append(makeElement("span", "variable-item", variable)))
+    columnVariables.forEach((variable) => panel.querySelector(".column-variable-list").append(makeElement("span", "variable-item", variable)))
     const filterRow = panel.querySelector(".filter-row")
     filterRow.hidden = group.filters.length === 0
     const filters = panel.querySelector(".filter-list")
@@ -223,7 +233,10 @@ function renderGroups() {
       const separator = filter.indexOf(":")
       if (separator >= 0) {
         const content = makeElement("span")
-        content.append(makeElement("span", "filter-category", filter.slice(0, separator + 1)), document.createTextNode(filter.slice(separator + 1)))
+        content.append(
+          makeElement("span", "filter-category", filter.slice(0, separator + 1)),
+          makeElement("span", "filter-value", filter.slice(separator + 1)),
+        )
         chip.append(content)
       } else {
         chip.textContent = filter
@@ -260,7 +273,6 @@ function renderGroups() {
       const nameCell = makeElement("td")
       nameCell.append(makeElement("span", "view-name", view.title))
       const detailsCell = makeElement("td", "view-details", view.details)
-      const dateCell = makeElement("td", "", view.updated)
 
       const optionsCell = makeElement("td")
       const actions = makeElement("div", "view-actions")
@@ -275,7 +287,7 @@ function renderGroups() {
         createRowAction(view),
       )
       optionsCell.append(actions)
-      row.append(selectionCell, typeCell, nameCell, detailsCell, dateCell, optionsCell)
+      row.append(selectionCell, typeCell, nameCell, detailsCell, optionsCell)
       savedViewList.append(row)
     })
     savedGroupsElement.append(panel)
@@ -361,6 +373,18 @@ function closeCreateMenus(except) {
 }
 
 document.addEventListener("click", (event) => {
+  const tableToggle = event.target.closest(".table-toggle")
+  if (tableToggle) {
+    const panel = tableToggle.closest(".detail-panel")
+    const tableWrap = panel.querySelector(".table-wrap")
+    const expanded = tableToggle.getAttribute("aria-expanded") !== "true"
+    const groupTitle = panel.getAttribute("aria-label")
+    tableToggle.setAttribute("aria-expanded", String(expanded))
+    tableToggle.setAttribute("aria-label", `${expanded ? "Hide" : "View"} saved tables for ${groupTitle}`)
+    tableToggle.querySelector(".table-toggle-label").textContent = expanded ? "Hide tables" : "View tables"
+    tableWrap.hidden = !expanded
+    return
+  }
   const toggle = event.target.closest(".create-toggle")
   if (toggle) {
     const menu = toggle.closest(".create-menu")
