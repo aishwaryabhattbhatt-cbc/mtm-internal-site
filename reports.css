@@ -54,7 +54,7 @@ body { margin: var(--space-0); min-width: 20rem; }
 .brand span, .nav-label, .profile span { opacity: 0; white-space: nowrap; font: var(--type-navigation); transition: opacity 120ms ease; }
 .nav-open .brand span, .nav-open .nav-label, .nav-open .profile span { opacity: 1; transition-delay: 100ms; }
 nav { display: flex; flex-direction: column; gap: var(--space-0-5); margin-top: var(--space-4); }
-.nav-item, .profile { width: 13.75rem; height: 2.5rem; display: flex; align-items: center; gap: var(--space-1); padding: var(--space-0); border: var(--border-width) solid transparent; border-radius: var(--radius-md); color: var(--color-text-strong); background: transparent; text-align: left; }
+.nav-item, .profile { width: 13.75rem; height: 2.5rem; display: flex; align-items: center; gap: var(--space-1); padding: var(--space-0); border: var(--border-width) solid transparent; border-radius: var(--radius-md); color: var(--color-text-strong); background: transparent; text-align: left; text-decoration: none; }
 .nav-item:hover { border-color: var(--color-border-accent); background: var(--color-surface-hover); }
 .profile:hover { background: var(--color-surface-hover-neutral); }
 .nav-item.active { border-color: var(--color-border-accent); background: var(--color-surface-hover); }

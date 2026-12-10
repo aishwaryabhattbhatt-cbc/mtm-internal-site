@@ -216,7 +216,7 @@ function renderGroups() {
     const tableToggle = panel.querySelector(".table-toggle")
     tableWrap.id = `saved-views-${group.id}`
     tableToggle.setAttribute("aria-controls", tableWrap.id)
-    tableToggle.setAttribute("aria-label", `View saved tables for ${group.title}`)
+    tableToggle.setAttribute("aria-label", `View saved views for ${group.title}`)
     const rowVariables = group.variables.slice(0, 1)
     const columnVariables = group.variables.slice(1)
     const rowVariableRow = panel.querySelector(".row-variable-row")
@@ -380,8 +380,8 @@ document.addEventListener("click", (event) => {
     const expanded = tableToggle.getAttribute("aria-expanded") !== "true"
     const groupTitle = panel.getAttribute("aria-label")
     tableToggle.setAttribute("aria-expanded", String(expanded))
-    tableToggle.setAttribute("aria-label", `${expanded ? "Hide" : "View"} saved tables for ${groupTitle}`)
-    tableToggle.querySelector(".table-toggle-label").textContent = expanded ? "Hide tables" : "View tables"
+    tableToggle.setAttribute("aria-label", `${expanded ? "Hide" : "View"} saved views for ${groupTitle}`)
+    tableToggle.querySelector(".table-toggle-label").textContent = expanded ? "Hide saved views" : "View saved views"
     tableWrap.hidden = !expanded
     return
   }
