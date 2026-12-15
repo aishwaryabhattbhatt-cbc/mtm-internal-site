@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Design system handoff plan | MTM</title>
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./design-system-plan.css" />
+  </head>
+  <body>
+    <header class="plan-header">
+      <div class="plan-header-copy">
+        <a class="back-link" href="./">Back to MTM</a>
+        <p class="eyebrow">Design-system side quest</p>
+        <h1>Developer handoff plan</h1>
+        <p class="lede">A staged, design-only process. Review one step at a time; nothing advances until you approve it.</p>
+      </div>
+      <div class="progress-card" aria-label="Plan progress">
+        <span>Current progress</span>
+        <strong>Step 2 of 11</strong>
+        <small>System taxonomy</small>
+      </div>
+    </header>
+
+    <main>
+      <nav class="step-nav" aria-label="Plan steps">
+        <a class="step-link complete" href="#step-1"><span>1</span> Inventory</a>
+        <a class="step-link current" href="#step-2" aria-current="step"><span>2</span> Taxonomy</a>
+        <span class="step-link"><span>3</span> Tokens</span>
+        <span class="step-link"><span>4</span> Components</span>
+        <span class="step-link"><span>5</span> Blocks</span>
+        <span class="step-link"><span>6</span> Catalog</span>
+        <span class="step-link"><span>7</span> Page maps</span>
+        <span class="step-link"><span>8</span> Assets</span>
+        <span class="step-link"><span>9</span> Handoff docs</span>
+        <span class="step-link"><span>10</span> Validation</span>
+        <span class="step-link"><span>11</span> Governance</span>
+      </nav>
+
+      <section class="review-hero" id="step-1">
+        <div>
+          <p class="eyebrow">Step 1 review</p>
+          <h2>Existing UI inventory</h2>
+          <p>Review what is shared, what stays page-specific, and which inconsistencies should be standardized first.</p>
+        </div>
+        <span class="status-badge">Approval required</span>
+      </section>
+
+      <section class="summary-grid" aria-label="Inventory summary">
+        <article class="summary-card">
+          <span>Shared foundations</span>
+          <strong>10</strong>
+          <p>Shell, navigation, typography, tokens, controls, and grid behavior.</p>
+        </article>
+        <article class="summary-card">
+          <span>Reusable candidates</span>
+          <strong>18</strong>
+          <p>Primitives and components available for normalization.</p>
+        </article>
+        <article class="summary-card">
+          <span>Product blocks</span>
+          <strong>11</strong>
+          <p>Larger reusable compositions across the approved pages.</p>
+        </article>
+        <article class="summary-card">
+          <span>Priority issues</span>
+          <strong>8</strong>
+          <p>Differences that need explicit standardization decisions.</p>
+        </article>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">01 / Foundation</p>
+          <h2>What is already shared</h2>
+        </div>
+        <div class="three-column">
+          <article class="info-card">
+            <h3>Application shell</h3>
+            <p>Sidebar, brand, navigation, profile/logout, collapse control, mobile menu, fixed top bar, page title, language selector, and grid overlay.</p>
+          </article>
+          <article class="info-card">
+            <h3>Design tokens</h3>
+            <p>Locally hosted Roboto, 17 typography recipes, semantic colors, spacing, radius, borders, elevation, shell, and grid dimensions.</p>
+          </article>
+          <article class="info-card">
+            <h3>Interaction language</h3>
+            <p>Blue selection and hover, white surfaces, neutral borders, black primary actions, rounded controls, and persistent shell geometry.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">02 / Classification</p>
+          <h2>Reusable inventory</h2>
+        </div>
+        <div class="inventory-grid">
+          <article class="inventory-column">
+            <h3>Components</h3>
+            <ul>
+              <li>Button and IconButton</li>
+              <li>NavigationItem</li>
+              <li>LanguageSelector</li>
+              <li>SearchInput and SearchSuggestions</li>
+              <li>Tabs</li>
+              <li>Checkbox and Radio</li>
+              <li>RemovableChip, Badge, and FilterCategory</li>
+              <li>SegmentedControl and ToggleButtonGroup</li>
+              <li>Toast / StatusMessage</li>
+              <li>Drawer / Dialog / Popover</li>
+              <li>Empty, Error, Helper, and FieldError states</li>
+              <li>DataTable and responsive data list</li>
+              <li>Accordion / Details</li>
+            </ul>
+          </article>
+          <article class="inventory-column">
+            <h3>Patterns</h3>
+            <ul>
+              <li>Search, suggest, and select</li>
+              <li>Filter, select, and remove chips</li>
+              <li>Select rows and reveal bulk actions</li>
+              <li>Open create and export menus</li>
+              <li>Dismiss overlays and restore focus</li>
+              <li>Collapse desktop navigation to mobile</li>
+              <li>Persistent page action footer</li>
+            </ul>
+          </article>
+          <article class="inventory-column">
+            <h3>Blocks</h3>
+            <ul>
+              <li>ApplicationShell</li>
+              <li>ReportsSearchAndFilterBlock</li>
+              <li>ReportGrid / ReportList</li>
+              <li>ReportPreviewDrawer</li>
+              <li>AskMTMPanel</li>
+              <li>SavedDataGroup and SavedViewsTable</li>
+              <li>ExportDrawer</li>
+              <li>ForecastFilterBlock and ChartWorkspace</li>
+              <li>ChartSettingsPopover</li>
+              <li>AssumptionsDrawer and VideoDrawer</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">03 / Boundary</p>
+          <h2>What remains page-specific</h2>
+        </div>
+        <div class="scope-list">
+          <span>Report metadata and report-card content logic</span>
+          <span>Ask MTM copy and response behavior</span>
+          <span>Saved-data grouping and export details</span>
+          <span>Forecast chart rendering, series semantics, and assumptions</span>
+        </div>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">04 / Findings</p>
+          <h2>Eight priorities to standardize</h2>
+        </div>
+        <ol class="finding-list">
+          <li><strong>Three button families</strong><p><code>action-button</code>, <code>preview-action</code>, and <code>support-button</code> overlap but use separate sizing, typography, padding, and disabled behavior.</p></li>
+          <li><strong>Four overlay treatments</strong><p>Report preview, export, assumptions, and videos use different semantics and focus-management approaches.</p></li>
+          <li><strong>Two filter implementations</strong><p>Reports and Forecasting duplicate and diverge in container, chip, checkbox, and panel rules.</p></li>
+          <li><strong>Shared shell duplication</strong><p>Page files repeat shell markup and behavior while global styles still live in Reports-specific CSS.</p></li>
+          <li><strong>Inconsistent table roles</strong><p>YourData table cells mix caption and body-small treatments rather than the shared list/table guidance.</p></li>
+          <li><strong>Incomplete feedback tokens</strong><p>Error and destructive colors are hard-coded in page-specific CSS.</p></li>
+          <li><strong>Inconsistent overlay accessibility</strong><p>Native and custom overlays provide different levels of focus trapping and focus restoration.</p></li>
+          <li><strong>Duplicated shell behavior</strong><p>Navigation, profile, mobile menu, and state are implemented separately in multiple scripts.</p></li>
+        </ol>
+      </section>
+
+      <section class="review-section approval-section">
+        <div class="section-heading">
+          <p class="eyebrow">Step 1 approval</p>
+          <h2>What you are approving</h2>
+          <p>Approval unlocks Step 2 only: naming, ownership, canonical references, and exception rules.</p>
+        </div>
+        <label class="approval-choice"><input type="checkbox" /> The listed components and patterns represent the reusable UI.</label>
+        <label class="approval-choice"><input type="checkbox" /> The listed page-specific behavior stays outside the component system.</label>
+        <label class="approval-choice"><input type="checkbox" /> The eight issues are the correct standardization priorities.</label>
+        <label class="approval-choice"><input type="checkbox" /> Step 2 may define naming, ownership, canonical references, and exceptions.</label>
+        <div class="approval-note approved">
+          <strong>Step 1 approved</strong>
+          <span>Community and feedback functionality is excluded as Phase 2 work.</span>
+        </div>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">Evidence</p>
+          <h2>Pages and files reviewed</h2>
+        </div>
+        <div class="file-list">
+          <code>index.html</code>
+          <code>reports.html</code>
+          <code>reports.css</code>
+          <code>reports.js</code>
+          <code>yourdata.html</code>
+          <code>yourdata.css</code>
+          <code>yourdata.js</code>
+          <code>forecasting.html</code>
+          <code>forecasting.css</code>
+          <code>forecasting.js</code>
+          <code>tokens.css</code>
+          <code>TYPOGRAPHY.md</code>
+        </div>
+      </section>
+
+      <section class="review-hero" id="step-2">
+        <div>
+          <p class="eyebrow">Step 2 review</p>
+          <h2>Design-system taxonomy</h2>
+          <p>Review how the system is named, what owns each rule, and which approved page is canonical for each shared pattern.</p>
+        </div>
+        <span class="status-badge">Approval required</span>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">01 / Artifact hierarchy</p>
+          <h2>Use one shared vocabulary</h2>
+        </div>
+        <div class="taxonomy-grid">
+          <article class="taxonomy-card">
+            <span>Foundation</span>
+            <h3>Token or global rule</h3>
+            <p>A color, type recipe, spacing unit, radius, elevation, motion rule, grid rule, or accessibility baseline.</p>
+          </article>
+          <article class="taxonomy-card">
+            <span>Primitive</span>
+            <h3>Behavioral building block</h3>
+            <p>The smallest reusable interface element, with one clear responsibility and no product-specific content.</p>
+          </article>
+          <article class="taxonomy-card">
+            <span>Component</span>
+            <h3>Styled reusable UI unit</h3>
+            <p>A complete control or display element with documented anatomy, variants, states, and accessibility behavior.</p>
+          </article>
+          <article class="taxonomy-card">
+            <span>Pattern</span>
+            <h3>Repeatable interaction</h3>
+            <p>A documented user flow or behavior composed from components, such as search/select or filter/remove.</p>
+          </article>
+          <article class="taxonomy-card">
+            <span>Block</span>
+            <h3>Product-specific composition</h3>
+            <p>An opinionated MTM composition such as Reports Browser, SavedData Library, or Forecast Workspace.</p>
+          </article>
+          <article class="taxonomy-card">
+            <span>Page</span>
+            <h3>Route composition</h3>
+            <p>One page assembled from blocks and page-only content. A page is not automatically reusable.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">02 / Naming</p>
+          <h2>Stable names across design and development</h2>
+        </div>
+        <div class="rule-grid">
+          <article class="rule-card"><strong>Components</strong><code>AppShell</code><code>Button</code><code>IconButton</code><code>DataTable</code></article>
+          <article class="rule-card"><strong>Variants</strong><code>tone</code><code>size</code><code>state</code><code>density</code></article>
+          <article class="rule-card"><strong>Tokens</strong><code>color.surface.default</code><code>space.4</code><code>type.control</code></article>
+          <article class="rule-card"><strong>Blocks</strong><code>ReportsBrowser</code><code>SavedDataLibrary</code><code>ForecastWorkspace</code></article>
+        </div>
+        <p class="section-note">Names describe purpose, not implementation or appearance. Avoid names such as “blue button,” “small filter,” or “right drawer.”</p>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">03 / Ownership</p>
+          <h2>Canonical source by decision type</h2>
+        </div>
+        <div class="ownership-table">
+          <div class="ownership-row owner-head"><span>Decision</span><span>Canonical reference</span><span>Rule</span></div>
+          <div class="ownership-row"><strong>Foundation tokens</strong><span><code>tokens.css</code></span><span>One semantic source owns each value.</span></div>
+          <div class="ownership-row"><strong>Typography usage</strong><span><code>TYPOGRAPHY.md</code> + <code>tokens.css</code></span><span>Pages select recipes by purpose, not font size.</span></div>
+          <div class="ownership-row"><strong>Global shell</strong><span>Approved root / Reports shell</span><span>Sidebar and top bar geometry are shared across built pages.</span></div>
+          <div class="ownership-row"><strong>Search and filtering</strong><span>Reports</span><span>Reports owns the common pattern; Forecasting may define a dense domain variant.</span></div>
+          <div class="ownership-row"><strong>Tabs and data tables</strong><span>YourData</span><span>Use these as the canonical interaction and responsive references.</span></div>
+          <div class="ownership-row"><strong>Chart workspace</strong><span>Forecasting</span><span>Chart rendering is page/domain-specific until another chart page requires reuse.</span></div>
+          <div class="ownership-row"><strong>Overlay behavior</strong><span>System contract after consolidation</span><span>No current page is canonical until Step 4 defines one shared interaction contract.</span></div>
+          <div class="ownership-row"><strong>Buttons</strong><span>System contract after consolidation</span><span>Shared variants must reconcile action and preview controls; page CSS cannot remain the source.</span></div>
+        </div>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">04 / Exceptions</p>
+          <h2>How page-specific differences are handled</h2>
+        </div>
+        <div class="two-column">
+          <article class="info-card">
+            <h3>Allowed exception</h3>
+            <p>A page may override layout, density, content, or domain behavior when the shared contract does not remove a required product distinction.</p>
+          </article>
+          <article class="info-card">
+            <h3>Required record</h3>
+            <p>Every exception names the component, the changed property, the reason, affected pages, and whether it should become a future shared variant.</p>
+          </article>
+        </div>
+        <div class="example-rule">
+          <strong>Example</strong>
+          <p>Forecasting filters use a denser chart-specific arrangement. This is a documented variant of the shared filter pattern, not a separate unnamed system.</p>
+        </div>
+      </section>
+
+      <section class="review-section approval-section">
+        <div class="section-heading">
+          <p class="eyebrow">Step 2 approval</p>
+          <h2>What you are approving</h2>
+          <p>Approval unlocks Step 3 only: normalizing the token model.</p>
+        </div>
+        <label class="approval-choice"><input type="checkbox" /> The foundation, primitive, component, pattern, block, and page hierarchy is correct.</label>
+        <label class="approval-choice"><input type="checkbox" /> Purpose-based naming is the right shared vocabulary.</label>
+        <label class="approval-choice"><input type="checkbox" /> The canonical page ownership above matches the approved designs.</label>
+        <label class="approval-choice"><input type="checkbox" /> Page differences must be documented as variants or exceptions.</label>
+        <div class="approval-note">
+          <strong>To approve in chat</strong>
+          <span>Write: “Approve Step 2” or describe the changes needed.</span>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
