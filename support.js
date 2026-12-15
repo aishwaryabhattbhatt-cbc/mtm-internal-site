@@ -4,10 +4,11 @@ import { messages } from "./variants/support-1/translations.js"
 const communityUrl = new URL("./variants/support-1/?view=community", import.meta.url)
 
 async function loadSupport() {
-  const response = await fetch(new URL("./support.html", import.meta.url))
+  const response = await fetch(new URL("./support.html", import.meta.url), { cache: "no-store" })
   if (!response.ok) throw new Error(`Could not load support UI: ${response.status}`)
   const markup = new DOMParser().parseFromString(await response.text(), "text/html")
   const actions = markup.querySelector("#support-actions")
+  if (!window.location.pathname.includes("/variants/")) actions.content.querySelector("#support-open")?.remove()
   const pageSupportOpen = document.querySelector("#support-open")
   if (pageSupportOpen) {
     actions.content.querySelector("#support-open")?.remove()
@@ -18,13 +19,12 @@ async function loadSupport() {
       if (link !== pageSupportOpen) link.remove()
     })
   }
-  if (document.querySelector("#assumptions-open")) {
-    document.querySelector("#feedback-open")?.insertAdjacentHTML("beforeend", "<span>Feedback</span>")
-  }
+  document.querySelector("#feedback-open")?.insertAdjacentHTML("beforeend", "<span>Feedback</span>")
   actions.remove()
   document.body.append(...markup.body.childNodes)
   document.querySelector(".topbar").classList.add("global-support-header")
-  document.querySelector("#support-open").href = communityUrl.href
+  const supportOpen = document.querySelector("#support-open")
+  if (supportOpen) supportOpen.href = communityUrl.href
 }
 
 await loadSupport().catch((error) => {
@@ -77,6 +77,27 @@ function radioOptions(id, keys, fallback) {
 function setRadio(id, value) {
   const input = $(`#${id} input[value="${value}"]`)
   if (input) input.checked = true
+}
+
+function renderFeedbackArea() {
+  const current = currentArea()
+  const selected = radioValue("feedback-area") || current
+  $("#feedback-area").innerHTML = [
+    `<label><input type="radio" name="feedback-area" value="${escapeHtml(current)}"${selected === current ? " checked" : ""}><span>${escapeHtml(t(current))} (current page)</span></label>`,
+    `<label class="other-page-option"><input type="radio" name="feedback-area" value="other"${selected === "other" ? " checked" : ""}><span>${language === "fr" ? "Autre" : "Other"}:</span><input id="feedback-page-other" type="text" maxlength="100" placeholder="Type the page name" aria-label="Other page"></label>`,
+  ].join("")
+  updateOtherPage()
+}
+
+function updateOtherPage() {
+  const showOther = radioValue("feedback-area") === "other"
+  $("#feedback-page-other").required = showOther
+  $("#other-page-error").hidden = true
+}
+
+function feedbackArea() {
+  const area = radioValue("feedback-area") || currentArea()
+  return { area, page: area === "other" ? $("#feedback-page-other").value.trim() : "" }
 }
 
 function toast(message) {
@@ -152,7 +173,7 @@ function translate() {
     button.setAttribute("aria-pressed", String(active))
   })
   radioOptions("feedback-kind", kinds, "problem")
-  radioOptions("feedback-area", areas, currentArea())
+  renderFeedbackArea()
   if (supportView) {
     options($("#board-area"), ["allAreas", ...areas], "allAreas")
     options($("#board-sort"), ["popular", "newest"], "popular")
@@ -166,12 +187,6 @@ function translate() {
 function updateFields() {
   const kind = radioValue("feedback-kind")
   $("#description-label-text").textContent = t(kind === "problem" ? "problemDescription" : kind === "general" ? "generalDescription" : "ideaDescription")
-  $("#extra-fields").hidden = kind === "general"
-  $("#feedback-extra-field").hidden = !eligible(kind)
-  $("#extra-label-text").textContent = t("benefit")
-  $("#impact-label-text").textContent = t(kind === "problem" ? "impact" : "frequency")
-  const impactOptions = kind === "problem" ? ["unspecified", "minor", "workaround", "blocked"] : ["unspecified", "occasionally", "regularly", "daily"]
-  radioOptions("feedback-impact", impactOptions, "unspecified")
   if (!$("#description-error").hidden) $("#description-error").textContent = t("descriptionRequired")
   renderSimilar()
 }
@@ -196,14 +211,14 @@ function showSupport(show, focus = true) {
   $("#support-view").hidden = !show
   $("#app-shell").classList.toggle("support-active", show)
   if (show) {
-    $("#support-open").setAttribute("aria-current", "page")
+    $("#support-open")?.setAttribute("aria-current", "page")
     $("#page-title-text").textContent = t("support")
     $("#page-title").lang = language
     setView("board")
     if (!wasOpen) window.scrollTo(0, 0)
     if (focus) $("#board-tab").focus()
   } else {
-    $("#support-open").removeAttribute("aria-current")
+    $("#support-open")?.removeAttribute("aria-current")
     $("#page-title").removeAttribute("lang")
     $("#page-title-text").textContent = $(".nav-item.active[data-page] .nav-label")?.textContent || "Reports"
     if (wasOpen) window.scrollTo(0, pageScroll)
@@ -211,7 +226,8 @@ function showSupport(show, focus = true) {
   }
   const communityUrl = new URL(window.location.href)
   communityUrl.searchParams.set("view", "community")
-  $("#support-open").href = communityUrl.href
+  const supportOpen = $("#support-open")
+  if (supportOpen) supportOpen.href = communityUrl.href
 }
 
 function openSupport(view = "board") {
@@ -235,6 +251,7 @@ function openFeedback(entry) {
     source = entry
     setRadio("feedback-kind", entry === "community" ? "improvement" : "problem")
     setRadio("feedback-area", currentArea())
+    updateOtherPage()
     updateFields()
   } else if (source !== entry) {
     toast(t("draftRestored"))
@@ -258,7 +275,6 @@ function resetForm() {
   hasDraft = false
   image = ""
   $("#image-box").hidden = true
-  $("#image-preview").removeAttribute("src")
   $("#image-error").hidden = true
   $("#feedback-error").hidden = true
   $("#description-error").hidden = true
@@ -282,7 +298,7 @@ function renderSimilar() {
 
 function recordMarkup(record, mine = false) {
   const description = escapeHtml(text(record.description))
-  const area = escapeHtml(t(record.area))
+  const area = escapeHtml(record.page || t(record.area))
   if (mine) {
     const status = escapeHtml(t(record.status))
     const update = record.visibility === "pending" ? "pendingUpdate" : record.mine && record.visibility === "published" ? "publishedUpdate" : record.mine ? "privateUpdate" : "seededUpdate"
@@ -313,7 +329,6 @@ function render() {
 function showImage(data) {
   image = data
   hasDraft = true
-  $("#image-preview").src = data
   $("#image-box").hidden = false
   $("#image-error").hidden = true
 }
@@ -362,7 +377,7 @@ async function capture() {
   }
 }
 
-$("#support-open").addEventListener("click", (event) => {
+$("#support-open")?.addEventListener("click", (event) => {
   if (!supportView) return
   if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
   event.preventDefault()
@@ -386,6 +401,10 @@ $("#suggest-open")?.addEventListener("click", () => openFeedback("community"))
 $("#feedback-close").addEventListener("click", () => closeFeedback())
 $("#feedback-scrim").addEventListener("click", () => closeFeedback())
 $("#feedback-kind").addEventListener("change", updateFields)
+$("#feedback-area").addEventListener("change", updateOtherPage)
+$("#feedback-area").addEventListener("input", (event) => {
+  if (event.target.id === "feedback-page-other") updateOtherPage()
+})
 $("#include-context").addEventListener("change", updateContext)
 $("#feedback-form").addEventListener("input", () => { hasDraft = true })
 $("#feedback-form").addEventListener("change", () => { hasDraft = true })
@@ -413,7 +432,6 @@ $("#remove-image").addEventListener("click", () => {
   image = ""
   hasDraft = true
   $("#upload").value = ""
-  $("#image-preview").removeAttribute("src")
   $("#image-box").hidden = true
   $("#image-error").hidden = true
 })
@@ -425,6 +443,12 @@ $("#feedback-form").addEventListener("submit", (event) => {
     $("#feedback-error").focus()
     return
   }
+  const { page } = feedbackArea()
+  if (radioValue("feedback-area") === "other" && !page) {
+    $("#other-page-error").hidden = false
+    $("#feedback-page-other").focus()
+    return
+  }
   const button = $("#feedback-submit")
   button.disabled = true
   button.textContent = t("saving")
@@ -432,9 +456,9 @@ $("#feedback-form").addEventListener("submit", (event) => {
   const isPublic = source === "community" && eligible(kind)
   const now = new Date()
   const record = {
-    id: newId(), kind, area: radioValue("feedback-area"), description: $("#feedback-description").value.trim(),
-    extra: eligible(kind) ? $("#feedback-extra").value.trim() : "",
-    impact: kind === "general" ? "unspecified" : radioValue("feedback-impact"),
+    id: newId(), kind, ...feedbackArea(), description: $("#feedback-description").value.trim(),
+    extra: "",
+    impact: "unspecified",
     screenshot: image, context: $("#include-context").checked ? { page: contextPage(), browser: browserName() } : null,
     contact: $("#contact-consent").checked, status: "received", visibility: isPublic ? "pending" : "private",
     reviewAt: isPublic ? now.getTime() + 15000 : null, createdAt: now.toISOString(), updatedAt: now.toISOString(),

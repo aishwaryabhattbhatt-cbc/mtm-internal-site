@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forecasting Tool | MTM</title>
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./reports.css" />
+    <link rel="stylesheet" href="./forecasting.css" />
+    <link rel="stylesheet" href="./support.css" />
+  </head>
+  <body>
+    <div class="app-shell forecast-shell" id="forecast-shell">
+      <aside class="sidebar" id="sidebar">
+        <div>
+          <div class="brand">
+            <img class="brand-logo-expanded" src="/assets/51b71.svg" alt="MTM" />
+            <img class="brand-logo-collapsed" src="/assets/ac7fa.svg" alt="MTM" />
+          </div>
+          <nav aria-label="Main navigation">
+            <a class="nav-item" href="./" aria-label="Dashboard" title="Dashboard"><span class="nav-icon"><img src="/assets/1f0f6.svg" alt="" /></span><span class="nav-label">Dashboard</span></a>
+            <a class="nav-item" href="./reports.html" aria-label="Reports" title="Reports"><span class="nav-icon"><img src="/assets/9386a.svg" alt="" /></span><span class="nav-label">Reports</span></a>
+            <button class="nav-item" type="button" aria-label="Data Analysis Tool" title="Data Analysis Tool"><span class="nav-icon"><img src="/assets/6ad05.svg" alt="" /></span><span class="nav-label">Data Analysis Tool</span></button>
+            <button class="nav-item" type="button" aria-label="Trending Tool" title="Trending Tool"><span class="nav-icon"><img src="/assets/3d8b9.svg" alt="" /></span><span class="nav-label">Trending Tool</span></button>
+            <button class="nav-item active" data-page="forecasting" type="button" aria-current="page" aria-label="Forecasting Tool" title="Forecasting Tool"><span class="nav-icon"><img src="/assets/55fac.svg" alt="" /></span><span class="nav-label">Forecasting Tool</span></button>
+            <a class="nav-item" href="./yourdata.html" aria-label="YourData" title="YourData"><span class="nav-icon"><img src="/assets/32fa6.svg" alt="" /></span><span class="nav-label">YourData</span></a>
+            <button class="nav-item" type="button" aria-label="Census Tool" title="Census Tool"><span class="nav-icon"><img src="/assets/de3ff.svg" alt="" /></span><span class="nav-label">Census Tool</span></button>
+          </nav>
+        </div>
+        <div class="sidebar-bottom">
+          <button class="nav-item" type="button" aria-label="Resources" title="Resources"><span class="nav-icon"><img src="/assets/89426.svg" alt="" /></span><span class="nav-label">Resources</span></button>
+          <button class="nav-item" type="button" aria-label="Contact Us" title="Contact Us"><span class="nav-icon"><img src="/assets/6329b.svg" alt="" /></span><span class="nav-label">Contact Us</span></button>
+          <div class="profile-card" id="profile-card">
+            <button class="profile" id="profile-button" type="button" aria-expanded="false" aria-controls="logout-button" aria-label="Aishwarya Bhattbhatt, CBC/Radio-Canada">
+              <span class="profile-avatar"><img src="/assets/55083.svg" alt="" /><img src="/assets/418f0.svg" alt="" /></span>
+              <span class="profile-copy"><strong>Aishwarya Bhattbhatt</strong><small>CBC/Radio-Canada</small></span>
+            </button>
+            <button class="logout-link" id="logout-button" type="button" aria-label="Log out"><span class="logout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" x2="9" y1="12" y2="12" /></svg></span><span class="logout-label">Log out</span></button>
+          </div>
+          <button class="collapse-button" id="collapse-button" type="button" aria-label="Expand navigation" aria-expanded="false"><span>→</span><strong>Collapse Sidebar</strong></button>
+        </div>
+      </aside>
+
+      <div class="grid-overlay" id="grid-overlay" aria-hidden="true">
+        <div class="grid-overlay-columns" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+        <div class="topbar-heading">
+          <h1 class="page-title-with-icon"><img class="page-title-icon" src="/assets/55fac.svg" alt="" /><span>Forecasting Tool</span></h1>
+        </div>
+        <div class="topbar-actions">
+          <!-- Grid overlay control is temporarily disabled; uncomment to restore.
+          <button class="topbar-grid-toggle grid-text-toggle" id="grid-toggle" type="button" aria-label="Toggle 12-column grid" aria-pressed="false" title="Toggle 12-column grid"><span>Grid</span></button>
+          -->
+          <div class="language-switch" aria-label="Language">
+            <button type="button" data-language="fr"><img src="/assets/c265a.svg" alt="" /> FR</button>
+            <button type="button" class="active" data-language="en"><img src="/assets/d2a77.svg" alt="" /> EN</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="forecast-workspace">
+        <section class="analysis-panel" aria-labelledby="plot-title">
+          <div class="forecast-context">
+            <h2 id="plot-title">Penetration (%)</h2>
+            <div class="forecast-context-actions" role="group" aria-label="Forecasting help and reference">
+              <button class="forecast-context-action" id="videos-open" type="button" aria-haspopup="dialog" aria-controls="videos-drawer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.6 9a2.5 2.5 0 1 1 4 2c-1 .7-1.6 1.2-1.6 2.5M12 17h.01" /></svg>
+                How-to videos
+              </button>
+              <button class="forecast-context-action" id="assumptions-open" type="button" aria-haspopup="dialog" aria-controls="assumptions-drawer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7" /></svg>
+                Assumptions
+              </button>
+            </div>
+          </div>
+          <div class="forecast-filter-area open" id="filter-area">
+            <div class="filter-toolbar">
+              <div class="selected-filters" id="selected-filters">
+                <button class="filter-button active" id="filter-button" type="button" aria-label="Filter forecasting data" aria-expanded="true" aria-controls="filter-panel">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h8m4 0h6M3 12h2m4 0h12M3 19h12m4 0h2M11 2v6M5 9v6m10 1v6" /></svg>
+                </button>
+                <div class="filter-chip-list" id="filter-chip-list" aria-label="Selected filters and chart legend"></div>
+              </div>
+              <div class="chart-display-actions card-actions">
+                <div class="report-action-group">
+                  <button class="preview-action" id="chart-display-button" type="button" popovertarget="chart-display-panel" aria-expanded="false" aria-controls="chart-display-panel">Chart settings <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+                </div>
+              </div>
+            </div>
+            <div class="filter-panel open" id="filter-panel" aria-hidden="false">
+              <div class="forecast-filter-groups">
+                <div class="forecast-filter-group" role="group" aria-labelledby="market-filter-heading">
+                  <h3 class="filter-group-title" id="market-filter-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" /></svg>Markets</h3>
+                  <div class="filter-options">
+                    <label class="filter-option"><input type="checkbox" name="market" value="National" /><span class="design-check" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="m3.5 9 3.5 3.5 7.5-7.5" /></svg></span><span class="option-label">National</span></label>
+                    <label class="filter-option"><input type="checkbox" name="market" value="Anglophone" /><span class="design-check" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="m3.5 9 3.5 3.5 7.5-7.5" /></svg></span><span class="option-label">Anglophone</span></label>
+                    <label class="filter-option"><input type="checkbox" name="market" value="Francophone" /><span class="design-check" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="m3.5 9 3.5 3.5 7.5-7.5" /></svg></span><span class="option-label">Francophone</span></label>
+                  </div>
+                </div>
+                <div class="forecast-filter-group technology-filter-group" role="group" aria-labelledby="technology-filter-heading">
+                  <h3 class="filter-group-title" id="technology-filter-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="13" height="10" rx="1" /><path d="M7 20h5m-2.5-6v6m7-12h5v12h-5z" /></svg>Technologies</h3>
+                  <div class="filter-options">
+                    <label class="filter-option"><input type="checkbox" name="technology" value="Home Internet Connection" /><span class="design-check" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="m3.5 9 3.5 3.5 7.5-7.5" /></svg></span><span class="option-label">Home Internet Connection</span></label>
+                    <label class="filter-option"><input type="checkbox" name="technology" value="Cellphone" /><span class="design-check" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="m3.5 9 3.5 3.5 7.5-7.5" /></svg></span><span class="option-label">Cellphone</span></label>
+                    <label class="filter-option"><input type="checkbox" name="technology" value="Tablets" /><span class="design-check" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="m3.5 9 3.5 3.5 7.5-7.5" /></svg></span><span class="option-label">Tablets</span></label>
+                    <label class="filter-option"><input type="checkbox" name="technology" value="Connected TVs" /><span class="design-check" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="m3.5 9 3.5 3.5 7.5-7.5" /></svg></span><span class="option-label">Connected TVs</span></label>
+                    <label class="filter-option"><input type="checkbox" name="technology" value="Total TV Subscription" /><span class="design-check" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="m3.5 9 3.5 3.5 7.5-7.5" /></svg></span><span class="option-label">Total TV Subscription</span></label>
+                    <label class="filter-option"><input type="checkbox" name="technology" value="Over-the-air" /><span class="design-check" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="m3.5 9 3.5 3.5 7.5-7.5" /></svg></span><span class="option-label">Over-the-air</span></label>
+                    <label class="filter-option"><input type="checkbox" name="technology" value="Satellite TV" /><span class="design-check" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="m3.5 9 3.5 3.5 7.5-7.5" /></svg></span><span class="option-label">Satellite TV</span></label>
+                    <label class="filter-option"><input type="checkbox" name="technology" value="Fibre Optic TV (IPTV)" /><span class="design-check" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="m3.5 9 3.5 3.5 7.5-7.5" /></svg></span><span class="option-label">Fibre Optic TV (IPTV)</span></label>
+                    <label class="filter-option"><input type="checkbox" name="technology" value="Streaming Only" /><span class="design-check" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="m3.5 9 3.5 3.5 7.5-7.5" /></svg></span><span class="option-label">Streaming Only</span></label>
+                    <label class="filter-option"><input type="checkbox" name="technology" value="Tuned-Out" /><span class="design-check" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="m3.5 9 3.5 3.5 7.5-7.5" /></svg></span><span class="option-label">"Tuned-Out"</span></label>
+                    <label class="filter-option"><input type="checkbox" name="technology" value="Cable TV" /><span class="design-check" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="m3.5 9 3.5 3.5 7.5-7.5" /></svg></span><span class="option-label">Cable TV</span></label>
+                    <label class="filter-option"><input type="checkbox" name="technology" value="AM/FM Radio - PM" /><span class="design-check" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="m3.5 9 3.5 3.5 7.5-7.5" /></svg></span><span class="option-label">AM/FM Radio - PM</span></label>
+                    <label class="filter-option"><input type="checkbox" name="technology" value="Total Online Audio" /><span class="design-check" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="m3.5 9 3.5 3.5 7.5-7.5" /></svg></span><span class="option-label">Total Online Audio</span></label>
+                    <label class="filter-option"><input type="checkbox" name="technology" value="Audio" /><span class="design-check" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="m3.5 9 3.5 3.5 7.5-7.5" /></svg></span><span class="option-label">Audio</span></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+            <div class="chart-display-panel" id="chart-display-panel" popover="auto" role="region" aria-labelledby="chart-display-title">
+              <div class="chart-display-heading">
+                <h3 id="chart-display-title">Chart settings</h3>
+                <button class="filter-button" type="button" popovertarget="chart-display-panel" popovertargetaction="hide" aria-label="Close chart settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg></button>
+              </div>
+              <div class="display-setting" role="group" aria-labelledby="point-shape-label">
+                <span id="point-shape-label">Point shape</span>
+                <div class="display-segments shape-segments">
+                  <label><input type="radio" name="point-shape" value="circle" checked /><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" /></svg>Circle</span></label>
+                  <label><input type="radio" name="point-shape" value="rect" /><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" /></svg>Square</span></label>
+                  <label><input type="radio" name="point-shape" value="triangle" /><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 6 6 11H6Z" /></svg>Triangle</span></label>
+                  <label><input type="radio" name="point-shape" value="rectRot" /><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 5 7 7-7 7-7-7Z" /></svg>Diamond</span></label>
+                </div>
+              </div>
+              <div class="display-setting" role="group" aria-labelledby="value-labels-label">
+                <span id="value-labels-label">Value labels</span>
+                <div class="display-segments">
+                  <label><input type="radio" name="value-labels" value="none" /><span>None</span></label>
+                  <label><input type="radio" name="value-labels" value="all" checked /><span>All</span></label>
+                  <label><input type="radio" name="value-labels" value="endpoints" /><span>First &amp; last</span></label>
+                </div>
+              </div>
+              <div class="display-setting">
+                <label for="value-label-size">Label font size</label>
+                <div class="label-size-control">
+                  <input id="value-label-size" type="range" min="8" max="16" step="1" value="12" aria-describedby="value-label-size-output" />
+                  <output id="value-label-size-output" for="value-label-size">12 px</output>
+                </div>
+              </div>
+              <p class="display-hint">Market lines: National solid, Anglophone dotted, Francophone dash-dot. Hollow markers identify forecasts. Crowded labels are repositioned automatically; when space is still limited, hover shows the full set of values. Changes apply immediately and stay selected when you change filters.</p>
+            </div>
+          <div class="chart-scroll" role="region" aria-label="Forecast chart. On smaller screens, scroll horizontally to view all years." tabindex="0">
+            <div class="chart-surface">
+              <p class="empty-prompt" id="empty-prompt" role="status">Select a market and at least one technology to display a forecast.</p>
+              <p class="chart-error" id="chart-error" role="alert" hidden>Chart could not load. Check your connection and reload the page.</p>
+              <canvas id="forecast-chart" role="img" aria-label="Percentage penetration chart from 2009 through 2031. The forecast period begins in 2026.">
+                Percentage penetration chart. Export Raw Data provides individual values in CSV format.
+              </canvas>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="analysis-footer" aria-label="Forecast actions">
+        <div class="card-actions footer-actions">
+          <div class="report-action-group">
+            <button class="preview-action" id="export-button" type="button" disabled>Export Raw Data <img src="/assets/5a09a.svg" alt="" /></button>
+          </div>
+          <div class="report-action-group">
+            <button class="preview-action primary" id="yourdata-button" type="button" disabled>Add to YourData</button>
+          </div>
+        </div>
+      </footer>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+    <dialog class="assumptions-drawer" id="assumptions-drawer" aria-labelledby="assumptions-title">
+      <div class="assumptions-header">
+        <div>
+          <h2 id="assumptions-title"><span>Forecasting Tool</span><span aria-hidden="true"> | </span>Assumptions</h2>
+        </div>
+        <button class="filter-button" id="assumptions-close" type="button" aria-label="Close forecast assumptions">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
+        </button>
+      </div>
+      <p class="assumptions-intro">The assumptions below explain the market direction used in the forecast. Select a topic to read its rationale.</p>
+      <div class="assumptions-list">
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Home Internet Connection</summary>
+          <p>Near-universal home internet penetration has been achieved in Canada, driven by ongoing infrastructure development, including initiatives like the Universal Broadband Fund. While access is nearly ubiquitous, not all households with access will necessarily subscribe. We anticipate modest growth as remaining underserved areas gain access.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Cellphones</summary>
+          <p>Cellphone penetration is already extremely high in Canada. We project minimal growth to a point of market saturation. Ownership is expected to remain stable unless a disruptive technology emerges to replace the core utility of cellphones. In 2025, this variable was omitted from our survey. The 2025 data point is based on 2024 data where the variable was left flat at 95% for 2025. This variable will be reported again in 2026 and onward.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Tablets</summary>
+          <p>Tablet ownership has plateaued and is projected to decline slightly. The functionality of cellphones increasingly overlaps with tablet use cases, leading to lower replacement rates. Tablets are evolving into a more niche device, potentially favoured by families with children.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Connected TVs</summary>
+          <p>With nearly all new TVs being connected models, ownership is expected to increase as older TVs are replaced. Given the high rate of home internet connectivity, we anticipate the vast majority of TVs will be connected in the mid- to long-term. However, we are observing a slight decline in TV ownership among the 18–34 age demographic, a trend we will continue to monitor as these younger Canadians may be shifting content consumption to other devices like cellphones.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Streaming Only</summary>
+          <p>Streaming-only households are expected to continue growing. This segment is the primary beneficiary of the ongoing shift away from traditional paid TV subscriptions.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Tuned Out</summary>
+          <p>We call this category “Tuned Out” because they do not have a TV service, off-air TV or watch TV online. There will always remain a few Canadians who are not interested in TV.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>AM/FM Radio</summary>
+          <p>AM/FM radio listenership is projected to continue its gradual decline. Digital audio offerings and in-car device connectivity, now standard in most new vehicles, are increasingly dominant. Some radio programming is being transitioned to on-demand content that can be consumed as podcasts by listeners.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Online Audio</summary>
+          <p>Total online audio, encompassing music streaming, podcasts and online radio, is expected to grow slightly. This growth is fuelled by increasing digital adoption, the prevalence of mobile data plans, expanding data limits and in-car connectivity. This growth offsets the decline in AM/FM radio listenership.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Audio Streaming Services</summary>
+          <p>Audio streaming services, allowing users to stream content to their devices, are the primary driver of online audio consumption and are expected to continue to grow but at a slowing trajectory.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Podcasting</summary>
+          <p>There has been a significant jump due to the capture of video podcasting as of 2025. Forecasting all forms—video and audio—of podcasting will be included in future assumptions. Podcast listenership is projected to expand. The continuous creation of new content across diverse genres, languages and niches provides audiences with increasing options.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>FAST Viewership</summary>
+          <p>FAST is a relatively new viewing option with limited historical data. Based on current usage, availability through connected TVs and the growing number of FAST channels, we anticipate increased viewership over the forecast period. However, consumers have difficulty identifying FAST offerings, and reporting this variable accurately is a methodological exercise.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Total TV Subscribers</summary>
+          <p>We forecast a continued decline in overall paid TV subscriptions. Traditional TV providers are actively migrating customers from cable and satellite to fibre optic services. However, cord-cutting, where consumers abandon paid TV in favour of streaming services, continues to be a competitive force. Availability of sports content, once considered a core offering of paid TV, has begun to shift to online streaming as well.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>OTA</summary>
+          <p>A segment of the population will likely continue to utilise over-the-air television. The increasing prevalence of connected TVs, which offer direct online access, is expected to result in a slight decrease in OTA adoption over the forecast period.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Satellite TV</summary>
+          <p>Satellite TV subscriptions are projected to continue their decline. This service will likely remain prevalent in rural areas with limited access to high-speed broadband alternatives like fibre optic TV.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Fibre Optic TV (IPTV)</summary>
+          <p>Fibre optic TV continues to experience growth. Traditional TV providers are expanding their fibre optic offerings, thereby attracting subscribers away from their existing cable and satellite services.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Cable TV</summary>
+          <p>Cable TV subscriptions are declining rapidly. Cable providers are actively promoting integrated TV and broadband packages, transitioning customers to fibre optic and broadband services.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>SVOD Viewership</summary>
+          <p>SVOD viewership peaked during the pandemic and has since stabilised. We project similar levels in the medium term, indicating the approach to market maturity.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>AVOD Viewership</summary>
+          <p>AVOD viewership is near ubiquitous, particularly among younger audiences. While past-month viewership has limited room for growth, hours of consumption are increasing, driven primarily by older demographics, as younger audiences are already heavily engaged with AVOD.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Social Media Usage</summary>
+          <p>Social media usage is already high and nearing saturation. We anticipate some marginal growth as younger generations, who are more likely to use social media than older generations, represent a larger proportion of the population. Additionally, the emergence of new social media platforms may attract new users.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>AI Tool Usage</summary>
+          <p>Significant growth in AI Tool Usage is expected. Growth will be increasingly driven by proliferation of generative AI chat tools and forced exposure as AI transitions from a standalone destination to a utility embedded directly into core operating systems and everyday software interfaces. The forecasted usage ceiling accounts for a technological invisibility gap where consumers may stop identifying background automated features such as smart search or email summarization as distinct AI tool usage in survey responses.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Total SVOD Subscribers</summary>
+          <p>The overall SVOD subscriber market is expected to grow at a decelerating pace as market penetration approaches saturation. Alternative offerings such as FAST channels and AVOD are viable alternatives to paid subscriptions. SVOD providers are exploring alternative revenue models to retain existing subscribers and attract new ones.</p>
+        </details>
+      </div>
+    </dialog>
+    <dialog class="videos-drawer" id="videos-drawer" aria-labelledby="videos-title">
+      <div class="videos-header">
+        <h2 id="videos-title"><span>Forecasting Tool</span><span aria-hidden="true"> | </span>How-to videos</h2>
+        <button class="filter-button" id="videos-close" type="button" aria-label="Close how-to videos">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
+        </button>
+      </div>
+      <div class="videos-body">
+        <div class="video-placeholder" role="img" aria-label="How-to video placeholder">
+          <span class="video-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m9 6 9 6-9 6z" /></svg>
+          </span>
+          <p>How-to video</p>
+        </div>
+      </div>
+    </dialog>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js"></script>
+    <script src="./forecasting.js"></script>
+    <script type="module" src="./support.js?v=20261215-02"></script>
+  </body>
+</html>

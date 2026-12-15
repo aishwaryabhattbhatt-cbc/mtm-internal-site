@@ -26,8 +26,7 @@ const searchSuggestions = [...new Set(reports.map((report) => report.title))]
 const asset = (name) => `/assets/${name}`
 const $ = (selector) => document.querySelector(selector)
 const refreshIcons = () => window.lucide?.createIcons()
-const urlParams = new URLSearchParams(window.location.search)
-const initialPage = urlParams.get("page") === "dashboard" ? "dashboard" : "reports"
+const initialPage = /\/reports\.html$/.test(window.location.pathname) ? "reports" : "dashboard"
 
 $("#app-shell").dataset.variant = "1"
 
