@@ -428,6 +428,7 @@ document.addEventListener("click", (event) => { if (!event.target.closest("#prof
 
 function toggleNav() {
   const open = $("#app-shell").classList.toggle("nav-open")
+  localStorage.setItem("mtm-nav-open", String(open))
   $("#collapse-button").setAttribute("aria-expanded", String(open))
   $("#collapse-button").setAttribute("aria-label", open ? "Collapse navigation" : "Expand navigation")
   $("#mobile-menu").setAttribute("aria-expanded", String(open))

@@ -522,6 +522,7 @@ document.addEventListener("keydown", (event) => {
 
 function toggleNav() {
   const expanded = forecastShell.classList.toggle("nav-open")
+  localStorage.setItem("mtm-nav-open", String(expanded))
   document.querySelector("#collapse-button").setAttribute("aria-expanded", String(expanded))
   document.querySelector("#collapse-button").setAttribute("aria-label", `${expanded ? "Collapse" : "Expand"} navigation`)
   document.querySelector("#mobile-menu").setAttribute("aria-expanded", String(expanded))

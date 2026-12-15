@@ -7,6 +7,15 @@
     <link rel="stylesheet" href="./tokens.css" />
     <link rel="stylesheet" href="./reports.css" />
     <link rel="stylesheet" href="./support.css" />
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const open = localStorage.getItem("mtm-nav-open") === "true"
+        document.querySelector(".app-shell")?.classList.toggle("nav-open", open)
+        document.querySelector("#collapse-button")?.setAttribute("aria-expanded", String(open))
+        document.querySelector("#collapse-button")?.setAttribute("aria-label", `${open ? "Collapse" : "Expand"} navigation`)
+        document.querySelector("#mobile-menu")?.setAttribute("aria-expanded", String(open))
+      })
+    </script>
   </head>
   <body>
     <div class="app-shell" id="app-shell">
