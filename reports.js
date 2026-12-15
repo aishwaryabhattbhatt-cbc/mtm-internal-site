@@ -27,10 +27,9 @@ const asset = (name) => `/assets/${name}`
 const $ = (selector) => document.querySelector(selector)
 const refreshIcons = () => window.lucide?.createIcons()
 const urlParams = new URLSearchParams(window.location.search)
-const reportVariant = ["1", "2", "3"].includes(urlParams.get("variant")) ? urlParams.get("variant") : "1"
 const initialPage = urlParams.get("page") === "dashboard" ? "dashboard" : "reports"
 
-$("#app-shell").dataset.variant = reportVariant
+$("#app-shell").dataset.variant = "1"
 
 const resizeHandle = $("#preview-resize-handle")
 const collapseButton = $("#preview-collapse-button")
@@ -126,7 +125,7 @@ function setPage(page, updateUrl = true) {
   $("#page-title-text").textContent = isReports ? "Reports" : "Dashboard"
   $("#page-title-icon").src = $(`.nav-item[data-page="${isReports ? "reports" : "dashboard"}"] .nav-icon img`).src
   document.querySelectorAll("[data-page]").forEach((item) => item.classList.toggle("active", item.dataset.page === page))
-  if (updateUrl) window.history.replaceState({}, "", `?page=${page}&variant=${reportVariant}`)
+  if (updateUrl) window.history.replaceState({}, "", `?page=${page}`)
   if (isReports) {
     $("#app-shell").classList.add("fixed-preview")
     if (!activePreview) renderPreviewEmpty()

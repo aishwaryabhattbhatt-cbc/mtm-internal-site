@@ -9,8 +9,6 @@ const exportButton = document.querySelector("#export-button")
 const yourDataButton = document.querySelector("#yourdata-button")
 const toast = document.querySelector("#toast")
 const forecastShell = document.querySelector("#forecast-shell")
-const helpButton = document.querySelector("#help-button")
-const helpPanel = document.querySelector("#help-panel")
 const chartDisplayButton = document.querySelector("#chart-display-button")
 const chartDisplayPanel = document.querySelector("#chart-display-panel")
 const valueLabelSize = document.querySelector("#value-label-size")
@@ -19,8 +17,46 @@ const filterArea = document.querySelector("#filter-area")
 const filterButton = document.querySelector("#filter-button")
 const filterPanel = document.querySelector("#filter-panel")
 const filterChipList = document.querySelector("#filter-chip-list")
+const assumptionsButton = document.querySelector("#assumptions-open")
+const assumptionsDrawer = document.querySelector("#assumptions-drawer")
+const assumptionsClose = document.querySelector("#assumptions-close")
+const videosButton = document.querySelector("#videos-open")
+const videosDrawer = document.querySelector("#videos-drawer")
+const videosClose = document.querySelector("#videos-close")
 let toastTimer
 let forecastChart
+
+assumptionsButton.addEventListener("click", () => {
+  assumptionsDrawer.showModal()
+  assumptionsClose.focus()
+})
+assumptionsClose.addEventListener("click", () => assumptionsDrawer.close())
+assumptionsDrawer.addEventListener("click", (event) => {
+  if (event.target === assumptionsDrawer) assumptionsDrawer.close()
+})
+assumptionsDrawer.addEventListener("close", () => assumptionsButton.focus())
+videosButton.addEventListener("click", () => {
+  videosDrawer.showModal()
+  videosClose.focus()
+})
+videosClose.addEventListener("click", () => videosDrawer.close())
+videosDrawer.addEventListener("click", (event) => {
+  if (event.target === videosDrawer) videosDrawer.close()
+})
+videosDrawer.addEventListener("close", () => videosButton.focus())
+
+function reconcileSupportActions() {
+  document.querySelectorAll(".topbar-actions #support-open").forEach((link) => link.remove())
+  const feedbackButton = document.querySelector("#feedback-open")
+  if (feedbackButton && !feedbackButton.querySelector("span")) {
+    const label = document.createElement("span")
+    label.textContent = "Feedback"
+    feedbackButton.append(label)
+  }
+}
+const topbarActions = document.querySelector(".topbar-actions")
+new MutationObserver(reconcileSupportActions).observe(topbarActions, { childList: true })
+window.addEventListener("load", reconcileSupportActions)
 
 const analysisPanel = document.querySelector(".analysis-panel")
 new ResizeObserver(([entry]) => {
@@ -83,29 +119,128 @@ const forecastPeriodPlugin = {
   },
 }
 
+const hoverYearGuidePlugin = {
+  id: "hoverYearGuide",
+  beforeDatasetsDraw(chart) {
+    const activeElements = chart.tooltip?.getActiveElements()
+    if (!activeElements?.length) return
+    const point = chart.getDatasetMeta(activeElements[0].datasetIndex).data[activeElements[0].index]
+    if (!point) return
+    const { ctx, chartArea } = chart
+    ctx.save()
+    ctx.strokeStyle = "#6a7282"
+    ctx.lineWidth = 1
+    ctx.setLineDash([3, 4])
+    ctx.beginPath()
+    ctx.moveTo(point.x, chartArea.top)
+    ctx.lineTo(point.x, chartArea.bottom)
+    ctx.stroke()
+    ctx.restore()
+  },
+}
+
 const pointValuesPlugin = {
   id: "pointValues",
   afterDatasetsDraw(chart) {
     const mode = selectedValues("value-labels")[0]
     if (mode === "none") return
-    const { ctx } = chart
+    const { ctx, chartArea } = chart
+    const fontSize = Number(valueLabelSize.value)
+    const lineHeight = fontSize + 4
+    const labels = []
+    const pointObstacles = []
     ctx.save()
-    ctx.font = `500 ${valueLabelSize.value}px Roboto, Arial, sans-serif`
+    ctx.font = `500 ${fontSize}px Roboto, Arial, sans-serif`
     ctx.textAlign = "center"
-    ctx.textBaseline = "bottom"
+    ctx.textBaseline = "middle"
     ctx.strokeStyle = "#fff"
     ctx.lineWidth = 3
     chart.data.datasets.forEach((dataset, datasetIndex) => {
       if (!chart.isDatasetVisible(datasetIndex)) return
-      ctx.fillStyle = dataset.borderColor
-      chart.getDatasetMeta(datasetIndex).data.forEach((point, index) => {
+      const meta = chart.getDatasetMeta(datasetIndex)
+      meta.data.forEach((point, index) => {
+        const markerRadius = Number(dataset.pointRadius) || 0
+        const collisionRadius = markerRadius + 4
+        pointObstacles.push({
+          left: point.x - collisionRadius,
+          right: point.x + collisionRadius,
+          top: point.y - collisionRadius,
+          bottom: point.y + collisionRadius,
+        })
         if (mode === "endpoints" && index !== 0 && index !== dataset.data.length - 1) return
         const label = `${dataset.data[index]}%`
-        const halfWidth = ctx.measureText(label).width / 2 + 2
-        const x = Math.max(halfWidth, Math.min(chart.width - halfWidth, point.x))
-        ctx.strokeText(label, x, point.y - 9)
-        ctx.fillText(label, x, point.y - 9)
+        labels.push({
+          dataset,
+          label,
+          point,
+          width: Math.ceil(ctx.measureText(label).width) + 8,
+          height: lineHeight,
+        })
       })
+    })
+
+    const overlaps = (a, b) => !(
+      a.right <= b.left + 2
+      || a.left >= b.right - 2
+      || a.bottom <= b.top + 2
+      || a.top >= b.bottom - 2
+    )
+    const placed = []
+    labels.sort((a, b) => a.point.x - b.point.x || a.point.y - b.point.y).forEach((item) => {
+      const halfWidth = item.width / 2
+      const halfHeight = item.height / 2
+      const horizontalStep = item.width + 5
+      const verticalStep = item.height + 5
+      const offsets = [
+        [0, -(halfHeight + 8)],
+        [0, halfHeight + 8],
+        [-horizontalStep, -(halfHeight + 8)],
+        [horizontalStep, -(halfHeight + 8)],
+        [-horizontalStep, halfHeight + 8],
+        [horizontalStep, halfHeight + 8],
+        [0, -(halfHeight + verticalStep + 8)],
+        [0, halfHeight + verticalStep + 8],
+        [-horizontalStep * 1.5, 0],
+        [horizontalStep * 1.5, 0],
+        [-horizontalStep * 2, -(halfHeight + 8)],
+        [horizontalStep * 2, -(halfHeight + 8)],
+        [-horizontalStep * 2, halfHeight + 8],
+        [horizontalStep * 2, halfHeight + 8],
+      ]
+
+      const box = offsets.map(([offsetX, offsetY]) => {
+        const x = Math.max(chartArea.left + halfWidth + 2, Math.min(chartArea.right - halfWidth - 2, item.point.x + offsetX))
+        const y = Math.max(chartArea.top + halfHeight + 2, Math.min(chartArea.bottom - halfHeight - 2, item.point.y + offsetY))
+        return {
+          x,
+          y,
+          left: x - halfWidth,
+          right: x + halfWidth,
+          top: y - halfHeight,
+          bottom: y + halfHeight,
+        }
+      }).find((candidate) => [...placed, ...pointObstacles].every((obstacle) => !overlaps(candidate, obstacle)))
+
+      if (!box) return
+      placed.push(box)
+      const shiftedHorizontally = Math.abs(box.x - item.point.x) > 4
+      if (shiftedHorizontally) {
+        ctx.save()
+        ctx.globalAlpha = 0.55
+        ctx.strokeStyle = item.dataset.borderColor
+        ctx.lineWidth = 1
+        ctx.beginPath()
+        ctx.moveTo(item.point.x, item.point.y)
+        ctx.lineTo(
+          box.x < item.point.x ? box.right : box.left,
+          box.y < item.point.y ? box.bottom : box.top,
+        )
+        ctx.stroke()
+        ctx.restore()
+      }
+      ctx.fillStyle = item.dataset.borderColor
+      ctx.strokeText(item.label, box.x, box.y)
+      ctx.fillText(item.label, box.x, box.y)
     })
     ctx.restore()
   },
@@ -160,7 +295,7 @@ function renderChart(series) {
         responsive: true,
         maintainAspectRatio: false,
         animation: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? false : { duration: 250 },
-        layout: { padding: { top: Number(valueLabelSize.value) + 14, right: 12, bottom: 4, left: 0 } },
+        layout: { padding: { top: Number(valueLabelSize.value) + 14, right: 12, bottom: 4, left: 8 } },
         interaction: { mode: "index", intersect: false },
         plugins: {
           legend: { display: false },
@@ -180,6 +315,7 @@ function renderChart(series) {
         },
         scales: {
           x: {
+            offset: true,
             border: { display: false },
             grid: { display: false },
             ticks: {
@@ -193,13 +329,13 @@ function renderChart(series) {
           y: {
             min: 0,
             max: 100,
-            border: { display: false },
+            border: { display: true, color: "rgba(21, 35, 59, 0.18)" },
             ticks: { stepSize: 20, callback: (value) => `${value}%`, padding: 10, color: "#6a7282", font: { size: 14 } },
             grid: { color: "rgba(21, 35, 59, 0.08)", lineWidth: 1, drawTicks: false },
           },
         },
       },
-      plugins: [forecastPeriodPlugin, pointValuesPlugin],
+      plugins: [forecastPeriodPlugin, hoverYearGuidePlugin, pointValuesPlugin],
     })
     return
   }
@@ -323,12 +459,6 @@ yourDataButton.addEventListener("click", () => {
   showToast("Prototype only: adding forecasts to YourData is not connected.")
 })
 
-helpButton.addEventListener("click", () => {
-  const expanded = helpButton.getAttribute("aria-expanded") === "true"
-  helpButton.setAttribute("aria-expanded", String(!expanded))
-  helpPanel.hidden = expanded
-})
-
 function positionChartDisplay() {
   if (!chartDisplayPanel.matches(":popover-open")) return
   const anchor = chartDisplayButton.getBoundingClientRect()
@@ -363,32 +493,30 @@ chartDisplayPanel.addEventListener("change", (event) => {
   positionChartDisplay()
 })
 
-document.addEventListener("pointerdown", (event) => {
-  if (!event.target.closest(".help-wrap") && !helpPanel.hidden) {
-    helpPanel.hidden = true
-    helpButton.setAttribute("aria-expanded", "false")
-  }
-})
-
 document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && assumptionsDrawer.open) {
+    event.preventDefault()
+    assumptionsDrawer.close()
+    return
+  }
+  if (event.key === "Escape" && videosDrawer.open) {
+    event.preventDefault()
+    videosDrawer.close()
+    return
+  }
   if (event.key === "Escape" && chartDisplayPanel.matches(":popover-open")) {
     event.preventDefault()
     chartDisplayPanel.hidePopover()
     chartDisplayButton.focus()
     return
   }
-  if (event.key === "Escape" && helpPanel.hidden && filterButton.getAttribute("aria-expanded") === "true") {
+  if (event.key === "Escape" && filterButton.getAttribute("aria-expanded") === "true") {
     filterButton.setAttribute("aria-expanded", "false")
     filterPanel.setAttribute("aria-hidden", "true")
     filterPanel.classList.remove("open")
     filterArea.classList.remove("open")
     filterButton.classList.remove("active")
     filterButton.focus()
-  }
-  if (event.key === "Escape" && !helpPanel.hidden) {
-    helpPanel.hidden = true
-    helpButton.setAttribute("aria-expanded", "false")
-    helpButton.focus()
   }
 })
 

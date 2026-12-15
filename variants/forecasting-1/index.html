@@ -28,6 +28,7 @@
           </nav>
         </div>
         <div class="sidebar-bottom">
+          <a class="nav-item" id="support-open" href="../support-1/?view=community" aria-label="Community" title="Community"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3" /><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.2a3 3 0 0 1 0 5.6M18 14a5 5 0 0 1 3 4.6V20" /></svg></span><span class="nav-label">Community</span></a>
           <button class="nav-item" type="button" aria-label="Resources" title="Resources"><span class="nav-icon"><img src="/assets/89426.svg" alt="" /></span><span class="nav-label">Resources</span></button>
           <button class="nav-item" type="button" aria-label="Contact Us" title="Contact Us"><span class="nav-icon"><img src="/assets/6329b.svg" alt="" /></span><span class="nav-label">Contact Us</span></button>
           <div class="profile-card" id="profile-card">
@@ -52,21 +53,11 @@
         <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
         <div class="topbar-heading">
           <h1 class="page-title-with-icon"><img class="page-title-icon" src="/assets/55fac.svg" alt="" /><span>Forecasting Tool</span></h1>
-          <div class="metric-title"><span aria-hidden="true">|</span><h2 id="plot-title">Penetration (%)</h2></div>
         </div>
         <div class="topbar-actions">
           <!-- Grid overlay control is temporarily disabled; uncomment to restore.
           <button class="topbar-grid-toggle grid-text-toggle" id="grid-toggle" type="button" aria-label="Toggle 12-column grid" aria-pressed="false" title="Toggle 12-column grid"><span>Grid</span></button>
           -->
-          <div class="help-wrap card-actions">
-            <div class="report-action-group">
-              <button class="preview-action help-button" id="help-button" type="button" aria-expanded="false" aria-controls="help-panel">Help &amp; Tools <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
-            </div>
-            <div class="help-panel" id="help-panel" hidden>
-              <strong>Build a forecast view</strong>
-              <p>Select a market and one or more technologies. The selected pills show the market line styles and technology colours used in the chart. Filters stay open until you collapse them, and the chart fills the available space. Use Chart display to change point shapes, value labels or label font size. Hover for details, or export the raw data for individual values. On smaller screens, scroll the chart horizontally to see every year.</p>
-            </div>
-          </div>
           <div class="language-switch" aria-label="Language">
             <button type="button" data-language="fr"><img src="/assets/c265a.svg" alt="" /> FR</button>
             <button type="button" class="active" data-language="en"><img src="/assets/d2a77.svg" alt="" /> EN</button>
@@ -76,6 +67,19 @@
 
       <main class="forecast-workspace">
         <section class="analysis-panel" aria-labelledby="plot-title">
+          <div class="forecast-context">
+            <h2 id="plot-title">Penetration (%)</h2>
+            <div class="forecast-context-actions" role="group" aria-label="Forecasting help and reference">
+              <button class="forecast-context-action" id="videos-open" type="button" aria-haspopup="dialog" aria-controls="videos-drawer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.6 9a2.5 2.5 0 1 1 4 2c-1 .7-1.6 1.2-1.6 2.5M12 17h.01" /></svg>
+                How-to videos
+              </button>
+              <button class="forecast-context-action" id="assumptions-open" type="button" aria-haspopup="dialog" aria-controls="assumptions-drawer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7" /></svg>
+                Assumptions
+              </button>
+            </div>
+          </div>
           <div class="forecast-filter-area open" id="filter-area">
             <div class="filter-toolbar">
               <div class="selected-filters" id="selected-filters">
@@ -86,7 +90,7 @@
               </div>
               <div class="chart-display-actions card-actions">
                 <div class="report-action-group">
-                  <button class="preview-action" id="chart-display-button" type="button" popovertarget="chart-display-panel" aria-expanded="false" aria-controls="chart-display-panel">Chart display <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+                  <button class="preview-action" id="chart-display-button" type="button" popovertarget="chart-display-panel" aria-expanded="false" aria-controls="chart-display-panel">Chart settings <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
                 </div>
               </div>
             </div>
@@ -125,8 +129,8 @@
 
             <div class="chart-display-panel" id="chart-display-panel" popover="auto" role="region" aria-labelledby="chart-display-title">
               <div class="chart-display-heading">
-                <h3 id="chart-display-title">Chart display</h3>
-                <button class="filter-button" type="button" popovertarget="chart-display-panel" popovertargetaction="hide" aria-label="Close chart display"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg></button>
+                <h3 id="chart-display-title">Chart settings</h3>
+                <button class="filter-button" type="button" popovertarget="chart-display-panel" popovertargetaction="hide" aria-label="Close chart settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg></button>
               </div>
               <div class="display-setting" role="group" aria-labelledby="point-shape-label">
                 <span id="point-shape-label">Point shape</span>
@@ -152,7 +156,7 @@
                   <output id="value-label-size-output" for="value-label-size">12 px</output>
                 </div>
               </div>
-              <p class="display-hint">Market lines: National solid, Anglophone dotted, Francophone dash-dot. Hollow markers identify forecasts. Changes apply immediately and stay selected when you change filters.</p>
+              <p class="display-hint">Market lines: National solid, Anglophone dotted, Francophone dash-dot. Hollow markers identify forecasts. Crowded labels are repositioned automatically; when space is still limited, hover shows the full set of values. Changes apply immediately and stay selected when you change filters.</p>
             </div>
           <div class="chart-scroll" role="region" aria-label="Forecast chart. On smaller screens, scroll horizontally to view all years." tabindex="0">
             <div class="chart-surface">
@@ -177,6 +181,119 @@
       </footer>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </div>
+    <dialog class="assumptions-drawer" id="assumptions-drawer" aria-labelledby="assumptions-title">
+      <div class="assumptions-header">
+        <div>
+          <h2 id="assumptions-title"><span>Forecasting Tool</span><span aria-hidden="true"> | </span>Assumptions</h2>
+        </div>
+        <button class="filter-button" id="assumptions-close" type="button" aria-label="Close forecast assumptions">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
+        </button>
+      </div>
+      <p class="assumptions-intro">The assumptions below explain the market direction used in the forecast. Select a topic to read its rationale.</p>
+      <div class="assumptions-list">
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Home Internet Connection</summary>
+          <p>Near-universal home internet penetration has been achieved in Canada, driven by ongoing infrastructure development, including initiatives like the Universal Broadband Fund. While access is nearly ubiquitous, not all households with access will necessarily subscribe. We anticipate modest growth as remaining underserved areas gain access.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Cellphones</summary>
+          <p>Cellphone penetration is already extremely high in Canada. We project minimal growth to a point of market saturation. Ownership is expected to remain stable unless a disruptive technology emerges to replace the core utility of cellphones. In 2025, this variable was omitted from our survey. The 2025 data point is based on 2024 data where the variable was left flat at 95% for 2025. This variable will be reported again in 2026 and onward.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Tablets</summary>
+          <p>Tablet ownership has plateaued and is projected to decline slightly. The functionality of cellphones increasingly overlaps with tablet use cases, leading to lower replacement rates. Tablets are evolving into a more niche device, potentially favoured by families with children.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Connected TVs</summary>
+          <p>With nearly all new TVs being connected models, ownership is expected to increase as older TVs are replaced. Given the high rate of home internet connectivity, we anticipate the vast majority of TVs will be connected in the mid- to long-term. However, we are observing a slight decline in TV ownership among the 18–34 age demographic, a trend we will continue to monitor as these younger Canadians may be shifting content consumption to other devices like cellphones.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Streaming Only</summary>
+          <p>Streaming-only households are expected to continue growing. This segment is the primary beneficiary of the ongoing shift away from traditional paid TV subscriptions.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Tuned Out</summary>
+          <p>We call this category “Tuned Out” because they do not have a TV service, off-air TV or watch TV online. There will always remain a few Canadians who are not interested in TV.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>AM/FM Radio</summary>
+          <p>AM/FM radio listenership is projected to continue its gradual decline. Digital audio offerings and in-car device connectivity, now standard in most new vehicles, are increasingly dominant. Some radio programming is being transitioned to on-demand content that can be consumed as podcasts by listeners.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Online Audio</summary>
+          <p>Total online audio, encompassing music streaming, podcasts and online radio, is expected to grow slightly. This growth is fuelled by increasing digital adoption, the prevalence of mobile data plans, expanding data limits and in-car connectivity. This growth offsets the decline in AM/FM radio listenership.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Audio Streaming Services</summary>
+          <p>Audio streaming services, allowing users to stream content to their devices, are the primary driver of online audio consumption and are expected to continue to grow but at a slowing trajectory.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Podcasting</summary>
+          <p>There has been a significant jump due to the capture of video podcasting as of 2025. Forecasting all forms—video and audio—of podcasting will be included in future assumptions. Podcast listenership is projected to expand. The continuous creation of new content across diverse genres, languages and niches provides audiences with increasing options.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>FAST Viewership</summary>
+          <p>FAST is a relatively new viewing option with limited historical data. Based on current usage, availability through connected TVs and the growing number of FAST channels, we anticipate increased viewership over the forecast period. However, consumers have difficulty identifying FAST offerings, and reporting this variable accurately is a methodological exercise.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Total TV Subscribers</summary>
+          <p>We forecast a continued decline in overall paid TV subscriptions. Traditional TV providers are actively migrating customers from cable and satellite to fibre optic services. However, cord-cutting, where consumers abandon paid TV in favour of streaming services, continues to be a competitive force. Availability of sports content, once considered a core offering of paid TV, has begun to shift to online streaming as well.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>OTA</summary>
+          <p>A segment of the population will likely continue to utilise over-the-air television. The increasing prevalence of connected TVs, which offer direct online access, is expected to result in a slight decrease in OTA adoption over the forecast period.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Satellite TV</summary>
+          <p>Satellite TV subscriptions are projected to continue their decline. This service will likely remain prevalent in rural areas with limited access to high-speed broadband alternatives like fibre optic TV.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Fibre Optic TV (IPTV)</summary>
+          <p>Fibre optic TV continues to experience growth. Traditional TV providers are expanding their fibre optic offerings, thereby attracting subscribers away from their existing cable and satellite services.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Cable TV</summary>
+          <p>Cable TV subscriptions are declining rapidly. Cable providers are actively promoting integrated TV and broadband packages, transitioning customers to fibre optic and broadband services.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>SVOD Viewership</summary>
+          <p>SVOD viewership peaked during the pandemic and has since stabilised. We project similar levels in the medium term, indicating the approach to market maturity.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>AVOD Viewership</summary>
+          <p>AVOD viewership is near ubiquitous, particularly among younger audiences. While past-month viewership has limited room for growth, hours of consumption are increasing, driven primarily by older demographics, as younger audiences are already heavily engaged with AVOD.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Social Media Usage</summary>
+          <p>Social media usage is already high and nearing saturation. We anticipate some marginal growth as younger generations, who are more likely to use social media than older generations, represent a larger proportion of the population. Additionally, the emergence of new social media platforms may attract new users.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>AI Tool Usage</summary>
+          <p>Significant growth in AI Tool Usage is expected. Growth will be increasingly driven by proliferation of generative AI chat tools and forced exposure as AI transitions from a standalone destination to a utility embedded directly into core operating systems and everyday software interfaces. The forecasted usage ceiling accounts for a technological invisibility gap where consumers may stop identifying background automated features such as smart search or email summarization as distinct AI tool usage in survey responses.</p>
+        </details>
+        <details class="assumption-item" name="forecast-assumption">
+          <summary>Total SVOD Subscribers</summary>
+          <p>The overall SVOD subscriber market is expected to grow at a decelerating pace as market penetration approaches saturation. Alternative offerings such as FAST channels and AVOD are viable alternatives to paid subscriptions. SVOD providers are exploring alternative revenue models to retain existing subscribers and attract new ones.</p>
+        </details>
+      </div>
+    </dialog>
+    <dialog class="videos-drawer" id="videos-drawer" aria-labelledby="videos-title">
+      <div class="videos-header">
+        <h2 id="videos-title"><span>Forecasting Tool</span><span aria-hidden="true"> | </span>How-to videos</h2>
+        <button class="filter-button" id="videos-close" type="button" aria-label="Close how-to videos">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
+        </button>
+      </div>
+      <div class="videos-body">
+        <div class="video-placeholder" role="img" aria-label="How-to video placeholder">
+          <span class="video-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m9 6 9 6-9 6z" /></svg>
+          </span>
+          <p>How-to video</p>
+        </div>
+      </div>
+    </dialog>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js"></script>
     <script src="./script.js"></script>
     <script type="module" src="../../support.js"></script>

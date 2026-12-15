@@ -8,7 +8,19 @@ async function loadSupport() {
   if (!response.ok) throw new Error(`Could not load support UI: ${response.status}`)
   const markup = new DOMParser().parseFromString(await response.text(), "text/html")
   const actions = markup.querySelector("#support-actions")
+  const pageSupportOpen = document.querySelector("#support-open")
+  if (pageSupportOpen) {
+    actions.content.querySelector("#support-open")?.remove()
+  }
   document.querySelector(".topbar-actions").append(actions.content)
+  if (pageSupportOpen) {
+    document.querySelectorAll("#support-open").forEach((link) => {
+      if (link !== pageSupportOpen) link.remove()
+    })
+  }
+  if (document.querySelector("#assumptions-open")) {
+    document.querySelector("#feedback-open")?.insertAdjacentHTML("beforeend", "<span>Feedback</span>")
+  }
   actions.remove()
   document.body.append(...markup.body.childNodes)
   document.querySelector(".topbar").classList.add("global-support-header")

@@ -118,7 +118,7 @@
   --font-size-micro: 0.625rem;
   --font-size-action: 0.6875rem;
   --font-size-caption: 0.75rem;
-  --font-size-small: 0.8125rem;
+  --font-size-small: 0.875rem;
   --font-size-body: 0.875rem;
   --font-size-filter-heading: 0.89375rem;
   --font-size-title: 0.9375rem;
@@ -183,7 +183,7 @@
   --type-filter-heading-case: uppercase;
 
   /* Base removable chips, chat input, and account-menu links share one small style. */
-  --type-body-small-line-height: 0.975rem;
+  --type-body-small-line-height: 1.2rem;
   --type-body-small: var(--font-weight-regular) var(--font-size-small)/var(--type-body-small-line-height) var(--font-body);
   --type-body-small-tracking: var(--letter-spacing-normal);
 
