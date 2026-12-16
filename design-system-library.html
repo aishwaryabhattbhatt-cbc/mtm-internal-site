@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MTM Design System Library</title>
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./design-system-library.css" />
+  </head>
+  <body>
+    <header class="library-topbar">
+      <div>
+        <p>MTM design system</p>
+        <h1 id="overview">Component library</h1>
+      </div>
+      <span class="library-repo-path">Repository · mtm-internal-site</span>
+    </header>
+
+    <main class="library-main">
+      <section class="library-section" id="foundations">
+        <div class="section-intro">
+          <span class="section-index">01</span>
+          <div><p>Foundations</p></div>
+        </div>
+
+        <article class="specimen">
+          <div class="specimen-heading"><div><h3>Semantic colors</h3></div><code>tokens.css</code></div>
+          <div class="color-groups">
+            <section class="color-group">
+              <h4>Text</h4>
+              <div class="swatch-grid">
+                <div class="swatch"><span style="--swatch:#000"></span><strong>Primary</strong><code>#000000</code></div>
+                <div class="swatch"><span style="--swatch:#202020"></span><strong>Strong</strong><code>#202020</code></div>
+                <div class="swatch"><span style="--swatch:#707070"></span><strong>Muted</strong><code>#707070</code></div>
+              </div>
+            </section>
+            <section class="color-group">
+              <h4>Surface</h4>
+              <div class="swatch-grid">
+                <div class="swatch"><span style="--swatch:#fff"></span><strong>Default</strong><code>#ffffff</code></div>
+                <div class="swatch"><span style="--swatch:#f9fafb"></span><strong>Subtle</strong><code>#f9fafb</code></div>
+                <div class="swatch"><span style="--swatch:#eff7ff"></span><strong>Hover</strong><code>#eff7ff</code></div>
+              </div>
+            </section>
+            <section class="color-group">
+              <h4>Border</h4>
+              <div class="swatch-grid">
+                <div class="swatch"><span style="--swatch:#dfe3e9"></span><strong>Muted</strong><code>#dfe3e9</code></div>
+                <div class="swatch"><span style="--swatch:#dcecfd"></span><strong>Accent</strong><code>#dcecfd</code></div>
+                <div class="swatch"><span style="--swatch:#7aa7dd"></span><strong>Hover</strong><code>#7aa7dd</code></div>
+              </div>
+            </section>
+            <section class="color-group">
+              <h4>Brand / action</h4>
+              <div class="swatch-grid">
+                <div class="swatch"><span style="--swatch:#1659f3"></span><strong>Main</strong><code>#1659f3</code></div>
+              </div>
+            </section>
+          </div>
+          <div class="color-combinations">
+            <div class="combination-example">
+              <strong>Default control</strong>
+              <button class="color-control default-control" type="button">Filter</button>
+              <p><code>surface</code> + <code>text-primary</code> + <code>border-muted</code></p>
+            </div>
+            <div class="combination-example">
+              <strong>Hover control</strong>
+              <button class="color-control hover-control" type="button">Filter</button>
+              <p><code>surface-hover</code> + <code>brand</code> + <code>border-hover</code></p>
+            </div>
+            <div class="combination-example">
+              <strong>Selected control</strong>
+              <button class="color-control selected-control" type="button">EN</button>
+              <p><code>surface-hover</code> + <code>brand</code> + <code>border-accent</code></p>
+            </div>
+            <div class="combination-example">
+              <strong>Primary action</strong>
+              <button class="color-control primary-control" type="button">Export</button>
+              <p><code>text-primary fill</code> + <code>surface text</code> + matching border</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="specimen">
+          <div class="specimen-heading"><div><h3>Typography recipes</h3></div><code>TYPOGRAPHY.md · tokens.css</code></div>
+          <div class="type-table-wrap">
+            <table class="type-table">
+              <colgroup><col /><col /><col /><col /><col /><col /><col /></colgroup>
+              <thead><tr><th>Name</th><th>Actual use</th><th>Size<span class="header-unit">(rem)</span></th><th>Line<span class="header-unit">(rem)</span></th><th>Weight</th><th>Tracking<span class="header-unit">(rem)</span></th><th>Token</th></tr></thead>
+              <tbody>
+                <tr class="type-group-start"><th scope="row">Display / page header</th><td><p class="sample-page-title">Reports</p></td><td>1.25</td><td>1.375</td><td>400</td><td>-0.03125</td><td><code>--type-page-title</code></td></tr>
+                <tr><th scope="row">Body large</th><td><p class="sample-body-large">Section heading and list text</p></td><td>1</td><td>1.2</td><td>400</td><td>-0.03125</td><td><code>--type-body-large</code></td></tr>
+                <tr><th scope="row">Body medium</th><td><p class="sample-body-medium">Standard explanatory copy and interface descriptions.</p></td><td>0.9375</td><td>1.3125</td><td>400</td><td>-0.0125</td><td><code>--type-body-medium</code></td></tr>
+                <tr><th scope="row">Body small</th><td><p class="sample-body-small">Chips, captions, compact labels, and chat input</p></td><td>0.875</td><td>1.2</td><td>400</td><td>0</td><td><code>--type-body-small</code></td></tr>
+                <tr><th scope="row">Pill</th><td><p class="sample-pill">MTM 18+ · News</p></td><td>0.75</td><td>0.9</td><td>400</td><td>0</td><td><code>--type-pill</code></td></tr>
+                <tr class="type-group-start"><th scope="row">Search</th><td><p class="sample-body-large">Search reports</p></td><td>1</td><td>1.2</td><td>400</td><td>-0.03125</td><td><code>--type-body-large</code></td></tr>
+                <tr><th scope="row">Navigation</th><td><p class="sample-navigation">Data Analysis Tool</p></td><td>0.875</td><td>0.875</td><td>500</td><td>-0.009375</td><td><code>--type-navigation</code></td></tr>
+                <tr><th scope="row">Control</th><td><p class="sample-control">Language and filter option</p></td><td>0.875</td><td>1</td><td>400</td><td>0</td><td><code>--type-control</code></td></tr>
+                <tr><th scope="row">Filter heading</th><td><p class="sample-filter-heading">Product</p></td><td>0.89375</td><td>0.983125</td><td>500</td><td>0.017875</td><td><code>--type-filter-heading</code></td></tr>
+                <tr class="type-group-start"><th scope="row">Action</th><td><p class="sample-action">Export selected</p></td><td>0.6875</td><td>0.75625</td><td>500</td><td>0.01875</td><td><code>--type-action</code></td></tr>
+                <tr><th scope="row">Action compact</th><td><p class="sample-action-compact">Hide preview</p></td><td>0.6875</td><td>0.6875</td><td>500</td><td>0.0125</td><td><code>--type-action-compact</code></td></tr>
+                <tr><th scope="row">Action large</th><td><p class="sample-action-large">Ask MTM</p></td><td>0.75</td><td>0.825</td><td>500</td><td>0.01875</td><td><code>--type-action-large</code></td></tr>
+                <tr class="type-group-start"><th scope="row">Message / helper</th><td><p class="sample-message">Here is the executive summary. Select a report to open its preview.</p></td><td>0.875</td><td>1.178125</td><td>400</td><td>-0.0125</td><td><code>--type-message</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <div class="foundation-grid">
+          <article class="specimen spacing-specimen">
+            <div class="specimen-heading"><div><h3>Spacing</h3></div><code>tokens.css</code></div>
+            <div class="spacing-layout">
+              <div class="spacing-reference">
+                <div class="spacing-demo">
+                  <div style="--measure:0.25rem"><span>1</span><i></i><code>0.25rem</code></div>
+                  <div style="--measure:0.5rem"><span>2</span><i></i><code>0.5rem</code></div>
+                  <div style="--measure:0.75rem"><span>3</span><i></i><code>0.75rem</code></div>
+                  <div style="--measure:1rem"><span>4</span><i></i><code>1rem</code></div>
+                  <div style="--measure:1.5rem"><span>5</span><i></i><code>1.5rem</code></div>
+                  <div style="--measure:2rem"><span>6</span><i></i><code>2rem</code></div>
+                  <div style="--measure:3rem"><span>7</span><i></i><code>3rem</code></div>
+                </div>
+                <div class="spacing-rules">
+                  <div><strong>Inside a card</strong><span>Use <code>--space-3</code> or <code>--space-4</code> around content; use <code>--space-2</code>–<code>--space-3</code> between closely related labels and values.</span></div>
+                  <div><strong>Between cards</strong><span>Use the shared <code>--space-3</code> grid gap; use <code>--space-4</code> when groups need stronger separation.</span></div>
+                  <div><strong>Page/header</strong><span>Keep the approved shell offsets. Page content begins below the fixed topbar using the shell top rule, not an arbitrary local margin.</span></div>
+                  <div><strong>Button groups</strong><span>Use <code>--space-2</code> between related actions and <code>--space-4</code> when separating different action groups.</span></div>
+                  <div><strong>Sections</strong><span>Use <code>--space-5</code>–<code>--space-6</code> between major page sections. <code>--space-7</code> has no current approved use and should remain reserved until a real case needs it.</span></div>
+                </div>
+              </div>
+              <div class="spacing-visuals" aria-label="Spacing use-case diagrams">
+                <div class="spacing-example card-inset">
+                  <span>Inside card</span>
+                  <div class="mini-card"><i class="measure top"></i><i class="measure side"></i><strong>Card title</strong><i class="measure content-gap"></i><p>Use the same inset on all content-bearing edges.</p><div class="mini-action">Action</div></div>
+                </div>
+                <div class="spacing-example card-gap">
+                  <span>Between cards</span>
+                  <div class="mini-card-pair"><div><small>Card 1</small></div><div class="card-gap-measure"><b>space 3</b></div><div><small>Card 2</small></div></div>
+                  <small>Grid gap: <code>--space-3</code> · 0.75rem</small>
+                </div>
+                <div class="spacing-example page-header-gap">
+                  <span>Header to page</span>
+                  <div class="mini-page"><header>Topbar</header><i class="measure vertical"></i><main>Page content</main></div>
+                </div>
+                <div class="spacing-example action-gap">
+                  <span>Button group</span>
+                  <div class="mini-actions"><button type="button">Secondary</button><i class="measure action-space"></i><button type="button">Primary</button></div>
+                </div>
+                <div class="spacing-example pill-padding">
+                  <span>Pill / badge in context</span>
+                  <div class="usage-pill-row">
+                    <strong>Filters</strong>
+                    <div class="pill-measure">
+                      <div class="dimensioned-pill"><span>MTM 18+</span><i class="dimension-line left"><b>space 4 · 1rem</b></i></div>
+                    </div>
+                    <div class="pill-measure secondary-pill">
+                      <div class="dimensioned-pill"><span>National</span><i class="dimension-line left"><b>space 4 · 1rem</b></i></div>
+                    </div>
+                  </div>
+                  <small>The same <code>--space-4</code> inset applies symmetrically on the left and right; only one side is dimensioned to keep the example clear.</small>
+                </div>
+                <div class="spacing-example card-rhythm">
+                  <span>Internal card rhythm in context</span>
+                  <div class="usage-card">
+                    <div class="usage-card-meta"><span class="ds-badge adult">Adult</span><small>June 2025</small></div>
+                    <i class="rhythm-space related"></i>
+                    <h4>Canadians and the News</h4>
+                    <i class="rhythm-space related"></i>
+                    <div class="usage-tags"><span>News</span><span>Media</span></div>
+                    <i class="rhythm-space separated"></i>
+                    <div class="usage-card-actions"><button type="button">Summary</button><button type="button">Report</button></div>
+                  </div>
+                  <small><code>--space-2</code> groups meta, title, and tags by relationship; <code>--space-4</code> separates the content group from actions; buttons still use <code>--space-2</code> between them.</small>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="specimen radius-specimen">
+            <div class="specimen-heading"><div><h3>Radius</h3></div><code>tokens.css</code></div>
+            <div class="radius-demo">
+              <div style="--demo-radius:var(--radius-control)"><span>Control</span></div>
+              <div style="--demo-radius:var(--radius-md)"><span>Medium</span></div>
+              <div style="--demo-radius:var(--radius-card)"><span>Card</span></div>
+              <div style="--demo-radius:var(--radius-pill)"><span>Pill</span></div>
+            </div>
+            <div class="nested-radius-demo">
+              <div class="nested-radius-label"><strong>Nested radius</strong><code>inner = max(0, outer - inset)</code></div>
+              <div class="radius-outer">
+                <span class="radius-outer-label">Outer radius</span>
+                <div class="radius-inner"><span>Inner radius</span></div>
+                <i class="inset-measure">Inset</i>
+              </div>
+            </div>
+          </article>
+          <article class="specimen elevation-specimen">
+            <div class="specimen-heading"><div><h3>Elevation</h3></div><code>tokens.css</code></div>
+            <div class="shadow-demo">
+              <div class="shadow-card-demo">Card</div>
+              <div class="shadow-popover-demo">Popover</div>
+              <div class="shadow-floating-demo">Floating</div>
+            </div>
+          </article>
+        </div>
+
+        <article class="specimen grid-specimen">
+          <div class="specimen-heading">
+            <div><h3>Responsive 12 / 6 / 4-column grid</h3></div>
+            <code>reports.css</code>
+          </div>
+          <div class="ownership-table breakpoint-table">
+            <div class="ownership-row owner-head"><span>Range</span><span>Grid and geometry</span><span>Content condensation</span></div>
+            <div class="ownership-row"><strong>Mobile · ≤ 38.75rem</strong><span>4 columns, 1rem page margin, 0.75rem gutter</span><span>All major regions use 4 columns and stack in source order. Keep primary content first, use off-canvas navigation, full-width actions/drawers, and responsive list presentation for dense tables.</span></div>
+            <div class="ownership-row"><strong>Tablet · &gt; 38.75–75rem</strong><span>6 columns, 1.5rem page margin, 1rem gutter</span><span>Equal desktop pairs become 3 + 3. An 8 + 4 desktop layout becomes a full-width 6-column primary region followed by a 6-column support region. Card count follows minimum readable width, not fixed columns alone.</span></div>
+            <div class="ownership-row"><strong>Desktop · &gt; 75rem</strong><span>12 columns, 2rem page margin, 1.5rem gutter</span><span>Use 3, 4, 6, 8, or 12-column spans. Keep related primary/support regions in one row when both remain readable; preserve 12-column alignment to the approved shell.</span></div>
+          </div>
+          <p class="component-note">These are the approved shared ranges. Breakpoints are documentation roles, not CSS custom properties.</p>
+        </article>
+      </section>
+
+      <section class="library-section" id="controls">
+        <div class="section-intro">
+          <span class="section-index">02</span>
+          <div><p>Components</p></div>
+        </div>
+
+        <article class="specimen">
+          <div class="specimen-heading"><div><h3>Button</h3></div></div>
+          <div class="button-state-matrix">
+            <div><strong>Primary</strong><button class="ds-button primary" type="button">Action</button><button class="ds-button primary state-hover" type="button">Hover</button><button class="ds-button primary state-focus" type="button">Focus</button><button class="ds-button primary" type="button" disabled>Disabled</button></div>
+            <div><strong>Secondary</strong><button class="ds-button secondary" type="button">Action</button><button class="ds-button secondary state-hover" type="button">Hover</button><button class="ds-button secondary state-focus" type="button">Focus</button><button class="ds-button secondary" type="button" disabled>Disabled</button></div>
+            <div><strong>Quiet</strong><button class="ds-button quiet" type="button">Action</button><button class="ds-button quiet state-hover" type="button">Hover</button><button class="ds-button quiet state-focus" type="button">Focus</button><button class="ds-button quiet" type="button" disabled>Disabled</button></div>
+            <div><strong>With icon</strong><button class="ds-button primary" type="button">Export <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17v3h16v-3M12 4v11m-4-4 4 4 4-4" /></svg></button><button class="ds-button primary state-hover" type="button">Hover <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17v3h16v-3M12 4v11m-4-4 4 4 4-4" /></svg></button><button class="ds-button primary state-focus" type="button">Focus <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17v3h16v-3M12 4v11m-4-4 4 4 4-4" /></svg></button><button class="ds-button primary" type="button" disabled>Disabled <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17v3h16v-3M12 4v11m-4-4 4 4 4-4" /></svg></button></div>
+            <div><strong>Dropdown</strong><button class="ds-button secondary dropdown-button" type="button">Chart settings <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button><button class="ds-button secondary dropdown-button state-hover" type="button">Hover <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button><button class="ds-button secondary dropdown-button state-focus" type="button">Focus <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button><button class="ds-button secondary dropdown-button" type="button" disabled>Disabled <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button></div>
+          </div>
+          <div class="control-height-rule">
+            <strong>Control height</strong>
+            <span>Standard action: 2.375rem</span>
+            <span>Grouped / compact action: 2.25rem</span>
+            <span>Icon button: 2.25rem</span>
+            <span>Touch target: minimum 2.75rem where required</span>
+          </div>
+          <div class="state-strip"><span>Default</span><span>Hover</span><span>Focus</span><span>Disabled</span><span>Loading when connected to an operation</span></div>
+        </article>
+
+        <article class="specimen">
+          <div class="specimen-heading">
+            <div><h3>ButtonGroup</h3></div>
+            <code>Button / grouped actions</code>
+          </div>
+          <div class="button-group-examples">
+            <div>
+              <strong>Equal actions · Forecasting</strong>
+              <div class="ds-button-group equal" role="group" aria-label="Forecasting help and reference">
+                <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.6 9a2.5 2.5 0 1 1 4 2c-1 .7-1.6 1.2-1.6 2.5M12 17h.01" /></svg>How-to videos</button>
+                <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7" /></svg>Assumptions</button>
+              </div>
+              <small>Equal-width related actions separated by one divider.</small>
+            </div>
+            <div>
+              <strong>Text action + icon action · Reports cards</strong>
+              <div class="report-button-examples">
+                <div class="ds-button-group report" role="group" aria-label="Summary actions">
+                  <button type="button">Summary <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" /><circle cx="12" cy="12" r="2.5" /></svg></button>
+                  <button class="icon-action" type="button" aria-label="Download summary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4" /></svg></button>
+                </div>
+                <div class="ds-button-group report primary" role="group" aria-label="Report actions">
+                  <button type="button">Report <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" /><circle cx="12" cy="12" r="2.5" /></svg></button>
+                  <button class="icon-action" type="button" aria-label="Download report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4" /></svg></button>
+                </div>
+              </div>
+              <small>The primary text action keeps its own label/icon; the divider creates a separate download target.</small>
+            </div>
+          </div>
+        </article>
+
+        <div class="component-grid">
+          <article class="specimen">
+            <div class="specimen-heading"><div><h3>IconButton</h3></div></div>
+            <div class="component-row compact">
+              <button class="ds-icon-button" type="button" aria-label="Filter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h8m4 0h6M3 12h2m4 0h12M3 19h12m4 0h2M11 2v6M5 9v6m10 1v6" /></svg></button>
+              <button class="ds-icon-button selected" type="button" aria-label="Filter selected" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h8m4 0h6M3 12h2m4 0h12M3 19h12m4 0h2M11 2v6M5 9v6m10 1v6" /></svg></button>
+              <button class="ds-icon-button" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg></button>
+              <button class="ds-icon-button" type="button" aria-label="Close disabled" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg></button>
+            </div>
+            <p class="component-note">Use for repeated utility actions only: filter, close, menu, view mode, or row actions. Every icon-only action requires an accessible name and a visible focus state.</p>
+          </article>
+
+          <article class="specimen">
+            <div class="specimen-heading"><div><h3>LanguageSelector</h3></div></div>
+            <div class="ds-language shared-segment" role="group" aria-label="Language preview">
+              <button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" /></svg>FR</button>
+              <button class="selected" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" /></svg>EN</button>
+            </div>
+          </article>
+
+          <article class="specimen wide">
+            <div class="specimen-heading"><div><h3>Tabs</h3></div></div>
+            <div class="ds-tabs" role="tablist" aria-label="Saved data source">
+              <button class="selected" role="tab" aria-selected="true" type="button">All tools</button>
+              <button role="tab" aria-selected="false" type="button">Data Analysis Tool</button>
+              <button role="tab" aria-selected="false" type="button">Trending Tool</button>
+              <button role="tab" aria-selected="false" type="button">Forecasting Tool</button>
+            </div>
+            <p class="component-note">Arrow, Home, and End keys move focus and selection. The active tab controls one labelled tabpanel.</p>
+          </article>
+        </div>
+
+        <article class="specimen">
+          <div class="specimen-heading"><div><h3>Search + suggestions</h3></div></div>
+          <div class="search-state-grid">
+            <div class="search-state">
+              <strong>Resting</strong>
+              <div class="search-example">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m16 16 4 4" /></svg>
+                <label class="sr-only" for="library-search-resting">Search reports</label>
+                <input id="library-search-resting" type="search" placeholder="Search reports" />
+              </div>
+            </div>
+            <div class="search-state">
+              <strong>Suggestions open</strong>
+              <div class="search-example">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m16 16 4 4" /></svg>
+                <label class="sr-only" for="library-search-focused">Search reports</label>
+                <input id="library-search-focused" type="search" value="Canadians" />
+                <div class="search-results" role="listbox" aria-label="Report suggestions">
+                  <button role="option" aria-selected="false" type="button">Canadians and the News</button>
+                  <button role="option" aria-selected="false" type="button">Canadians and Trust</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="component-grid">
+          <article class="specimen">
+            <div class="specimen-heading"><div><h3>Checkbox / Radio</h3></div></div>
+            <div class="input-options">
+              <label><input type="checkbox" checked /> Include selected reports</label>
+              <label><input type="checkbox" /> Include summary</label>
+              <label><input type="radio" name="example-radio" checked /> Combined output</label>
+              <label><input type="radio" name="example-radio" /> Separate files</label>
+            </div>
+          </article>
+          <article class="specimen">
+            <div class="specimen-heading"><div><h3>SegmentedControl</h3></div></div>
+            <div class="segments shared-segment">
+              <label><input type="radio" name="shape" checked /><span>Circle</span></label>
+              <label><input type="radio" name="shape" /><span>Square</span></label>
+              <label><input type="radio" name="shape" /><span>Triangle</span></label>
+            </div>
+          </article>
+        </div>
+
+        <article class="specimen">
+          <div class="specimen-heading"><div><h3>FormField</h3></div><code>support.html · support.css · support.js</code></div>
+          <div class="form-field-grid">
+            <label class="ds-form-field">
+              <strong class="variant-name">FormField / Input</strong>
+              <span>Page name</span>
+              <input type="text" placeholder="Enter a page name" />
+              <small>Use the approved page name when it is known.</small>
+            </label>
+            <label class="ds-form-field">
+              <strong class="variant-name">FormField / Select — Closed</strong>
+              <span>Feedback type</span>
+              <span class="custom-select">
+                <button type="button" aria-haspopup="listbox" aria-expanded="false">Choose a type <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+                <span class="custom-select-menu" role="listbox" aria-label="Feedback type">
+                  <span role="option">Bug</span>
+                  <span role="option">Suggestion</span>
+                  <span role="option">Question</span>
+                </span>
+              </span>
+              <small>Select the closest category.</small>
+            </label>
+            <label class="ds-form-field required-field">
+              <strong class="variant-name">FormField / Textarea — Required</strong>
+              <span><span>Description<em aria-label="required">*</em></span></span>
+              <textarea rows="4">The filters reset when I return to Reports.</textarea>
+              <small>Describe what happened and what you expected.</small>
+            </label>
+            <label class="ds-form-field invalid-field">
+              <strong class="variant-name">FormField / Input — Invalid</strong>
+              <span><span>Email address<em aria-label="required">*</em></span></span>
+              <input type="email" value="not-an-email" aria-invalid="true" aria-describedby="email-error" />
+              <small id="email-error" class="field-error">Enter a valid email address.</small>
+            </label>
+            <div class="ds-form-field custom-select-open">
+              <strong class="variant-name">FormField / Select — Open</strong>
+              <span>Feedback type</span>
+              <span class="custom-select is-open">
+                <button type="button" aria-haspopup="listbox" aria-expanded="true">Suggestion <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+                <span class="custom-select-menu" role="listbox" aria-label="Feedback type">
+                  <span role="option" aria-selected="false">Bug</span>
+                  <span class="selected" role="option" aria-selected="true">Suggestion</span>
+                  <span role="option" aria-selected="false">Question</span>
+                </span>
+              </span>
+              <small>Open state with keyboard/selected option styling.</small>
+            </div>
+            <label class="ds-form-field icon-label-field">
+              <strong class="variant-name">FormField / Textarea — Icon label + Required</strong>
+              <span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5" /></svg>What happened?<em aria-label="required">*</em></span></span>
+              <textarea rows="4" placeholder="Describe the issue and what you expected"></textarea>
+              <small>Icon label uses the same field anatomy; only the label content gains an icon.</small>
+            </label>
+          </div>
+          <div class="form-field-states">
+            <strong>Field states</strong>
+            <span>Default</span><span>Hover</span><span>Focus</span><span>Required *</span><span>Invalid</span><span>Disabled</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="library-section" id="data">
+        <div class="section-intro">
+          <span class="section-index">03</span>
+          <div><p>Data &amp; selection</p></div>
+        </div>
+
+        <article class="specimen">
+          <div class="specimen-heading"><div><h3>Label variants</h3></div></div>
+          <div class="label-variant-grid">
+            <article class="label-variant">
+              <div><strong>1. ProductPill</strong><small>Product identity; never removable</small></div>
+              <div class="label-example-row">
+                <span class="ds-badge adult">Adult</span>
+                <span class="ds-badge junior">Junior</span>
+                <span class="ds-badge newcomers">Newcomers</span>
+              </div>
+              <p>Colored fill, white text, pill radius, <code>0</code> block padding, and <code>--space-4</code> inline padding.</p>
+            </article>
+            <article class="label-variant">
+              <div><strong>2. Tag</strong><small>Report topic or metadata; never interactive</small></div>
+              <div class="label-example-row">
+                <span class="ds-tag">News</span>
+                <span class="ds-tag">Media</span>
+                <span class="ds-tag">Artificial intelligence</span>
+              </div>
+              <p>Pale inset fill, no border, dark text, <code>--space-1</code> block padding, and <code>--space-2</code> inline padding.</p>
+            </article>
+            <article class="label-variant">
+              <div><strong>3. Filter</strong><small>Active selection; removable</small></div>
+              <div class="label-example-row">
+                <span class="ds-filter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-6 7v5l-4 2v-7Z" /></svg>News <button type="button" aria-label="Remove News filter">×</button></span>
+                <span class="ds-filter"><span>National</span><button type="button" aria-label="Remove National filter">×</button></span>
+                <span class="ds-filter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 8h6M9 12h6M9 16h4" /></svg>Report <button type="button" aria-label="Remove Report filter">×</button></span>
+              </div>
+              <p>White surface, grey border, optional category icon, and a trailing remove action. Use <code>--space-3</code> on the leading side and <code>--space-1</code> at the remove end.</p>
+            </article>
+          </div>
+        </article>
+
+        <article class="specimen">
+          <div class="specimen-heading"><div><h3>IconLabel</h3></div></div>
+          <div class="icon-label-examples">
+            <span class="icon-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM8 8a4 4 0 0 1 8 0" /></svg>Product</span>
+            <span class="icon-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13 11 4H4v7l9 9z" /><circle cx="8" cy="8" r="1" /></svg>Genre</span>
+            <span class="icon-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5" /></svg>Type</span>
+          </div>
+          <p class="component-note">Use for filter-category headings, tab/source labels, compact section labels, and repeated metadata. Keep a consistent 1.125rem icon, <code>--space-2</code> gap, and the category text role. Do not wrap it in a pill unless it is also a Filter or Tag.</p>
+        </article>
+
+        <div class="component-grid card-examples">
+          <article class="specimen">
+            <div class="specimen-heading"><div><h3>ReportCard — Grid</h3></div></div>
+            <div class="sample-report-card">
+              <div class="sample-report-image"></div>
+              <div class="sample-card-meta"><span class="ds-badge adult">Adult</span><span>June 2025</span></div>
+              <h4>Canadians and the News</h4>
+              <div class="tag-row"><span>News</span><span>Media</span></div>
+              <div class="sample-card-actions"><button type="button">Summary</button><button type="button">Report</button></div>
+            </div>
+          </article>
+          <article class="specimen">
+            <div class="specimen-heading"><div><h3>ReportListItem</h3></div></div>
+            <div class="sample-report-list">
+              <div class="sample-list-thumb"></div>
+              <div><strong>Canadians and the News</strong><span>Adult · June 2025 · News</span></div>
+              <button type="button">View</button>
+            </div>
+          </article>
+        </div>
+
+        <article class="specimen">
+          <div class="specimen-heading"><div><h3>DataTable</h3></div></div>
+          <div class="table-demo-wrap">
+            <table class="table-demo">
+              <thead><tr><th><span class="sr-only">Select</span></th><th>Type</th><th>Saved view</th><th>Details</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td><input type="checkbox" aria-label="Select National by age" /></td><td>Chart</td><td><strong>National by age</strong></td><td>18+ · 2020–2025</td><td><button class="table-action" type="button">Open</button></td></tr>
+                <tr><td><input type="checkbox" aria-label="Select Quebec by language" /></td><td>Table</td><td><strong>Quebec by language</strong></td><td>French · English</td><td><button class="table-action" type="button">Open</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="component-note">Desktop uses a native table. Narrow layouts preserve row meaning and labels while changing the presentation.</p>
+        </article>
+      </section>
+
+      <section class="library-section" id="feedback">
+        <div class="section-intro">
+          <span class="section-index">04</span>
+          <div><p>Feedback &amp; overlays</p></div>
+        </div>
+
+        <div class="component-grid">
+          <article class="specimen">
+            <div class="specimen-heading"><div><h3>EmptyState</h3></div></div>
+            <div class="empty-demo"><strong>No saved data for this tool</strong><p>Choose another tool or create a new saved view.</p></div>
+          </article>
+          <article class="specimen">
+            <div class="specimen-heading"><div><h3>ErrorState</h3></div></div>
+            <div class="error-demo"><strong>Chart could not load</strong><p>Check the connection and try again.</p></div>
+            <p class="component-note">Shared error role: <code>--color-error: #a12622</code> with a pale error surface.</p>
+          </article>
+          <article class="specimen">
+            <div class="specimen-heading"><div><h3>Toast / Status</h3></div></div>
+            <div class="toast-demo">Saved to YourData.</div>
+            <p class="component-note">Announce in a polite live region. Do not rely on motion or color alone.</p>
+          </article>
+          <article class="specimen">
+            <div class="specimen-heading"><div><h3>Popover</h3></div></div>
+            <div class="popover-demo">
+              <button type="button">Chart settings <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+              <div><strong>Value labels</strong><div class="segments"><label><input type="radio" name="labels" /><span>None</span></label><label><input type="radio" name="labels" checked /><span>All</span></label></div></div>
+            </div>
+          </article>
+        </div>
+
+        <article class="specimen">
+          <div class="specimen-heading"><div><h3>Drawer anatomy</h3></div></div>
+          <div class="drawer-anatomy">
+            <div class="drawer-stage">Underlying page is visible but dimmed for modal drawer behavior.</div>
+            <aside class="drawer-example">
+              <div class="drawer-example-header">
+                <div><h4>Export selected views</h4><p>3 saved views selected</p></div>
+                <button type="button" aria-label="Close export drawer"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+              </div>
+              <div class="drawer-example-body">
+                <section class="drawer-demo-section"><strong>Format</strong><div><label><input type="checkbox" checked /> PDF</label><label><input type="checkbox" /> Excel</label></div></section>
+                <section class="drawer-demo-section"><strong>Orientation</strong><p>National by age</p><div class="orientation-demo"><span>Portrait</span><span>Landscape</span></div></section>
+                <section class="drawer-demo-section"><strong>Output</strong><label><input type="radio" name="demo-output" checked /> Combined</label><p class="drawer-demo-note">Combine selected outputs into one file.</p><label><input type="radio" name="demo-output" /> Separate</label></section>
+              </div>
+              <div class="drawer-example-footer"><button class="ds-button secondary" type="button">Cancel</button><button class="ds-button primary" type="button">Export</button></div>
+            </aside>
+          </div>
+        </article>
+      </section>
+
+    </main>
+  </body>
+</html>

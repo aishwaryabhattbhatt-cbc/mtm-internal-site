@@ -17,19 +17,19 @@
       </div>
       <div class="progress-card" aria-label="Plan progress">
         <span>Current progress</span>
-        <strong>Step 2 of 11</strong>
-        <small>System taxonomy</small>
+        <strong>Step 6 of 11</strong>
+        <small>Visual library</small>
       </div>
     </header>
 
     <main>
       <nav class="step-nav" aria-label="Plan steps">
         <a class="step-link complete" href="#step-1"><span>1</span> Inventory</a>
-        <a class="step-link current" href="#step-2" aria-current="step"><span>2</span> Taxonomy</a>
-        <span class="step-link"><span>3</span> Tokens</span>
-        <span class="step-link"><span>4</span> Components</span>
-        <span class="step-link"><span>5</span> Blocks</span>
-        <span class="step-link"><span>6</span> Catalog</span>
+        <a class="step-link complete" href="#step-2"><span>2</span> Taxonomy</a>
+        <a class="step-link complete" href="#step-3"><span>3</span> Tokens</a>
+        <a class="step-link complete" href="#step-4"><span>4</span> Components</a>
+        <a class="step-link complete" href="#step-5"><span>5</span> Blocks</a>
+        <a class="step-link current" href="#step-6" aria-current="step"><span>6</span> Library</a>
         <span class="step-link"><span>7</span> Page maps</span>
         <span class="step-link"><span>8</span> Assets</span>
         <span class="step-link"><span>9</span> Handoff docs</span>
@@ -105,7 +105,7 @@
               <li>SearchInput and SearchSuggestions</li>
               <li>Tabs</li>
               <li>Checkbox and Radio</li>
-              <li>RemovableChip, Badge, and FilterCategory</li>
+              <li>ProductPill, Tag, Filter, and IconLabel</li>
               <li>SegmentedControl and ToggleButtonGroup</li>
               <li>Toast / StatusMessage</li>
               <li>Drawer / Dialog / Popover</li>
@@ -323,8 +323,501 @@
         <label class="approval-choice"><input type="checkbox" /> The canonical page ownership above matches the approved designs.</label>
         <label class="approval-choice"><input type="checkbox" /> Page differences must be documented as variants or exceptions.</label>
         <div class="approval-note">
+          <strong>Step 2 approved</strong>
+          <span>Keep the system simple and usable; avoid unnecessary abstractions.</span>
+        </div>
+      </section>
+
+      <section class="review-hero" id="step-3">
+        <div>
+          <p class="eyebrow">Step 3 review</p>
+          <h2>A simple token model</h2>
+          <p>Preserve the current tokens, define what developers should use directly, and close only the gaps that affect consistency.</p>
+        </div>
+        <span class="status-badge">Approval required</span>
+      </section>
+
+      <section class="review-section review-files">
+        <div class="section-heading">
+          <p class="eyebrow">Review files</p>
+          <h2>Files changed for Step 3</h2>
+          <p>Open each file directly to review the exact plan and source evidence behind this step.</p>
+        </div>
+        <div class="review-file-links">
+          <a href="./DESIGN-SYSTEM-HANDOFF-PLAN.md"><strong>DESIGN-SYSTEM-HANDOFF-PLAN.md</strong><span>Updated plan and Step 3 approval record</span></a>
+          <a href="./design-system-plan.html"><strong>design-system-plan.html</strong><span>Browser review page structure and content</span></a>
+          <a href="./design-system-plan.css"><strong>design-system-plan.css</strong><span>Review-page presentation</span></a>
+          <a href="./tokens.css"><strong>tokens.css</strong><span>Current token source being reviewed</span></a>
+          <a href="./TYPOGRAPHY.md"><strong>TYPOGRAPHY.md</strong><span>Approved typography recipes and usage rules</span></a>
+        </div>
+        <p class="review-files-note"><strong>Not changed yet:</strong> <code>tokens.css</code> and <code>TYPOGRAPHY.md</code>. They are linked as source evidence; Step 3 only prepares the normalization decision.</p>
+      </section>
+
+      <section class="summary-grid compact-summary" aria-label="Token model summary">
+        <article class="summary-card">
+          <span>Primary source</span>
+          <strong>1</strong>
+          <p><code>tokens.css</code> remains the source of truth.</p>
+        </article>
+        <article class="summary-card">
+          <span>Token levels</span>
+          <strong>2</strong>
+          <p>Public semantic values and internal recipe primitives.</p>
+        </article>
+        <article class="summary-card">
+          <span>Total declarations</span>
+          <strong>145</strong>
+          <p>137 reachable; 8 currently unused.</p>
+        </article>
+        <article class="summary-card">
+          <span>New frameworks</span>
+          <strong>0</strong>
+          <p>No Style Dictionary or competing token system.</p>
+        </article>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">01 / Process</p>
+          <h2>The six-pass token cleanup plan</h2>
+          <p>Each pass solves one question. Values are changed only after the previous pass is reviewed.</p>
+        </div>
+        <ol class="gap-list">
+          <li><strong>1. Audit usage</strong><p>Trace each token through the page CSS and through the type recipes, separating real use from dead declarations.</p></li>
+          <li><strong>2. Test accessibility pairs</strong><p>Test the exact text, badge, focus, placeholder, and border combinations—not just the palette colors in isolation.</p></li>
+          <li><strong>3. Remove dead tokens</strong><p>Remove only the eight tokens with no reachable use. Keep one-off approved component values until there is evidence they are unnecessary.</p></li>
+          <li><strong>4. Consolidate safe duplicates</strong><p>Merge exact duplicates such as the two 0.875rem font-size roles, then review near-duplicates in radius and borders without changing visuals blindly.</p></li>
+          <li><strong>5. Add only missing semantics</strong><p>Add an error role, a 3:1 focus/control-boundary pair, and a small motion set. Do not add unused success, warning, info, or dark-mode tokens.</p></li>
+          <li><strong>6. Validate the pages</strong><p>Compare Reports, YourData, and Forecasting at responsive sizes and document intentional exceptions.</p></li>
+        </ol>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">02 / Inventory</p>
+          <h2>What will be simplified—and what will stay</h2>
+        </div>
+        <div class="ownership-table token-inventory">
+          <div class="ownership-row owner-head"><span>Family</span><span>Count</span><span>Plan</span></div>
+          <div class="ownership-row"><strong>Color</strong><span>39</span><span>Keep semantic categories; fix real contrast pairs; move one-off image/chat/handle values local if they are not reused.</span></div>
+          <div class="ownership-row"><strong>Spacing</strong><span>15</span><span>Keep the shared scale and real shell geometry; review unused shell aliases.</span></div>
+          <div class="ownership-row"><strong>Radius</strong><span>10</span><span>Reduce near-duplicates only where the approved visual difference is not meaningful.</span></div>
+          <div class="ownership-row"><strong>Border width</strong><span>2</span><span>Keep both default and strong.</span></div>
+          <div class="ownership-row"><strong>Shadow</strong><span>7</span><span>Keep; each currently represents a distinct elevation context.</span></div>
+          <div class="ownership-row"><strong>Typography</strong><span>53</span><span>Keep 17 complete public recipes; make their size/weight/line-height/tracking values internal implementation details.</span></div>
+        </div>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">03 / Accessibility</p>
+          <h2>The contrast pairs this step must resolve</h2>
+        </div>
+        <div class="ownership-table contrast-table">
+          <div class="ownership-row owner-head"><span>Use</span><span>Current ratio</span><span>Plan</span></div>
+          <div class="ownership-row"><strong>White text / product pills</strong><span>Adult 4.11:1; others 2.82–3.36:1</span><span>Choose darker product backgrounds or dark text while preserving the product hue.</span></div>
+          <div class="ownership-row"><strong>Focus indicator / white</strong><span>1.35–1.46:1</span><span>Define a visible focus color with at least 3:1 contrast against adjacent colors.</span></div>
+          <div class="ownership-row"><strong>Control border / white</strong><span>About 1.2–2.5:1</span><span>Add an interactive boundary role; keep pale borders only for decorative dividers.</span></div>
+          <div class="ownership-row"><strong>Placeholder / subtle input</strong><span>4.41:1</span><span>Use a darker text token or a stronger surface pair.</span></div>
+          <div class="ownership-row"><strong>Error state</strong><span>Hard-coded red</span><span>Add one semantic error token because the state is currently used.</span></div>
+        </div>
+        <p class="section-note">Tokens support accessibility, but do not replace visible labels, keyboard operation, focus restoration, semantic HTML, or state announcements.</p>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">04 / Contract</p>
+          <h2>What developers should use directly</h2>
+        </div>
+        <div class="two-column">
+          <article class="token-level public-level">
+            <span>Public API</span>
+            <h3>Use semantic values</h3>
+            <p>A component requests a complete purpose-based token.</p>
+            <code>--color-brand</code>
+            <code>--color-surface</code>
+            <code>--type-control</code>
+            <code>--space-4</code>
+            <code>--radius-control</code>
+            <code>--shadow-popover</code>
+          </article>
+          <article class="token-level">
+            <span>Internal recipe values</span>
+            <h3>Do not rebuild the recipe</h3>
+            <p>These support the type recipes and are not the normal page contract.</p>
+            <code>--font-size-body</code>
+            <code>--font-weight-medium</code>
+            <code>--line-height-copy</code>
+            <code>--letter-spacing-tight</code>
+          </article>
+        </div>
+      </section>
+
+      <section class="review-section do-not-section">
+        <div class="section-heading">
+          <p class="eyebrow">05 / Removal candidates</p>
+          <h2>Eight declarations have no current reachable use</h2>
+        </div>
+        <div class="file-list">
+          <code>--space-7</code>
+          <code>--space-shell-inline</code>
+          <code>--space-shell-sidebar</code>
+          <code>--line-height-tight</code>
+          <code>--line-height-body</code>
+          <code>--line-height-copy</code>
+          <code>--type-navigation-tracking</code>
+          <code>--type-toolbar-tracking</code>
+        </div>
+        <p class="section-note">These are proposals only. They are removed after a second reference check, not as part of this review.</p>
+      </section>
+
+      <section class="review-section do-not-section">
+        <div class="section-heading">
+          <p class="eyebrow">04 / Guardrails</p>
+          <h2>What we will not add</h2>
+        </div>
+        <div class="scope-list">
+          <span>No wholesale token rename</span>
+          <span>No competing JSON token source yet</span>
+          <span>No token for every page measurement</span>
+          <span>No unused status or dark-mode tokens</span>
+          <span>No typography or font replacement</span>
+          <span>No Style Dictionary setup now</span>
+        </div>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">05 / Future pages</p>
+          <h2>The same library must grow without becoming bloated</h2>
+        </div>
+        <ol class="gap-list">
+          <li><strong>Reuse first</strong><p>Every new page starts with approved foundations, shell, controls, and patterns. It does not create a second button, filter, overlay, or table system.</p></li>
+          <li><strong>Add blocks when the workflow is distinct</strong><p>A new MTM workflow can become a block, but it must still compose existing tokens and components.</p></li>
+          <li><strong>Promote after clear reuse</strong><p>A component enters the shared library after a second approved-page use or when it is clearly a global shell/control requirement. One-off content stays page-local.</p></li>
+          <li><strong>Extend before duplicating</strong><p>Add a documented variant before creating a near-identical component. Every new variant needs a use case, visual example, and accessibility review.</p></li>
+          <li><strong>Keep a Proposed state</strong><p>Future additions can be previewed and compared without changing approved components before review.</p></li>
+          <li><strong>Version public contracts</strong><p>Tokens, component names, and block names change through versioned decisions so older pages are not silently affected.</p></li>
+        </ol>
+        <div class="example-rule">
+          <strong>For every future page</strong>
+          <p>Record what was reused, what variant was added, what block is new, what remains page-only, and which existing contracts are affected.</p>
+        </div>
+      </section>
+
+      <section class="review-section approval-section">
+        <div class="section-heading">
+          <p class="eyebrow">Step 3 approval</p>
+          <h2>What you are approving</h2>
+          <p>Approval unlocks Step 4 only: simple component contracts.</p>
+        </div>
+        <label class="approval-choice"><input type="checkbox" /> <code>tokens.css</code> remains the primary source and is not duplicated into another framework.</label>
+        <label class="approval-choice"><input type="checkbox" /> The six-pass cleanup process is the right sequence.</label>
+        <label class="approval-choice"><input type="checkbox" /> Unused tokens are removed only after reference checking.</label>
+        <label class="approval-choice"><input type="checkbox" /> WCAG color pairs are corrected before the set is finalized.</label>
+        <label class="approval-choice"><input type="checkbox" /> Complete type recipes are public; raw font primitives stay internal.</label>
+        <label class="approval-choice"><input type="checkbox" /> One-off geometry remains local instead of becoming global tokens.</label>
+        <div class="approval-note">
+          <strong>Step 3 approved</strong>
+          <span>Proceed with the six-pass token cleanup plan only when the later implementation change is approved.</span>
+        </div>
+      </section>
+
+      <section class="review-hero" id="step-4">
+        <div>
+          <p class="eyebrow">Step 4 review</p>
+          <h2>Simple component contracts</h2>
+          <p>Define just enough for a developer to reproduce behavior, states, and accessibility consistently—without prescribing ASP.NET implementation.</p>
+        </div>
+        <span class="status-badge">Approval required</span>
+      </section>
+
+      <section class="review-section review-files">
+        <div class="section-heading">
+          <p class="eyebrow">Review files</p>
+          <h2>Files used for Step 4</h2>
+        </div>
+        <div class="review-file-links">
+          <a href="./DESIGN-SYSTEM-HANDOFF-PLAN.md"><strong>DESIGN-SYSTEM-HANDOFF-PLAN.md</strong><span>Updated component-contract review and decisions</span></a>
+          <a href="./design-system-plan.html"><strong>design-system-plan.html</strong><span>Browser review page structure and Step 4 content</span></a>
+          <a href="./design-system-plan.css"><strong>design-system-plan.css</strong><span>Review-page presentation</span></a>
+          <a href="./reports.html"><strong>reports.html</strong><span>Canonical shell, search, filter, card, drawer, and chat references</span></a>
+          <a href="./yourdata.html"><strong>yourdata.html</strong><span>Tabs, data table, selection, and export references</span></a>
+          <a href="./forecasting.html"><strong>forecasting.html</strong><span>Filter, popover, chart, and overlay references</span></a>
+        </div>
+        <p class="review-files-note"><strong>Changed:</strong> the plan and browser-review files. The approved pages are linked as evidence only.</p>
+      </section>
+
+      <section class="summary-grid compact-summary">
+        <article class="summary-card"><span>Contract sections</span><strong>9</strong><p>Purpose through nested geometry.</p></article>
+        <article class="summary-card"><span>Priority groups</span><strong>3</strong><p>Controls, feedback, and data/selection.</p></article>
+        <article class="summary-card"><span>Button families</span><strong>1</strong><p>Replace overlapping control styles with one family.</p></article>
+        <article class="summary-card"><span>ASP.NET code</span><strong>0</strong><p>Implementation remains with the developer.</p></article>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">01 / Specification template</p>
+          <h2>Nine short sections per component</h2>
+        </div>
+        <div class="contract-grid">
+          <article><strong>1. Purpose</strong><span>What it solves and where it belongs.</span></article>
+          <article><strong>2. Anatomy</strong><span>Required and optional parts only.</span></article>
+          <article><strong>3. Variants</strong><span>Meaningful approved differences.</span></article>
+          <article><strong>4. States</strong><span>Default, hover, focus, selected, disabled, and relevant loading/error/empty states.</span></article>
+          <article><strong>5. Content</strong><span>Labels, icons, truncation, wrapping, and required copy.</span></article>
+          <article><strong>6. Responsive</strong><span>What changes and what remains fixed.</span></article>
+          <article><strong>7. Accessibility</strong><span>Semantics, names, keyboard, focus, and announcements.</span></article>
+          <article><strong>8. Boundaries</strong><span>Allowed composition and application-owned logic.</span></article>
+          <article class="contract-highlight"><strong>9. Nested geometry</strong><span>Inner radius equals outer radius minus inset spacing, clamped at zero.</span></article>
+        </div>
+        <p class="section-note">Reference semantic tokens and type recipes by name. Do not copy token values into every component document. True circles, pills, and approved optical corrections are documented exceptions to the nested-radius rule.</p>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">02 / Component inventory</p>
+          <h2>Three priority groups</h2>
+        </div>
+        <div class="ownership-table component-table">
+          <div class="ownership-row owner-head"><span>Priority</span><span>Components</span><span>Main contract question</span></div>
+          <div class="ownership-row"><strong>1. Global controls</strong><span>Button, IconButton, NavigationItem, LanguageSelector, Tabs, Search, Checkbox/Radio, SegmentedControl</span><span>How action, selection, input, naming, and keyboard behavior work consistently.</span></div>
+          <div class="ownership-row"><strong>2. Feedback / overlays</strong><span>Drawer, Dialog, Popover, Toast/Status, EmptyState, InlineError, ErrorSummary</span><span>How feedback is announced and how focus moves, traps, returns, and closes.</span></div>
+          <div class="ownership-row"><strong>3. Data / selection</strong><span>ProductPill, Tag, Filter, IconLabel, DataTable, ReportCard, ReportListItem, Accordion</span><span>How dense data stays readable, selectable, responsive, and accessible.</span></div>
+        </div>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">03 / Consolidation</p>
+          <h2>Six decisions that reduce duplication</h2>
+        </div>
+        <ol class="gap-list">
+          <li><strong>One Button family</strong><p>Primary, secondary, quiet/link-style, dropdown, and icon-only choices replace the overlapping page-specific button classes.</p></li>
+          <li><strong>One Drawer contract</strong><p>Preview, export, assumptions, and videos share interaction requirements; their content remains block-specific.</p></li>
+          <li><strong>One Filter pattern</strong><p>Reports is the common reference; Forecasting may use a documented dense variant.</p></li>
+          <li><strong>One Toast behavior</strong><p>Placement can vary, but live-region behavior, timing, and actions cannot.</p></li>
+          <li><strong>Labels are not interchangeable</strong><p>ProductPill identifies a product, Tag communicates metadata, Filter represents an active removable selection, and IconLabel is a recurring icon + category pattern.</p></li>
+          <li><strong>Card and List share content</strong><p>ReportCard and ReportListItem use the same fields and actions, with different layouts.</p></li>
+        </ol>
+      </section>
+
+      <section class="review-section do-not-section">
+        <div class="section-heading">
+          <p class="eyebrow">04 / Boundary</p>
+          <h2>What remains developer-owned</h2>
+        </div>
+        <div class="scope-list">
+          <span>Razor, Blazor, MVC, Tag Helpers, or View Components</span>
+          <span>C# events, models, and state management</span>
+          <span>Server calls and APIs</span>
+          <span>Overlay library choice</span>
+          <span>Business logic and authorization</span>
+        </div>
+        <p class="section-note">The design contract defines rendered behavior and accessibility outcomes; the developer chooses the ASP.NET mechanism.</p>
+      </section>
+
+      <section class="review-section approval-section">
+        <div class="section-heading">
+          <p class="eyebrow">Step 4 approval</p>
+          <h2>What you are approving</h2>
+          <p>Approval unlocks Step 5 only: block-level compositions.</p>
+        </div>
+        <label class="approval-choice"><input type="checkbox" /> The component contract plus nested-radius rule is sufficient and not overbuilt.</label>
+        <label class="approval-choice"><input type="checkbox" /> The three component groups cover the first definition pass.</label>
+        <label class="approval-choice"><input type="checkbox" /> Button and Drawer consolidation is the right scope.</label>
+        <label class="approval-choice"><input type="checkbox" /> ProductPill, Tag, Filter, and IconLabel remain separate.</label>
+        <label class="approval-choice"><input type="checkbox" /> Nested radius uses outer radius minus inset spacing, clamped at zero.</label>
+        <label class="approval-choice"><input type="checkbox" /> ASP.NET construction stays with the developer.</label>
+        <div class="approval-note">
+          <strong>Step 4 approved</strong>
+          <span>The visual library begins in Step 6, after block definitions are approved here.</span>
+        </div>
+      </section>
+
+      <section class="review-hero" id="step-5">
+        <div>
+          <p class="eyebrow">Step 5 review</p>
+          <h2>Reusable blocks</h2>
+          <p>Define the product-specific compositions that Step 6 will show in the visual library.</p>
+        </div>
+        <span class="status-badge">Approval required</span>
+      </section>
+
+      <section class="review-section review-files">
+        <div class="section-heading">
+          <p class="eyebrow">Review files</p>
+          <h2>Files used for Step 5</h2>
+        </div>
+        <div class="review-file-links">
+          <a href="./DESIGN-SYSTEM-HANDOFF-PLAN.md"><strong>DESIGN-SYSTEM-HANDOFF-PLAN.md</strong><span>Updated block inventory and approval criteria</span></a>
+          <a href="./design-system-plan.html"><strong>design-system-plan.html</strong><span>Browser review page structure and Step 5 content</span></a>
+          <a href="./reports.html"><strong>reports.html</strong><span>ApplicationShell, ReportsBrowser, ReportPreview, and AskMTM references</span></a>
+          <a href="./yourdata.html"><strong>yourdata.html</strong><span>SavedDataLibrary and ExportDrawer references</span></a>
+          <a href="./forecasting.html"><strong>forecasting.html</strong><span>ForecastFilter, ForecastWorkspace, and Assumptions references</span></a>
+        </div>
+        <p class="review-files-note"><strong>Changed:</strong> the plan and browser-review files. Approved product pages are evidence only.</p>
+      </section>
+
+      <section class="summary-grid compact-summary">
+        <article class="summary-card"><span>Blocks</span><strong>9</strong><p>The smallest useful MTM-specific set.</p></article>
+        <article class="summary-card"><span>Visual library starts</span><strong>Step 6</strong><p>After block definitions are approved.</p></article>
+        <article class="summary-card"><span>Block contract sections</span><strong>8</strong><p>Composition-level rules without repetition.</p></article>
+        <article class="summary-card"><span>ASP.NET implementation</span><strong>0</strong><p>The catalog remains a static visual reference.</p></article>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">01 / Block inventory</p>
+          <h2>Nine product compositions</h2>
+        </div>
+        <div class="ownership-table block-table">
+          <div class="ownership-row owner-head"><span>Block</span><span>Composed from</span><span>Reference page</span></div>
+          <div class="ownership-row"><strong>ApplicationShell</strong><span>Sidebar, navigation, account menu, topbar, language</span><span>Root / Reports</span></div>
+          <div class="ownership-row"><strong>ReportsBrowser</strong><span>Search, filters, chips, view toggle, report cards/list</span><span>Reports</span></div>
+          <div class="ownership-row"><strong>ReportPreview</strong><span>Drawer, header, content, resize/collapse controls</span><span>Reports</span></div>
+          <div class="ownership-row"><strong>SavedDataLibrary</strong><span>Tabs, grouped panel, selection, table, bulk actions</span><span>YourData</span></div>
+          <div class="ownership-row"><strong>ExportDrawer</strong><span>Drawer, form controls, orientation, actions</span><span>YourData</span></div>
+          <div class="ownership-row"><strong>ForecastFilter</strong><span>Filter trigger, chips, groups, chart settings</span><span>Forecasting</span></div>
+          <div class="ownership-row"><strong>ForecastWorkspace</strong><span>Chart, settings, states, page actions</span><span>Forecasting</span></div>
+          <div class="ownership-row"><strong>Assumptions</strong><span>Drawer/dialog and native accordions</span><span>Forecasting</span></div>
+          <div class="ownership-row"><strong>AskMTMPanel</strong><span>Action, context chips, messages, composer</span><span>Reports</span></div>
+        </div>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">02 / Block contract</p>
+          <h2>Eight composition-level decisions</h2>
+        </div>
+        <div class="contract-grid">
+          <article><strong>1. Purpose</strong><span>What the block solves and where it belongs.</span></article>
+          <article><strong>2. Components</strong><span>Included components and allowed slots.</span></article>
+          <article><strong>3. Data</strong><span>Expected content supplied by the application.</span></article>
+          <article><strong>4. Layout</strong><span>Grid, responsive behavior, and persistent regions.</span></article>
+          <article><strong>5. Interactions</strong><span>What the block coordinates across child controls.</span></article>
+          <article><strong>6. States</strong><span>Loading, empty, error, and selection presentation.</span></article>
+          <article><strong>7. Accessibility</strong><span>Relationships across multiple components.</span></article>
+          <article><strong>8. Exceptions</strong><span>Approved page-specific differences.</span></article>
+        </div>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">03 / Visual library order</p>
+          <h2>What you will see in Step 6</h2>
+        </div>
+        <ol class="gap-list">
+          <li><strong>Foundations</strong><p>Colors, typography, spacing, radius, borders, shadows, focus, and motion.</p></li>
+          <li><strong>Controls</strong><p>Buttons, icon buttons, language selector, tabs, inputs, and selection controls.</p></li>
+          <li><strong>Data and selection</strong><p>Chips, badges, cards, list rows, and tables.</p></li>
+          <li><strong>Feedback</strong><p>Empty, loading, error, toast, popover, dialog, and drawer examples.</p></li>
+          <li><strong>Responsive behavior</strong><p>Shown inside the relevant examples; accessibility remains in component contracts and final handoff documentation.</p></li>
+        </ol>
+      </section>
+
+      <section class="review-section do-not-section">
+        <div class="section-heading">
+          <p class="eyebrow">04 / Boundary</p>
+          <h2>Blocks do not own product logic</h2>
+        </div>
+        <div class="scope-list">
+          <span>Report records and metadata</span>
+          <span>Ask MTM responses</span>
+          <span>Saved-data and export operations</span>
+          <span>Forecast calculations and chart library behavior</span>
+          <span>Authentication, routing, permissions, and API state</span>
+        </div>
+      </section>
+
+      <section class="review-section approval-section">
+        <div class="section-heading">
+          <p class="eyebrow">Step 5 approval</p>
+          <h2>What you are approving</h2>
+          <p>Approval unlocks Step 6 and the first visible design-system library.</p>
+        </div>
+        <label class="approval-choice"><input type="checkbox" /> The nine candidate blocks cover the shared product compositions.</label>
+        <label class="approval-choice"><input type="checkbox" /> Business data and behavior remain page/developer-owned.</label>
+        <label class="approval-choice"><input type="checkbox" /> The block contract is shorter than the component contract.</label>
+        <label class="approval-choice"><input type="checkbox" /> The proposed visual-library order is useful.</label>
+        <label class="approval-choice"><input type="checkbox" /> New pages reuse first and promote patterns only after clear reuse or a global need.</label>
+        <label class="approval-choice"><input type="checkbox" /> Future additions use a proposed-then-approved review state.</label>
+        <label class="approval-choice"><input type="checkbox" /> The library is a static design reference, not ASP.NET code.</label>
+        <div class="approval-note approved">
+          <strong>Step 5 approved</strong>
+          <span>The visual design-system library is now available for review in Step 6.</span>
+        </div>
+      </section>
+
+      <section class="review-hero" id="step-6">
+        <div>
+          <p class="eyebrow">Step 6 review</p>
+          <h2>Visual design-system library</h2>
+          <p>Review the first browser-visible library built from the approved MTM system, components, states, and blocks.</p>
+        </div>
+        <span class="status-badge">Approval required</span>
+      </section>
+
+      <section class="library-launch">
+        <div>
+          <span class="status-label approved">Local review</span>
+          <h3>MTM Design System Library</h3>
+          <p>Foundations, controls, data, feedback, blocks, responsive behavior, and accessibility examples in one reference page.</p>
+        </div>
+        <a href="./design-system-library.html">Open the visual library</a>
+      </section>
+
+      <section class="review-section review-files">
+        <div class="section-heading">
+          <p class="eyebrow">Review files</p>
+          <h2>Files created for Step 6</h2>
+        </div>
+        <div class="review-file-links">
+          <a href="./design-system-library.html"><strong>design-system-library.html</strong><span>Visual foundations, components, states, blocks, and accessibility examples</span></a>
+          <a href="./design-system-library.css"><strong>design-system-library.css</strong><span>Library layout and existing MTM visual treatments</span></a>
+          <a href="./tokens.css"><strong>tokens.css</strong><span>Token source used by the library</span></a>
+          <a href="./reports.html"><strong>reports.html</strong><span>Shell, search, filter, card, drawer, and chat source reference</span></a>
+          <a href="./yourdata.html"><strong>yourdata.html</strong><span>Tabs, selection, table, and export source reference</span></a>
+          <a href="./forecasting.html"><strong>forecasting.html</strong><span>Filter, chart, popover, and overlay source reference</span></a>
+        </div>
+        <p class="review-files-note"><strong>Changed:</strong> the two new library files. Product pages and <code>tokens.css</code> are unchanged evidence sources.</p>
+      </section>
+
+      <section class="summary-grid compact-summary">
+        <article class="summary-card"><span>Library sections</span><strong>4</strong><p>Foundations, controls, data, and feedback.</p></article>
+        <article class="summary-card"><span>Approved references</span><strong>4</strong><p>Dashboard, Reports, YourData, Forecasting.</p></article>
+        <article class="summary-card"><span>New product behavior</span><strong>0</strong><p>The page is a static design reference.</p></article>
+        <article class="summary-card"><span>ASP.NET code</span><strong>0</strong><p>Implementation stays with the developer.</p></article>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">01 / What to review</p>
+          <h2>Visual library coverage</h2>
+        </div>
+        <ol class="gap-list">
+          <li><strong>Foundations</strong><p>Colors, type recipes, spacing, radius, nested-radius rule, and elevation.</p></li>
+          <li><strong>Controls</strong><p>Buttons, icon buttons, language selector, tabs, search, checkboxes/radios, and segmented controls.</p></li>
+          <li><strong>Data and selection</strong><p>Chips, badges, report card/list presentations, and the YourData table model.</p></li>
+          <li><strong>Feedback and overlays</strong><p>Empty, error, toast, popover, and drawer anatomy.</p></li>
+          <li><strong>Responsive behavior</strong><p>Shown inside the relevant examples rather than repeated as another gallery.</p></li>
+        </ol>
+      </section>
+
+      <section class="review-section approval-section">
+        <div class="section-heading">
+          <p class="eyebrow">Step 6 approval</p>
+          <h2>What you are approving</h2>
+          <p>Approval means the library is clear enough to map approved pages and begin handoff documentation.</p>
+        </div>
+        <label class="approval-choice"><input type="checkbox" /> The visual organization is easy to scan.</label>
+        <label class="approval-choice"><input type="checkbox" /> The shown components and states match the approved MTM language.</label>
+        <label class="approval-choice"><input type="checkbox" /> Approved and proposed content is clearly distinguished.</label>
+        <label class="approval-choice"><input type="checkbox" /> The library provides enough visual context without becoming a product page.</label>
+        <label class="approval-choice"><input type="checkbox" /> Step 7 may map every approved page to this library.</label>
+        <div class="approval-note">
           <strong>To approve in chat</strong>
-          <span>Write: “Approve Step 2” or describe the changes needed.</span>
+          <span>Write: “Approve Step 6” or describe the library changes needed.</span>
         </div>
       </section>
     </main>

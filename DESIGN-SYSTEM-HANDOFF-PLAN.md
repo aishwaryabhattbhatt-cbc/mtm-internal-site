@@ -14,12 +14,13 @@ Work on **one numbered step at a time**. After each step:
 
 1. Update this plan with a dated review section named `Step N review`.
 2. Present the findings, proposed normalization decisions, and any files/artifacts created for review in that section.
-2. Explain what is system-wide, what is page-specific, and what remains unresolved.
-3. End the section with `Approval requested` and the exact decisions the user is approving.
-4. Use the approval prompt shown in Chat to approve, request changes, or reject the step.
-5. Stop and wait for explicit user confirmation.
-6. Incorporate requested revisions into that same step.
-7. Move to the next step only after the user confirms.
+3. Link every file changed for the step and every source file reviewed. Mark clearly which linked files changed and which are evidence only.
+4. Explain what is system-wide, what is page-specific, and what remains unresolved.
+5. End the section with `Approval requested` and the exact decisions the user is approving.
+6. Use the approval prompt shown in Chat to approve, request changes, or reject the step.
+7. Stop and wait for explicit user confirmation.
+8. Incorporate requested revisions into that same step.
+9. Move to the next step only after the user confirms.
 
 Do not batch later steps or treat approval of one artifact as approval to proceed to the next.
 
@@ -62,7 +63,7 @@ Do not batch later steps or treat approval of one artifact as approval to procee
 - SearchInput and SearchSuggestions
 - Tabs
 - Checkbox and Radio
-- RemovableChip, Badge/Pill, and FilterCategory
+- ProductPill, Tag, Filter, and IconLabel
 - SegmentedControl and ToggleButtonGroup
 - Toast/StatusMessage
 - Drawer/Dialog and Popover
@@ -185,10 +186,371 @@ Example: Forecasting filters use a denser chart-specific arrangement. Treat this
 
 Approve these decisions to unlock **Step 3 only**:
 
-- [ ] The foundation, primitive, component, pattern, block, and page hierarchy is correct.
-- [ ] Purpose-based naming is the right shared vocabulary.
-- [ ] The canonical page ownership matches the approved designs.
-- [ ] Page differences must be documented as variants or exceptions.
+- [x] The foundation, primitive, component, pattern, block, and page hierarchy is correct.
+- [x] Purpose-based naming is the right shared vocabulary.
+- [x] The canonical page ownership matches the approved designs.
+- [x] Page differences must be documented as variants or exceptions.
+
+**Revision applied:** Keep the system simple and usable. Avoid extra frameworks, speculative abstractions, or a large parallel token architecture.
+
+**Typography correction:** On the internal site, use **Source Serif 4 only for the app-shell page title in the top bar**. Keep all other headings, card titles, body text, controls, labels, tables, and UI copy in **Roboto**. Add a dedicated `--font-page-title` token rather than changing the global heading font. The visual library includes the locally hosted Source Serif 4 variable font and OFL license; the current product token source remains unchanged until the approved typography implementation pass.
+
+Use `-0.03125rem` tracking for the compact Source Serif 4 app-header title at all breakpoints. The tighter negative tracking used on the marketing site's large display headings is too strong at 1.25rem; do not apply it to this internal-app role.
+
+Typography responsiveness: keep approved internal-app font sizes and compact page-title tracking stable across breakpoints and expressed in `rem`; make layout, grid spans, tables, drawers, and action groups responsive.
+
+## Step 3 review — Simple token model
+
+### Status
+
+**Complete; approval required before Step 4.**
+
+### Recommendation
+
+Keep `tokens.css` as the primary source of truth for now. Do not introduce a new design-token framework, generator, or wholesale rename. The developer handoff can document a small public token API and export it later only if the ASP.NET team needs machine-readable values.
+
+### What Step 3 will produce
+
+- A clearer `tokens.css` with two visible sections: **developer-facing semantic tokens** and **internal recipe primitives**.
+- A short token guide explaining which tokens developers may use directly and which values only support the 17 typography recipes.
+- A small approved cleanup list: eight unused declarations to remove, a limited set of duplicate roles to consolidate, and missing accessibility/state roles to add.
+- A before/after token inventory and visual regression check. No visual or accessibility change is approved by the plan itself.
+
+### Token cleanup sequence
+
+| Pass | Decision | Result |
+| --- | --- | --- |
+| 1. Audit | Trace every declaration through `reports.css`, `yourdata.css`, and `forecasting.css`, including references inside type recipes. | Distinguish public tokens, internal primitives, product/domain values, one-off geometry, and truly unused declarations. |
+| 2. Accessibility | Test actual foreground/background combinations and control boundaries against WCAG targets. | Approved text, focus, product-badge, placeholder, border, and error pairs. |
+| 3. Dead-token cleanup | Remove only declarations with no reachable use. | Fewer confusing choices without removing a working visual decision. |
+| 4. Safe consolidation | Merge exact or near-exact duplicates only when the visual result remains unchanged or is explicitly approved. | Fewer duplicate font sizes and low-value radius/border roles. |
+| 5. Missing semantics | Add only values required by real UI states. | Semantic error, accessible focus/control-boundary, and a small motion set. |
+| 6. Validation | Compare approved pages and document remaining intentional exceptions. | No regression in the shell, reports, YourData, or Forecasting. |
+
+### Current token inventory
+
+| Family | Current declarations | Plan |
+| --- | ---: | --- |
+| Color | 39 | Document only the internal blue roles actually used: brand `#1659f3`, surface hover `#eff7ff`, border accent `#dcecfd`, and border hover `#7aa7dd`. |
+| Space | 15 | Keep the 0–3rem scale and genuinely shared shell geometry; remove unused geometry aliases. |
+| Radius | 10 | Review near-duplicates and target a small semantic set only if the visual difference is not meaningful. |
+| Border width | 2 | Keep. |
+| Shadow | 7 | Keep unless exact duplicates are found. |
+| Typography | Consolidate and complete the body scale | Merge Account Name into Navigation, Card Title into Body Large, Caption into Body Small, and Helper into Message. Remove Toolbar and add Body Medium for a clear Small / Medium / Large body scale. |
+
+Total: **145 declarations**. **137 are reachable** from the current page CSS; **8 are currently unused**.
+
+### Token decisions
+
+Approved: change `--color-text-strong` from navy `#15233b` to neutral dark grey `#202020`, then remove the duplicate `--color-text-dark`. Keep `--color-text-primary` as true black for page and report content.
+
+- `--color-text-primary` — `#000`, highest-emphasis content
+- `--color-text-strong` — `#202020`, navigation, controls, tables, menus, and secondary emphasis
+
+Product badge direction is approved: keep white text and darken the existing hues to accessible values: Adult `#0d78d2`, Junior `#ac52b7`, Newcomers `#1c8477`, and Census `#3f7e96`.
+
+Approved: `#a12622` is the shared `--color-error` role with a pale error surface. Forecasting and future forms reference the shared role rather than a page-specific red.
+
+Approved responsive grid: 12 columns on desktop, 6 on tablet, and 4 on mobile, with the reviewed stacking and condensation rules.
+
+Typography consolidation:
+
+- Toolbar is not a production role; the disabled Grid debug toggle uses `--type-control`.
+- Message and Helper share Roboto 0.875rem / 400; Helper's slightly different leading/tracking does not justify a separate role.
+- `--type-message` is the shared recipe for chat messages, empty/helper copy, feedback copy, and status/error explanations unless a future semantic distinction is approved.
+- Caption and Body Small both use Roboto 0.875rem / 400; Caption merges into Body Small.
+- Card Title differs from Body Large by only 0.0625rem; report and saved-view titles use `--type-body-large`.
+- Body Medium uses Roboto 0.9375rem / 1.3125rem / 400 / -0.0125rem for standard explanatory interface copy.
+- Search uses `--type-body-large`.
+- The pill/tag-specific former Caption recipe becomes `--type-pill`: Roboto 0.75rem / 0.9rem / 400 / 0.
+
+This is a design decision for the Step 3 implementation pass; it is not applied to the product pages yet.
+
+### Unused declarations to review for removal
+
+- `--space-7`
+- `--space-shell-inline`
+- `--space-shell-sidebar`
+- `--line-height-tight`
+- `--line-height-body`
+- `--line-height-copy`
+- `--type-navigation-tracking`
+- `--type-toolbar-tracking`
+
+Removing these is a cleanup proposal, not an immediate edit.
+
+### Important WCAG findings the plan must resolve
+
+| Current use | Evidence | Planned decision |
+| --- | --- | --- |
+| White text on product pills | Adult 4.11:1, Junior 3.36:1, Newcomers 3.31:1, Census 2.82:1 | Either darken the product treatment or use dark text; preserve the product hue where possible. |
+| Focus indicator | 20–25% blue focus colors produce about 1.35–1.46:1 on white | Define a visible focus color with at least 3:1 against adjacent colors. |
+| Control boundaries | Common borders are about 1.2–2.5:1 on white | Separate decorative dividers from interactive control boundaries. |
+| Placeholder on subtle input surface | About 4.41:1 | Use a darker text token or a stronger surface pair. |
+| Error state | Forecasting uses a hard-coded red | Add one semantic error token because the state is real and currently used. |
+
+The page must still keep visible labels, keyboard operation, focus handling, and state meaning; a token cannot make an interaction accessible by itself.
+
+### Public versus internal tokens
+
+Use **public semantic tokens** directly: `--color-brand`, `--color-surface`, `--type-body-large`, `--space-4`, `--radius-control`, and `--shadow-popover`.
+
+Keep **internal recipe primitives** behind complete type recipes: font sizes, weights, line heights, tracking, and case. Components should request `--type-control`, not rebuild it from `--font-size-body` and `--line-height-*`.
+
+### Explicitly do not do
+
+- Rename every current token
+- Duplicate all CSS tokens into a second competing JSON system
+- Tokenize chart-specific coordinates, drawer widths, or one-time visual nudges
+- Add unused success, warning, info, or dark-mode tokens
+- Replace Roboto or change approved typography recipes
+- Install Style Dictionary or generate a package at this stage
+
+### Approval requested
+
+Approve these decisions to unlock **Step 4 only**:
+
+- [x] `tokens.css` remains the primary source and is not duplicated into a competing token framework.
+- [x] The six-pass cleanup sequence is the right process.
+- [x] Unused tokens are removed only after reference checking.
+- [x] WCAG color pairs are fixed before the token set is finalized.
+- [x] Typography recipes remain the public text API and raw font primitives remain internal.
+- [x] One-off geometry remains local instead of becoming global tokens.
+
+**Step 3 approved:** Apply the six-pass sequence only when implementation of the token cleanup is later approved as a separate change.
+
+## Step 4 review — Component contracts
+
+### Status
+
+**Complete; approval required before Step 5.**
+
+### Goal
+
+Give the developer enough definition to reproduce each shared component consistently, without building its ASP.NET implementation and without creating a long proprietary specification for every visual detail.
+
+### Contract template
+
+Every approved component gets one short specification containing:
+
+1. **Purpose:** what user problem it solves and where it belongs.
+2. **Anatomy:** the small set of required and optional parts.
+3. **Variants:** only meaningful differences already used or approved.
+4. **States:** default, hover, focus, selected/active, disabled, loading, empty, and error where applicable.
+5. **Content rules:** labels, icons, truncation, wrapping, and required text.
+6. **Responsive behavior:** what changes at narrower widths and what must not.
+7. **Accessibility:** semantic element, accessible name, relationships, keyboard behavior, focus handling, and screen-reader updates.
+8. **Composition boundaries:** which child components or slots are allowed and which logic remains application-owned.
+9. **Nested geometry:** when a component contains a rounded inner surface, use `inner radius = max(0, outer radius - inset spacing)` so the curves visually align. Record true circles/pills and optical corrections as explicit exceptions.
+
+Do not repeat token values inside component specifications. Reference semantic tokens and type recipes by name.
+
+### Priority 1 — Global controls
+
+| Component | Needed variants | Key contract focus |
+| --- | --- | --- |
+| Button | Primary, secondary, quiet/link-style, dropdown; icon + text or icon-only | Action hierarchy, dropdown disclosure, disabled/loading behavior, accessible icon naming |
+| ButtonGroup | Equal action pair; text action + attached icon action | Independent grouped actions, internal divider, group label, avoid toggle semantics |
+| IconButton | Default, selected/pressed; compact/standard | Label requirement, touch target, pressed state |
+| NavigationItem | Default, active, expanded/collapsed | Current-page state and label behavior in collapsed navigation |
+| LanguageSelector | English, French, selected | Group semantics and selected state |
+| Tabs | Default, selected, disabled | Arrow/Home/End keyboard behavior, panel relationships |
+| SearchInput | Resting, focused, suggestions open | Persistent label, clear behavior, suggestions semantics |
+| Checkbox / Radio | Default, selected, disabled | Native semantics, visible focus, group labeling |
+| SegmentedControl | Selection, icon/text options | Native radio behavior or equivalent ARIA state |
+| FormField | Text, select, textarea, required, invalid, disabled | Persistent label, helper/error association, focus, placeholder, and validation state |
+
+### Priority 2 — Feedback and overlays
+
+| Component | Needed variants | Key contract focus |
+| --- | --- | --- |
+| Drawer | Standard width, full-width mobile, optional resizable preview | Modal versus non-modal behavior, close, focus trap/restore, Escape |
+| Dialog | Compact, standard | Native dialog behavior, initial focus, backdrop, return focus |
+| Popover | Anchored settings/menu | Trigger relationship, outside click, Escape, focus flow |
+| Toast / Status | Success, neutral, error only if actually needed | Live-region role, duration, action behavior, reduced motion |
+| EmptyState | No results, no saved items, no chart data | Clear next step and readable status |
+| InlineError / ErrorSummary | Field error, form error | Association with field and focus to summary when submission fails |
+
+### Priority 3 — Data and selection
+
+| Component | Needed variants | Key contract focus |
+| --- | --- | --- |
+| ProductPill | Adult, Junior, Newcomers | Product identity, non-interactive, white-on-accessible-product-color treatment |
+| Tag | Report topic, metadata | Pale inset fill, compact padding, no interaction |
+| Filter | With category icon and/or remove action | White surface, neutral border, accessible remove name, wrapping |
+| IconLabel | Product, Genre, Type, source/category labels | Consistent icon size, gap, typography, and no pill container unless used as another artifact |
+| DataTable | Desktop table, narrow responsive list | Native table semantics, selection labels, row actions, horizontal overflow |
+| ReportCard | Grid, list, selected | Title/content order, actions, selected state |
+| ReportListItem | Default, selected | Keep the same data contract as ReportCard |
+| Accordion / Details | Collapsed, expanded | Native `details` behavior, summary text, state |
+
+### Consolidation decisions to document
+
+- One Button family replaces the current separate `action-button`, `preview-action`, and equivalent control styling; dropdown styling is a Button variant with the approved chevron and disclosure semantics.
+- Primary and Primary+Icon hover change the fill from `#000` to lighter neutral `#3d3d3d` without movement or elevation.
+- One shared Drawer contract covers preview, export, assumptions, and videos, while content and business logic remain block-specific.
+- One Filter pattern covers Reports and Forecasting; Forecasting can be a documented density/layout variant.
+- One Toast/Status behavior is defined even when pages place it differently.
+- Label variants remain separate: ProductPill communicates product identity, Tag communicates report metadata, and Filter represents an active removable selection.
+- IconLabel is a recurring pattern, not a pill or badge: it combines an icon with a category/source name.
+- ReportCard and ReportListItem share the same content fields and actions while retaining different responsive layouts.
+
+### Developer-owned implementation
+
+The contract does not prescribe:
+
+- ASP.NET controls, Razor components, Tag Helpers, or View Components
+- C# events, models, state management, or server calls
+- Which front-end library, if any, implements overlays or keyboard behavior
+- Domain data fetching or authorization
+
+It does prescribe the rendered behavior and accessibility outcome.
+
+### Approval requested
+
+Approve these decisions to unlock **Step 5 only**:
+
+- [x] The eight-part contract plus the nested-radius rule is sufficient and not overbuilt.
+- [x] The three priority groups cover the reusable components that need definitions first.
+- [x] Button and Drawer consolidation is the right scope.
+- [x] ProductPill, Tag, Filter, and IconLabel remain separate artifacts.
+- [x] Nested radius uses outer radius minus inset spacing, with a zero clamp and documented exceptions.
+- [x] ASP.NET construction stays with the developer.
+
+**Step 4 approved:** The visual design-system library will be created in Step 6, after the reusable product blocks are defined in Step 5.
+
+## Step 5 review — Reusable blocks
+
+### Status
+
+**Complete; approval required before Step 6.**
+
+### Goal
+
+Define the smallest set of MTM-specific compositions needed to demonstrate the system in context. A block composes approved components; it does not own APIs, ASP.NET implementation, or page business logic.
+
+### Candidate blocks
+
+| Block | Composed from | Page reference |
+| --- | --- | --- |
+| ApplicationShell | Sidebar, NavigationItem, AccountMenu, Topbar, LanguageSelector | Root / Reports |
+| ReportsBrowser | Search, Filter pattern, Chip, ReportCard / ReportListItem, view toggle | Reports |
+| ReportPreview | Drawer, header, preview content, resize/collapse controls | Reports |
+| SavedDataLibrary | Tabs, grouped detail panel, selection, DataTable, bulk actions | YourData |
+| ExportDrawer | Drawer, form controls, orientation control, actions | YourData |
+| ForecastFilter | Filter trigger, selected chips, checkbox groups, chart settings | Forecasting |
+| ForecastWorkspace | Chart surface, settings, empty/error states, page actions | Forecasting |
+| Assumptions | Drawer/Dialog, native details accordion, supporting copy | Forecasting |
+| AskMTMPanel | Floating action, context chips, messages, composer | Reports |
+
+### Block contract
+
+Each block will document only:
+
+1. Purpose and page context
+2. Components included and allowed slots
+3. Data content expected from the application
+4. Layout and responsive behavior
+5. Interaction ownership at block level
+6. Empty, loading, and error presentation
+7. Accessibility relationships across its components
+8. Page-specific exceptions
+
+No block document repeats its child component contracts.
+
+### Keep page-specific
+
+- Report records and metadata
+- Ask MTM responses and conversation behavior
+- Saved-data grouping and export operations
+- Forecast values, calculations, chart library behavior, and assumptions copy
+- Authentication, routing, permissions, and API state
+
+### Order for the Step 6 visual library
+
+1. Foundations: colors, typography, spacing, radius, borders, shadows, focus, motion
+2. Components: buttons, icon buttons, language selector, tabs, inputs, checkboxes/radios
+3. Data and selection: chips, badges, cards, list rows, tables
+4. Feedback: empty, loading, error, toast, popover, dialog, drawer
+5. Accessibility is documented in component contracts and final handoff documentation, not repeated as a visual gallery.
+
+### Visual library boundary
+
+Step 6 will be a local static catalog for visual review. It will show the existing approved design, states, and composition rules. It will not become an ASP.NET component package or application page.
+
+### Future-page expansion
+
+The library is intentionally open for later MTM pages:
+
+- Components define stable semantic variants, states, and content slots rather than page-specific class names.
+- A new page starts by reusing foundations and approved components. It does not create a second shell, button, filter, overlay, or table system.
+- A genuinely new block may be added when it solves a distinct MTM workflow. It should still compose existing components and tokens.
+- A reusable component is added to the shared library only after the pattern appears on at least two approved pages or is clearly a global shell/control requirement. One-off page content stays page-local.
+- Existing component variants should be extended before adding a near-duplicate component. New variants need a clear use case, visual example, and accessibility review.
+- Every new page receives a short addition review: reused items, new variants, new blocks, page-only exceptions, and affected existing contracts.
+- The visual library should allow a “Proposed” state for future additions without changing approved components until reviewed.
+- Tokens, component names, and block names are versioned so later expansion does not silently change older pages.
+
+Spacing clarification for pills: static pill/badge values use `--space-4` on both inline sides. YourData filter-summary values should follow this rule; tighter asymmetric padding is reserved for removable chips with an end control.
+
+This means later pages can build on the same library while avoiding speculative components for use cases that do not yet exist.
+
+### Approval requested
+
+Approve these decisions to unlock **Step 6 and the first visible library**:
+
+- [x] The nine candidate blocks cover the shared product compositions.
+- [x] Business data and application behavior remain page/developer-owned.
+- [x] The block contract is intentionally shorter than a component contract.
+- [x] The proposed visual-library order is understandable and useful.
+- [x] New pages reuse the library and promote patterns only after a clear second use or global-shell need.
+- [x] Future additions follow a reviewable proposed-then-approved process.
+- [x] The visual library is a static design reference, not an ASP.NET implementation.
+
+**Step 5 approved:** Begin the visual library in Step 6. The later handoff includes a concise `DESIGN-SYSTEM.md` linked from `AGENTS.md`.
+
+## Step 6 review — Visual design-system library
+
+### Status
+
+**Approved. Step 7 may begin in the next session.**
+
+### Scope
+
+Create one local static library page that visually shows the approved MTM system without rebuilding application behavior.
+
+### Library sections
+
+1. Foundations: colors, typography, spacing, radii, borders, shadows, focus, motion
+2. Controls: Button, IconButton, LanguageSelector, Tabs, Search, Checkbox, Radio, SegmentedControl
+3. Data and selection: ProductPill, Tag, Filter, IconLabel, ReportCard, ReportListItem, DataTable
+4. Feedback and overlays: EmptyState, ErrorState, Toast, Popover, Dialog/Drawer anatomy
+5. Responsive behavior remains embedded in the relevant examples rather than shown as a separate gallery.
+
+### Review rules
+
+- Examples use the existing approved site appearance.
+- Every section distinguishes `Approved` from `Proposed`.
+- The library links source files and the relevant product page.
+- It does not introduce new application behavior or ASP.NET code.
+- It is local and not deployed or published.
+
+### Approval gate
+
+Approval of Step 6 means the visual reference is clear enough to use for page mapping and handoff documentation. It does not approve a token change, ASP.NET implementation, or repository publication.
+
+### Visual deliverable
+
+- `design-system-library.html`
+- `design-system-library.css`
+
+### Approval requested
+
+- [x] The visual organization is easy to scan.
+- [x] The examples match the approved MTM language.
+- [x] Resolved and pending decisions are clearly distinguished.
+- [x] The library provides enough visual context without becoming a product page.
+- [x] Step 7 may map every approved page to this library.
 
 ## Todos
 
@@ -211,7 +573,7 @@ Approve these decisions to unlock **Step 3 only**:
    - Preserve locally hosted Roboto and existing approved typography recipes.
 
 4. **Define component contracts**
-   - Start with foundations used across pages: AppShell, Sidebar, Topbar, LanguageSelector, AccountMenu, Button, IconButton, Tabs, Search, Checkbox, Radio, Select, Chip, Badge, and Icon.
+   - Start with foundations used across pages: AppShell, Sidebar, Topbar, LanguageSelector, AccountMenu, Button, ButtonGroup, IconButton, Tabs, Search, Checkbox, Radio, Select, ProductPill, Tag, Filter, IconLabel, and Icon.
    - Add feedback and overlay contracts: Drawer/Dialog, Popover, Toast, EmptyState, LoadingState, ErrorSummary, and inline validation.
    - Add data/display contracts: ReportCard, ReportListItem, DataTable, FilterBar, FilterPanel, SearchSuggestions, ChartPanel, and PageFooterActions.
    - For each component document anatomy, variants, sizes, states, responsive behavior, content rules, composition, accessibility, keyboard behavior, focus management, and non-goals.
@@ -241,6 +603,7 @@ Approve these decisions to unlock **Step 3 only**:
 
 9. **Define handoff documentation**
    - Provide a quick-start guide, token reference, component index, block index, page map, asset manifest, accessibility checklist, and change log.
+   - Create a concise `DESIGN-SYSTEM.md` for future Copilot sessions and link it from `AGENTS.md`.
    - Add a concise "implementation boundary" section stating that the developer chooses the ASP.NET component mechanism.
    - Add examples as HTML/CSS/JavaScript references only, not as production ASP.NET code.
 
