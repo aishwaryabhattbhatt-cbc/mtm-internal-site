@@ -35,7 +35,7 @@
 .variable-list, .filter-list { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .variable-item { color: var(--color-text-strong); font: var(--type-body-small); overflow-wrap: anywhere; }
 .variable-item + .variable-item::before { content: "\2022"; padding-right: var(--space-2); color: var(--color-text-subtle); }
-.filter-list .filter-chip { height: auto; min-height: 2rem; padding: var(--space-1) var(--space-2); white-space: normal; overflow-wrap: anywhere; }
+.filter-list .filter-chip { height: auto; min-height: 2rem; padding: var(--space-1) var(--space-4); white-space: normal; overflow-wrap: anywhere; }
 .filter-category { color: var(--color-text-primary); font-weight: var(--font-weight-regular); }
 .filter-value { color: var(--color-text-primary); font-weight: var(--font-weight-bold); }
 .context-label, .variable-item, .filter-list .filter-chip { letter-spacing: -0.0125rem; }

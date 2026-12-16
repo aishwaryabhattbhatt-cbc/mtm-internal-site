@@ -1,8 +1,9 @@
 # Typography guide
 
-The approved Reports homepage is the reference for this system. All roles use
+The approved Reports homepage is the reference for this system. UI roles use
 locally hosted **Roboto**, with regular (400), medium (500), and bold (700) faces.
-Do not introduce Inter, remote font services, or a new type scale for each page.
+The app-shell page title uses locally hosted **Source Serif 4**. Do not introduce
+Inter, remote font services, or a new type scale for each page.
 
 ## Choosing a style
 
@@ -23,7 +24,7 @@ Only **uppercase** is a CSS transformation.
 
 | Role (`--type-…`) | Font | Size / line height | Weight | Tracking | Casing | Use when |
 | --- | --- | --- | --- | --- | --- | --- |
-| `page-title` | Roboto | 1.25 / 1.375 | 400 | -0.03125 | Preserve page name | Top-bar page name, such as Reports |
+| `page-title` | Source Serif 4 | 1.25 / 1.375 | 400 | -0.03125 | Preserve page name | Top-bar page name, such as Reports |
 | `body-large` | Roboto | 1 / 1.2 | 400 | -0.03125 | Sentence headings; preserve names/dates | Filter/chat section headings, grid-view report dates, and new or updated table/list headings and row text |
 | `card-title` | Roboto | 0.9375 / 1.125 | 400 | -0.03125 | Preserve report title | Report title in both grid and list views |
 | `preview-title` | Roboto | 0.9375 / 1.3125 | 400 | -0.03125 | Preserve report title | Same report title in the preview panel |
@@ -70,9 +71,10 @@ Not every similar size was merged:
 
 ## Font family and casing rules
 
-- **Font family:** recipes use `--font-body` or `--font-heading`, both currently
-  `'Roboto', Arial, sans-serif`. Heading is a semantic alias, not permission to
-  use another font. Faces are served from `public/assets/fonts/`; do not use
+- **Font family:** UI recipes use `--font-body` or `--font-heading`, both currently
+  `'Roboto', Arial, sans-serif`. The top-bar title uses `--font-page-title`,
+  `'Source Serif 4', Georgia, serif`. Keep Source Serif 4 limited to this
+  app-shell role. Faces are served from `public/assets/fonts/`; do not use
   external font URLs.
 - **Sentence case:** capitalize the first word and preserve proper nouns/acronyms,
   for example `Search reports`, `Hide preview`, and `Ask about this report`.

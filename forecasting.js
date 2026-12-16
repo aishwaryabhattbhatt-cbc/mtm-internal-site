@@ -97,7 +97,7 @@ const forecastPeriodPlugin = {
     ctx.fillRect(forecastX, chartArea.top, chartArea.right - forecastX, chartArea.bottom - chartArea.top)
     ctx.restore()
   },
-  afterDraw(chart) {
+  beforeDatasetsDraw(chart) {
     const { ctx, chartArea, scales } = chart
     if (!chartArea) return
     const forecastX = scales.x.getPixelForValue(years.indexOf(2026))
@@ -303,10 +303,11 @@ function renderChart(series) {
             backgroundColor: "#15233b",
             titleColor: "#fff",
             bodyColor: "#fff",
-            padding: 10,
+            padding: { top: 10, right: 15, bottom: 10, left: 15 },
             cornerRadius: 6,
+            caretPadding: 8,
             displayColors: true,
-            boxPadding: 4,
+            boxPadding: 9,
             callbacks: {
               title: (items) => `${items[0].label} · ${Number(items[0].label) < 2026 ? "Actual" : "Forecast"}`,
               label: (context) => `${context.dataset.label}: ${context.formattedValue}%`,
