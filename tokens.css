@@ -165,6 +165,11 @@
   --type-body-large: var(--font-weight-regular) var(--font-size-large)/var(--type-body-large-line-height) var(--font-body);
   --type-body-large-tracking: var(--letter-spacing-tight);
 
+  /* Standard explanatory copy and interface descriptions. */
+  --type-body-medium-line-height: 1.3125rem;
+  --type-body-medium: var(--font-weight-regular) var(--font-size-title)/var(--type-body-medium-line-height) var(--font-body);
+  --type-body-medium-tracking: -0.0125rem;
+
   /* Search input and its suggestion rows. */
   --type-search-line-height: 1.4rem;
   --type-search: var(--font-weight-regular) var(--font-size-large)/var(--type-search-line-height) var(--font-body);

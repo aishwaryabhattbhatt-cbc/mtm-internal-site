@@ -124,7 +124,15 @@ main { width: 100%; max-width: none; margin: var(--space-0) auto; }
 .filter-button:hover, .filter-button.active { border-color: var(--color-border-hover); background: var(--color-surface-hover); }
 .filter-button img { width: 1.1875rem; height: 1.125rem; }
 .filter-button svg { width: 1.1875rem; height: 1.125rem; stroke: var(--color-text-muted); stroke-width: 1.7; }
-.filter-button.active svg { stroke: var(--color-brand); }
+#filter-button { width: 2.75rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.1875rem; }
+#filter-button svg { stroke: var(--color-text-primary); }
+.filter-button.active svg, #filter-button.active svg { stroke: var(--color-brand); }
+#filter-button .filter-toggle-chevron { width: 0.8125rem; height: 0.8125rem; fill: none; transition: transform 160ms ease; }
+#filter-button[aria-expanded="false"] .filter-toggle-chevron { transform: rotate(180deg); }
+#filter-button::before { content: ""; position: absolute; top: calc(100% + 0.1875rem); left: 1rem; z-index: 61; width: 0.5rem; height: 0.5rem; border-top: var(--border-width) solid var(--color-border); border-left: var(--border-width) solid var(--color-border); background: var(--color-surface); opacity: 0; visibility: hidden; pointer-events: none; transform: rotate(45deg); transition: opacity 120ms ease, visibility 120ms; }
+#filter-button::after { content: attr(data-tooltip); position: absolute; top: calc(100% + 0.375rem); left: 0; z-index: 60; width: max-content; padding: var(--space-2) var(--space-3); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-sm); color: var(--color-text-primary); background: var(--color-surface); box-shadow: var(--shadow-floating); font: var(--type-body-small, 400 0.875rem/1.2rem var(--font-body)); letter-spacing: var(--type-body-small-tracking, 0); opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-0.125rem); transition: opacity 120ms ease, transform 120ms ease, visibility 120ms; }
+#filter-button:hover::before, #filter-button:focus-visible::before, #filter-button:hover::after, #filter-button:focus-visible::after { opacity: 1; visibility: visible; }
+#filter-button:hover::after, #filter-button:focus-visible::after { transform: translateY(0); }
 .filter-area { position: sticky; top: 8.125rem; z-index: 49; margin-top: var(--space-0); padding-bottom: var(--space-3); background: var(--color-surface); }
 .filter-area.open { overflow: hidden; border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-subtle); box-shadow: none; }
 .filter-panel { position: relative; top: auto; left: auto; right: auto; z-index: 1; max-height: 0; min-height: 0; margin-top: var(--space-0); padding: var(--space-0) var(--space-2) var(--space-0) var(--space-filter-indent); overflow: hidden; border: var(--border-width) solid transparent; border-radius: var(--radius-md); background: var(--color-surface-subtle); box-shadow: var(--shadow-popover); opacity: 0; visibility: hidden; transform: none; transition: max-height 180ms ease, opacity 160ms ease, padding 180ms ease, border-color 160ms ease, visibility 160ms; }
@@ -137,7 +145,7 @@ main { width: 100%; max-width: none; margin: var(--space-0) auto; }
 .filter-group label { width: 7.5rem; min-width: 7.5rem; height: 1.125rem; flex: 0 0 7.5rem; display: flex; align-items: center; gap: 0.8125rem; cursor: pointer; font: var(--type-control); letter-spacing: var(--type-control-tracking); }
 .filter-group input { position: absolute; opacity: 0; pointer-events: none; }
 .selected-filters { min-height: 3.1875rem; display: flex; align-items: flex-start; gap: var(--space-2); padding: var(--space-2); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-subtle); box-shadow: none; }
-.selected-filters > .filter-button { flex: 0 0 2.25rem; }
+.selected-filters > .filter-button { flex: 0 0 2.75rem; }
 .filter-area.open .selected-filters { border: 0; border-radius: var(--radius-md) var(--radius-md) var(--radius-none) var(--radius-none); background: transparent; }
 .filter-chip-list { min-width: 0; flex: 1 1 auto; align-self: center; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .filter-category-icon { width: 1.125rem; height: 1.125rem; display: inline-block; flex: 0 0 1.125rem; color: var(--color-text-muted); }

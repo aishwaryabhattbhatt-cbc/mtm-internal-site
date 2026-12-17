@@ -294,7 +294,18 @@ $("#search-suggestions").addEventListener("click", (event) => {
   $("#search-suggestions").classList.remove("open")
   $("#search-wrap").classList.remove("suggestions-open")
 })
-$("#filter-button").addEventListener("click", () => { const open = $("#filter-panel").classList.toggle("open"); $("#filter-area").classList.toggle("open", open); $("#filter-button").classList.toggle("active", open); $("#filter-button").setAttribute("aria-expanded", String(open)) })
+function setFiltersOpen(open, { focus = false } = {}) {
+  $("#filter-panel").classList.toggle("open", open)
+  $("#filter-panel").setAttribute("aria-hidden", String(!open))
+  $("#filter-area").classList.toggle("open", open)
+  $("#filter-button").classList.toggle("active", open)
+  $("#filter-button").setAttribute("aria-expanded", String(open))
+  $("#filter-button").setAttribute("aria-label", open ? "Hide report filters" : "Show report filters")
+  $("#filter-button").dataset.tooltip = open ? "Hide filters" : "Show filters"
+  if (focus) $("#filter-button").focus()
+}
+
+$("#filter-button").addEventListener("click", () => setFiltersOpen($("#filter-button").getAttribute("aria-expanded") !== "true"))
 $("#filter-panel").addEventListener("change", (event) => {
   if (!event.target.matches("input[data-group]")) return
   const { group, option } = event.target.dataset
@@ -308,9 +319,9 @@ $("#selected-filters").addEventListener("click", (event) => {
   filters[group] = filters[group].filter((item) => item !== option)
   renderFilters(); renderSelectedFilters(); renderReports()
 })
-document.addEventListener("pointerdown", (event) => { if (!$("#search-wrap").contains(event.target) && !$("#filter-area").contains(event.target)) { $("#filter-panel").classList.remove("open"); $("#filter-area").classList.remove("open"); $("#filter-button").classList.remove("active"); $("#search-suggestions").classList.remove("open"); $("#search-wrap").classList.remove("suggestions-open") } })
+document.addEventListener("pointerdown", (event) => { if (!$("#search-wrap").contains(event.target) && !$("#filter-area").contains(event.target)) { setFiltersOpen(false); $("#search-suggestions").classList.remove("open"); $("#search-wrap").classList.remove("suggestions-open") } })
 $("#drawer-scrim").addEventListener("click", closePreview)
-document.addEventListener("keydown", (event) => { if (event.key === "Escape") { closePreview(); setChatOpen(false) } })
+document.addEventListener("keydown", (event) => { if (event.key === "Escape") { closePreview(); setChatOpen(false); if ($("#filter-button").getAttribute("aria-expanded") === "true") setFiltersOpen(false, { focus: true }) } })
 
 const chatPrompts = ["Summarize this report", "Key topics", "When was it published?"]
 const chatMessages = []

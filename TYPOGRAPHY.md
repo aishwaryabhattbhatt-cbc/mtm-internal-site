@@ -26,6 +26,7 @@ Only **uppercase** is a CSS transformation.
 | --- | --- | --- | --- | --- | --- | --- |
 | `page-title` | Source Serif 4 | 1.25 / 1.375 | 400 | -0.03125 | Preserve page name | Top-bar page name, such as Reports |
 | `body-large` | Roboto | 1 / 1.2 | 400 | -0.03125 | Sentence headings; preserve names/dates | Filter/chat section headings, grid-view report dates, and new or updated table/list headings and row text |
+| `body-medium` | Roboto | 0.9375 / 1.3125 | 400 | -0.0125 | Sentence UI copy; preserve labels/input | Standard explanatory copy and interface descriptions |
 | `card-title` | Roboto | 0.9375 / 1.125 | 400 | -0.03125 | Preserve report title | Report title in both grid and list views |
 | `preview-title` | Roboto | 0.9375 / 1.3125 | 400 | -0.03125 | Preserve report title | Same report title in the preview panel |
 | `search` | Roboto | 1 / 1.4 | 400 | -0.03125 | Sentence placeholder; preserve input/results | Search input and suggestion rows |
@@ -44,7 +45,7 @@ Only **uppercase** is a CSS transformation.
 
 ## Consolidation decisions
 
-The original 25 recipes are now **17 shared styles**. A component's purpose does
+The original 25 recipes are now **18 shared styles**. A component's purpose does
 not require its own recipe when it can use an existing visual treatment.
 
 | Former roles | Shared style | Reason |

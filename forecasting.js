@@ -300,14 +300,19 @@ function renderChart(series) {
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: "#15233b",
-            titleColor: "#fff",
-            bodyColor: "#fff",
-            padding: { top: 10, right: 15, bottom: 10, left: 15 },
+            backgroundColor: "#fff",
+            titleColor: "#000",
+            bodyColor: "#000",
+            borderColor: "rgba(28, 39, 55, 0.16)",
+            borderWidth: 1,
+            titleFont: { size: 14, weight: 500 },
+            bodyFont: { size: 14 },
+            padding: { top: 8, right: 12, bottom: 8, left: 12 },
             cornerRadius: 6,
+            caretSize: 8,
             caretPadding: 8,
             displayColors: true,
-            boxPadding: 9,
+            boxPadding: 8,
             callbacks: {
               title: (items) => `${items[0].label} · ${Number(items[0].label) < 2026 ? "Actual" : "Forecast"}`,
               label: (context) => `${context.dataset.label}: ${context.formattedValue}%`,
@@ -412,13 +417,19 @@ document.querySelectorAll('input[name="market"], input[name="technology"]').forE
   input.addEventListener("change", render)
 })
 
+function setFilterPanelOpen(open, { focus = false } = {}) {
+  filterButton.setAttribute("aria-expanded", String(open))
+  filterButton.setAttribute("aria-label", open ? "Hide forecasting filters" : "Show forecasting filters")
+  filterButton.dataset.tooltip = open ? "Hide filters" : "Show filters"
+  filterPanel.setAttribute("aria-hidden", String(!open))
+  filterPanel.classList.toggle("open", open)
+  filterArea.classList.toggle("open", open)
+  filterButton.classList.toggle("active", open)
+  if (focus) filterButton.focus()
+}
+
 filterButton.addEventListener("click", () => {
-  const expanded = filterButton.getAttribute("aria-expanded") !== "true"
-  filterButton.setAttribute("aria-expanded", String(expanded))
-  filterPanel.setAttribute("aria-hidden", String(!expanded))
-  filterPanel.classList.toggle("open", expanded)
-  filterArea.classList.toggle("open", expanded)
-  filterButton.classList.toggle("active", expanded)
+  setFilterPanelOpen(filterButton.getAttribute("aria-expanded") !== "true")
 })
 filterChipList.addEventListener("click", (event) => {
   const removeButton = event.target.closest("button[data-filter-name]")
@@ -512,12 +523,7 @@ document.addEventListener("keydown", (event) => {
     return
   }
   if (event.key === "Escape" && filterButton.getAttribute("aria-expanded") === "true") {
-    filterButton.setAttribute("aria-expanded", "false")
-    filterPanel.setAttribute("aria-hidden", "true")
-    filterPanel.classList.remove("open")
-    filterArea.classList.remove("open")
-    filterButton.classList.remove("active")
-    filterButton.focus()
+    setFilterPanelOpen(false, { focus: true })
   }
 })
 

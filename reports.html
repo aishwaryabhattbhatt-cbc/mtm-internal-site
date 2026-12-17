@@ -87,10 +87,10 @@
         </div>
         <div class="filter-area" id="filter-area">
           <div class="selected-filters" id="selected-filters" aria-label="Selected filters">
-            <button class="filter-button" id="filter-button" aria-label="Filter reports" aria-expanded="false"><i data-lucide="sliders-horizontal" aria-hidden="true"></i></button>
+            <button class="filter-button" id="filter-button" type="button" aria-label="Show report filters" data-tooltip="Show filters" aria-expanded="false" aria-controls="filter-panel"><i data-lucide="sliders-horizontal" aria-hidden="true"></i><svg class="filter-toggle-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6" /></svg></button>
             <div class="filter-chip-list" id="filter-chip-list"></div>
           </div>
-          <div class="filter-panel" id="filter-panel">
+          <div class="filter-panel" id="filter-panel" aria-hidden="true">
             <div class="filter-groups">
               <div class="filter-group product" role="group" aria-labelledby="filter-product-label"><div class="filter-group-title" id="filter-product-label"><i class="filter-category-icon product" data-lucide="shopping-bag" aria-hidden="true"></i><span>Product</span></div><div class="filter-options" data-filter-group="Product"></div></div>
               <div class="filter-group genre" role="group" aria-labelledby="filter-genre-label"><div class="filter-group-title" id="filter-genre-label"><i class="filter-category-icon genre" data-lucide="tags" aria-hidden="true"></i><span>Genre</span></div><div class="filter-options" data-filter-group="Genre"></div></div>
