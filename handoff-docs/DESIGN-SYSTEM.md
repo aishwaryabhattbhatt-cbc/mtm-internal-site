@@ -15,13 +15,16 @@
 ## Core rules
 
 - Reuse the `../index.html` shell on every page; keep page-specific content outside it.
-- Use locally hosted Roboto only.
+- Use locally hosted Roboto for UI text and Source Serif 4 for the app-shell page title only.
 - Use complete typography recipes from `../tokens.css`; do not invent component-specific sizes.
 - Use `rem` for dimensions, spacing, typography, and breakpoints.
 - Use semantic tokens instead of hard-coded visual values.
 - Keep primary, secondary, icon-button, and tab behavior consistent with the visual library.
 - Keep product data, API behavior, routing, and application state outside the design system.
 - Keep the 12/6/4-column grid and responsive behavior aligned with the approved shell.
+
+The Source Serif 4 shell-title decision supersedes the earlier Roboto-only
+guidance in the Step 8 planning documents.
 
 ## Reuse
 
@@ -62,4 +65,8 @@ Publishing, pushing, deployment, and external handoff require separate approval.
 - Minor: compatible new component, block, variant, token, or asset.
 - Major: renamed/removed token, changed contract, or breaking visual/behavior change.
 
-Current package: `0.1.0` review.
+Current package: `1.0.0` review.
+
+Migration from `0.1.0`: the four `--color-product-*` values use the approved
+darker fills for white-text contrast. Update consumers that copied the former
+hex values to use the shared tokens or the corresponding portable tokens.

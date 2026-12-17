@@ -18,32 +18,29 @@ const filterButton = document.querySelector("#filter-button")
 const filterPanel = document.querySelector("#filter-panel")
 const filterChipList = document.querySelector("#filter-chip-list")
 const assumptionsButton = document.querySelector("#assumptions-open")
-const assumptionsDrawer = document.querySelector("#assumptions-drawer")
+const assumptionsPanel = document.querySelector("#assumptions-panel")
 const assumptionsClose = document.querySelector("#assumptions-close")
 const videosButton = document.querySelector("#videos-open")
-const videosDrawer = document.querySelector("#videos-drawer")
+const videosPanel = document.querySelector("#videos-panel")
 const videosClose = document.querySelector("#videos-close")
 let toastTimer
 let forecastChart
 
-assumptionsButton.addEventListener("click", () => {
-  assumptionsDrawer.showModal()
-  assumptionsClose.focus()
-})
-assumptionsClose.addEventListener("click", () => assumptionsDrawer.close())
-assumptionsDrawer.addEventListener("click", (event) => {
-  if (event.target === assumptionsDrawer) assumptionsDrawer.close()
-})
-assumptionsDrawer.addEventListener("close", () => assumptionsButton.focus())
-videosButton.addEventListener("click", () => {
-  videosDrawer.showModal()
-  videosClose.focus()
-})
-videosClose.addEventListener("click", () => videosDrawer.close())
-videosDrawer.addEventListener("click", (event) => {
-  if (event.target === videosDrawer) videosDrawer.close()
-})
-videosDrawer.addEventListener("close", () => videosButton.focus())
+function setReferencePanel(panel) {
+  const previousButton = assumptionsPanel.hidden ? videosButton : assumptionsButton
+  assumptionsPanel.hidden = panel !== "assumptions"
+  videosPanel.hidden = panel !== "videos"
+  forecastShell.classList.toggle("reference-open", panel !== null)
+  assumptionsButton.setAttribute("aria-expanded", String(panel === "assumptions"))
+  videosButton.setAttribute("aria-expanded", String(panel === "videos"))
+  if (panel === "assumptions") assumptionsClose.focus()
+  else if (panel === "videos") videosClose.focus()
+  else previousButton.focus()
+}
+assumptionsButton.addEventListener("click", () => setReferencePanel(assumptionsPanel.hidden ? "assumptions" : null))
+assumptionsClose.addEventListener("click", () => setReferencePanel(null))
+videosButton.addEventListener("click", () => setReferencePanel(videosPanel.hidden ? "videos" : null))
+videosClose.addEventListener("click", () => setReferencePanel(null))
 
 function reconcileSupportActions() {
   document.querySelectorAll(".topbar-actions #support-open").forEach((link) => link.remove())
@@ -506,20 +503,15 @@ chartDisplayPanel.addEventListener("change", (event) => {
 })
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && assumptionsDrawer.open) {
-    event.preventDefault()
-    assumptionsDrawer.close()
-    return
-  }
-  if (event.key === "Escape" && videosDrawer.open) {
-    event.preventDefault()
-    videosDrawer.close()
-    return
-  }
   if (event.key === "Escape" && chartDisplayPanel.matches(":popover-open")) {
     event.preventDefault()
     chartDisplayPanel.hidePopover()
     chartDisplayButton.focus()
+    return
+  }
+  if (event.key === "Escape" && (!assumptionsPanel.hidden || !videosPanel.hidden)) {
+    event.preventDefault()
+    setReferencePanel(null)
     return
   }
   if (event.key === "Escape" && filterButton.getAttribute("aria-expanded") === "true") {

@@ -33,12 +33,14 @@
 /* Use text tokens for foregrounds, surface tokens for fills, and border tokens for edges. Brand is for actions/selection; product colors are for product labels. */
 :root {
   --color-text-primary: #000;
-  --color-text-strong: #15233b;
+  --color-text-strong: #202020;
   --color-text-heading: #101828;
   --color-text-muted: #707070;
   --color-text-subtle: #6a7282;
   --color-text-placeholder: #757575;
   --color-text-disabled: #adadad;
+  --color-error: #a12622;
+  --color-surface-error: #fff7f6;
   --color-surface: #fff;
   --color-surface-subtle: #f9fafb;
   --color-surface-hover: #eff7ff;
@@ -61,10 +63,10 @@
   --color-scrollbar: #c5c9ce;
   --color-text-dark: #202020;
   --color-brand: #1659f3;
-  --color-product-adult: #0e7fde;
-  --color-product-junior: #cb61d8;
-  --color-product-newcomers: #229e8e;
-  --color-product-census: #52a4c2;
+  --color-product-adult: #0d78d2;
+  --color-product-junior: #ac52b7;
+  --color-product-newcomers: #1c8477;
+  --color-product-census: #3f7e96;
   --color-overlay: rgb(10 19 32 / 24%);
   --color-grid-overlay: rgb(22 89 243 / 12%);
   --color-brand-wash: rgb(22 89 243 / 8%);
@@ -147,7 +149,7 @@
 
   /* Top-bar page heading; not report-card or panel headings. */
   --type-page-title-line-height: 1.375rem;
-  --type-page-title: var(--font-weight-regular) var(--font-size-display)/var(--type-page-title-line-height) var(--font-heading);
+  --type-page-title: var(--font-weight-regular) var(--font-size-display)/var(--type-page-title-line-height) var(--font-page-title);
   --type-page-title-tracking: -0.03125rem;
 
   /* Report-card titles in both grid and list views. */
@@ -170,15 +172,10 @@
   --type-body-medium: var(--font-weight-regular) var(--font-size-title)/var(--type-body-medium-line-height) var(--font-body);
   --type-body-medium-tracking: -0.0125rem;
 
-  /* Search input and its suggestion rows. */
-  --type-search-line-height: 1.4rem;
-  --type-search: var(--font-weight-regular) var(--font-size-large)/var(--type-search-line-height) var(--font-body);
-  --type-search-tracking: var(--letter-spacing-tight);
-
   /* Sidebar navigation labels and the sidebar-collapse label. */
   --type-navigation-line-height: 0.875rem;
   --type-navigation: var(--font-weight-medium) var(--font-size-body)/var(--type-navigation-line-height) var(--font-body);
-  --type-navigation-tracking: var(--letter-spacing-normal);
+  --type-navigation-tracking: -0.009375rem;
 
   /* Account name; organization text uses caption. */
   --type-account-name-line-height: 1.25rem;
@@ -196,15 +193,15 @@
   --type-filter-heading-tracking: 0.017875rem;
   --type-filter-heading-case: uppercase;
 
-  /* Base removable chips, chat input, and account-menu links share one small style. */
+  /* Base removable chips, topic tags, helper text, chat input, and account-menu links. */
   --type-body-small-line-height: 1.2rem;
   --type-body-small: var(--font-weight-regular) var(--font-size-small)/var(--type-body-small-line-height) var(--font-body);
   --type-body-small-tracking: var(--letter-spacing-normal);
 
-  /* Product pills, topic tags, compact dates, organization text, and chat hints. */
-  --type-caption-line-height: 0.9rem;
-  --type-caption: var(--font-weight-regular) var(--font-size-caption)/var(--type-caption-line-height) var(--font-body);
-  --type-caption-tracking: var(--letter-spacing-normal);
+  /* Product pills, compact dates, organization text, and chat hints. */
+  --type-pill-line-height: 0.9rem;
+  --type-pill: var(--font-weight-regular) var(--font-size-caption)/var(--type-pill-line-height) var(--font-body);
+  --type-pill-tracking: var(--letter-spacing-normal);
 
   /* Summary/Report and Send buttons; compact is for preview toolbar actions only. */
   --type-action-line-height: 0.75625rem;
@@ -212,7 +209,7 @@
   --type-action-tracking: 0.01875rem;
   --type-action-case: uppercase;
   --type-action-compact-line-height: 0.6875rem;
-  --type-action-compact: var(--font-weight-medium) var(--font-size-micro)/var(--type-action-compact-line-height) var(--font-body);
+  --type-action-compact: var(--font-weight-medium) var(--font-size-action)/var(--type-action-compact-line-height) var(--font-body);
   --type-action-compact-tracking: 0.0125rem;
 
   /* Ask MTM floating action and preview mode overline. */
@@ -225,12 +222,8 @@
   --type-toolbar: var(--font-weight-medium) var(--font-size-caption)/var(--type-toolbar-line-height) var(--font-body);
   --type-toolbar-tracking: var(--letter-spacing-normal);
 
-  /* Multiline chat messages need more leading than body-small inputs and labels. */
+  /* Multiline messages and status copy share this treatment. */
   --type-message-line-height: 1.178125rem;
   --type-message: var(--font-weight-regular) var(--font-size-small)/var(--type-message-line-height) var(--font-body);
   --type-message-tracking: -0.0125rem;
-  /* Preview empty-state helper copy. */
-  --type-helper-line-height: 1.225rem;
-  --type-helper: var(--font-weight-regular) var(--font-size-body)/var(--type-helper-line-height) var(--font-body);
-  --type-helper-tracking: var(--letter-spacing-normal);
 }

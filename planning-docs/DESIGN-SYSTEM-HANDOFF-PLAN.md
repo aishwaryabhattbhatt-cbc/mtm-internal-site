@@ -249,6 +249,8 @@ Approved: change `--color-text-strong` from navy `#15233b` to neutral dark grey 
 
 Product badge direction is approved: keep white text and darken the existing hues to accessible values: Adult `#0d78d2`, Junior `#ac52b7`, Newcomers `#1c8477`, and Census `#3f7e96`.
 
+**Later migration:** The approved darker fills were applied in the `1.0.0` review package. Earlier Step 9–11 notes below describing the contrast decision as open reflect the historical review state; see `VALIDATION-REPORT.md` for the current result.
+
 Approved: `#a12622` is the shared `--color-error` role with a pale error surface. Forecasting and future forms reference the shared role rather than a page-specific red.
 
 Approved responsive grid: 12 columns on desktop, 6 on tablet, and 4 on mobile, with the reviewed stacking and condensation rules.

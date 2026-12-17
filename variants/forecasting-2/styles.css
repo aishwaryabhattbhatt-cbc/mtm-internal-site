@@ -173,7 +173,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .filter-chip button:hover { color: var(--color-brand); background: var(--color-surface-hover); }
 .filter-chip button svg { width: 0.875rem; height: 0.875rem; fill: none; stroke: currentColor; stroke-width: 1.8; }
 .filter-chip.market, .filter-chip.technology { border-color: var(--color-border-accent); color: var(--color-text-primary); background: var(--color-surface-hover); }
-.filter-chip.product { min-height: 1.875rem; padding: 0.25rem 1rem; border-color: transparent; color: var(--color-surface); background: var(--color-product-adult); font: var(--type-caption); }
+.filter-chip.product { min-height: 1.875rem; padding: 0.25rem 1rem; border-color: transparent; color: var(--color-surface); background: var(--color-product-adult); font: var(--type-pill); }
 .filter-chip.product > .filter-category-icon, .filter-chip.product button { color: var(--color-surface); }
 .filter-chip.product button:hover { background: var(--color-on-accent-hover); }
 .filter-panel { position: relative; z-index: 1; display: grid; flex: 0 0 auto; grid-template-columns: minmax(0, 1fr); max-height: none; min-height: 0; margin-top: 0; padding: var(--space-4); overflow: visible; border: 0; border-radius: 0; background: transparent; opacity: 1; visibility: visible; transition: none; }

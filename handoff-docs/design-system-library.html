@@ -81,6 +81,30 @@
           </div>
         </article>
 
+        <article class="specimen" id="product-colors">
+          <div class="specimen-heading"><div><h3>Product pill colors</h3></div><code>tokens.css</code></div>
+          <div class="color-groups">
+            <div class="swatch"><span style="--swatch:var(--color-product-adult)"></span><strong>Adult</strong><code>--color-product-adult</code><code>#0d78d2</code></div>
+            <div class="swatch"><span style="--swatch:var(--color-product-junior)"></span><strong>Junior</strong><code>--color-product-junior</code><code>#ac52b7</code></div>
+            <div class="swatch"><span style="--swatch:var(--color-product-newcomers)"></span><strong>Newcomers</strong><code>--color-product-newcomers</code><code>#1c8477</code></div>
+            <div class="swatch"><span style="--swatch:var(--color-product-census)"></span><strong>Census</strong><code>--color-product-census</code><code>#3f7e96</code></div>
+          </div>
+          <p class="component-note">Each color meets the 4.5:1 normal-text contrast threshold with white text; see <a href="../VALIDATION-REPORT.md">the validation report</a>.</p>
+        </article>
+
+        <article class="specimen">
+          <div class="specimen-heading"><div><h3>Forecast chart series colors</h3></div><code>forecasting.js</code></div>
+          <p class="component-note">The current Forecasting palette is page-owned and is not defined as shared color tokens. Series colors repeat after the sixth selection.</p>
+          <div class="color-groups">
+            <div class="swatch"><span style="--swatch:#1659f3"></span><strong>Series 1</strong><code>#1659f3</code></div>
+            <div class="swatch"><span style="--swatch:#8252bd"></span><strong>Series 2</strong><code>#8252bd</code></div>
+            <div class="swatch"><span style="--swatch:#bd5b37"></span><strong>Series 3</strong><code>#bd5b37</code></div>
+            <div class="swatch"><span style="--swatch:#39795a"></span><strong>Series 4</strong><code>#39795a</code></div>
+            <div class="swatch"><span style="--swatch:#aa456f"></span><strong>Series 5</strong><code>#aa456f</code></div>
+            <div class="swatch"><span style="--swatch:#397687"></span><strong>Series 6</strong><code>#397687</code></div>
+          </div>
+        </article>
+
         <article class="specimen">
           <div class="specimen-heading"><div><h3>Typography recipes</h3></div><code>TYPOGRAPHY.md · tokens.css</code></div>
           <div class="type-table-wrap">
@@ -91,8 +115,8 @@
                 <tr class="type-group-start"><th scope="row">Display / page header</th><td><p class="sample-page-title">Reports</p></td><td>1.25</td><td>1.375</td><td>400</td><td>-0.03125</td><td><code>--type-page-title</code></td></tr>
                 <tr><th scope="row">Body large</th><td><p class="sample-body-large">Section heading and list text</p></td><td>1</td><td>1.2</td><td>400</td><td>-0.03125</td><td><code>--type-body-large</code></td></tr>
                 <tr><th scope="row">Body medium</th><td><p class="sample-body-medium">Standard explanatory copy and interface descriptions.</p></td><td>0.9375</td><td>1.3125</td><td>400</td><td>-0.0125</td><td><code>--type-body-medium</code></td></tr>
-                <tr><th scope="row">Body small</th><td><p class="sample-body-small">Chips, captions, compact labels, and chat input</p></td><td>0.875</td><td>1.2</td><td>400</td><td>0</td><td><code>--type-body-small</code></td></tr>
-                <tr><th scope="row">Pill</th><td><p class="sample-pill">MTM 18+ · News</p></td><td>0.75</td><td>0.9</td><td>400</td><td>0</td><td><code>--type-pill</code></td></tr>
+                <tr><th scope="row">Body small</th><td><p class="sample-body-small">Chips, topic tags, helper text, and chat input</p></td><td>0.875</td><td>1.2</td><td>400</td><td>0</td><td><code>--type-body-small</code></td></tr>
+                <tr><th scope="row">Pill</th><td><p class="sample-pill">MTM 18+</p></td><td>0.75</td><td>0.9</td><td>400</td><td>0</td><td><code>--type-pill</code></td></tr>
                 <tr class="type-group-start"><th scope="row">Search</th><td><p class="sample-body-large">Search reports</p></td><td>1</td><td>1.2</td><td>400</td><td>-0.03125</td><td><code>--type-body-large</code></td></tr>
                 <tr><th scope="row">Navigation</th><td><p class="sample-navigation">Data Analysis Tool</p></td><td>0.875</td><td>0.875</td><td>500</td><td>-0.009375</td><td><code>--type-navigation</code></td></tr>
                 <tr><th scope="row">Control</th><td><p class="sample-control">Language and filter option</p></td><td>0.875</td><td>1</td><td>400</td><td>0</td><td><code>--type-control</code></td></tr>
@@ -100,7 +124,7 @@
                 <tr class="type-group-start"><th scope="row">Action</th><td><p class="sample-action">Export selected</p></td><td>0.6875</td><td>0.75625</td><td>500</td><td>0.01875</td><td><code>--type-action</code></td></tr>
                 <tr><th scope="row">Action compact</th><td><p class="sample-action-compact">Hide preview</p></td><td>0.6875</td><td>0.6875</td><td>500</td><td>0.0125</td><td><code>--type-action-compact</code></td></tr>
                 <tr><th scope="row">Action large</th><td><p class="sample-action-large">Ask MTM</p></td><td>0.75</td><td>0.825</td><td>500</td><td>0.01875</td><td><code>--type-action-large</code></td></tr>
-                <tr class="type-group-start"><th scope="row">Message / helper</th><td><p class="sample-message">Here is the executive summary. Select a report to open its preview.</p></td><td>0.875</td><td>1.178125</td><td>400</td><td>-0.0125</td><td><code>--type-message</code></td></tr>
+                <tr class="type-group-start"><th scope="row">Message</th><td><p class="sample-message">Here is the executive summary. Select a report to open its preview.</p></td><td>0.875</td><td>1.178125</td><td>400</td><td>-0.0125</td><td><code>--type-message</code></td></tr>
               </tbody>
             </table>
           </div>
@@ -511,7 +535,7 @@
           <article class="specimen">
             <div class="specimen-heading"><div><h3>ErrorState</h3></div></div>
             <div class="error-demo"><strong>Chart could not load</strong><p>Check the connection and try again.</p></div>
-            <p class="component-note">Shared error role: <code>--color-error: #a12622</code> with a pale error surface.</p>
+            <p class="component-note">Shared error role: <code>--color-error: #a12622</code> on <code>--color-surface-error: #fff7f6</code>.</p>
           </article>
           <article class="specimen">
             <div class="specimen-heading"><div><h3>Toast / Status</h3></div></div>

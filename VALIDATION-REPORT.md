@@ -1,6 +1,6 @@
 # MTM design-system package validation
 
-Validation version: `0.1.0`
+Validation version: `1.0.0` review
 
 ## Scope
 
@@ -42,7 +42,7 @@ All approved reusable concepts now have a named contract in `handoff-docs/DESIGN
 | Icon naming | Pass | Decorative and action-specific naming rules are documented |
 | Live status | Pass | Toast/status and loading/error announcement rules are documented |
 | Responsive semantics | Pass | Tables/lists, shell, drawers, and action regions have narrow-layout rules |
-| Color contrast | Fail for product pills; pass for core text/action pairs | Adult `4.11:1`, Junior `3.36:1`, Newcomers `3.31:1` with white text; core pairs measure `4.61:1` or higher |
+| Color contrast | Pass for product fills with white text and core text/action pairs | Adult `4.53:1`, Junior `4.52:1`, Newcomers `4.55:1`, Census `4.53:1`; core pairs measure `4.61:1` or higher |
 
 ## Findings
 
@@ -54,13 +54,13 @@ Roboto includes an OFL license. The repository does not include complete origin 
 
 **Resolution:** Keep these assets local, document their roles, and require source/owner/license confirmation before external delivery.
 
-### 2. Product-color white text fails normal-text contrast
+### 2. Product-color white text contrast
 
-**Severity:** Accessibility design decision required
+**Status:** Resolved for the shared product fills
 
-Product pills use white text at caption size on the colored product fills. Measured contrast is Adult `4.11:1`, Junior `3.36:1`, and Newcomers `3.31:1`, below WCAG's `4.5:1` normal-text threshold. Core text/action pairs pass: black/white `21.00:1`, muted/white `4.95:1`, subtle/white `4.84:1`, placeholder/white `4.61:1`, and brand/white `5.59:1`.
+The approved darker fills with white text meet WCAG's `4.5:1` normal-text threshold: Adult `#0d78d2` at `4.53:1`, Junior `#ac52b7` at `4.52:1`, Newcomers `#1c8477` at `4.55:1`, and Census `#3f7e96` at `4.53:1`. Core text/action pairs pass: black/white `21.00:1`, muted/white `4.95:1`, subtle/white `4.84:1`, placeholder/white `4.61:1`, and brand/white `5.59:1`.
 
-**Resolution:** Keep the current palette unchanged until design approval, then either darken the product fills, use a compliant dark foreground, or add a bounded text treatment that preserves product meaning. Re-measure the selected treatment and update the token source, library, and manifest together.
+**Resolution:** The approved colors replace the earlier fills in the shared CSS and portable tokens. The library and active Reports variants use those shared tokens. Other accessibility and implementation checks remain open.
 
 ### 3. Static library is not a component runtime
 
@@ -88,4 +88,4 @@ Static inspection cannot prove all focus traps, announcement timing, touch targe
 
 ## Step 10 conclusion
 
-The documentation and package validation are complete. Step 11 governance is defined, but the package should not be called accessibility-complete until the product-pill contrast decision is approved and verified. Licensing provenance and implementation accessibility testing remain documented follow-ups.
+The product-pill contrast decision is implemented and its color pairs meet normal-text contrast. This does not certify the package as accessibility-complete: licensing provenance and implementation accessibility testing remain documented follow-ups.

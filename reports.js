@@ -61,14 +61,13 @@ function setPreviewWidth(width, manual = true) {
 }
 
 function syncDefaultPreviewWidth() {
-  if (!previewManuallyResized && !window.matchMedia("(max-width: 38.75rem)").matches) {
+  if (!previewManuallyResized) {
     const navWidth = ($("#app-shell").classList.contains("nav-open") ? 14.8125 : 3.5625) * remInPixels()
     const margin = Number.parseFloat(getComputedStyle($("#app-shell")).paddingRight)
     const gutter = Number.parseFloat(getComputedStyle($(".grid-overlay-columns")).columnGap)
     const available = document.documentElement.clientWidth - navWidth
     setPreviewWidth((available + margin - 2 * gutter) / 3, false)
   } else {
-    if (!previewManuallyResized) $("#app-shell").style.removeProperty("--drawer-width")
     syncPreviewResizeHandle()
   }
 }

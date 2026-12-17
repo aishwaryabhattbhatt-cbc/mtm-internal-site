@@ -51,7 +51,7 @@
   display: block;
   margin-bottom: var(--space-2);
   color: var(--color-text-subtle);
-  font: var(--type-caption);
+  font: var(--type-pill);
 }
 
 .package-stat strong {
@@ -59,6 +59,7 @@
   margin-bottom: var(--space-1);
   color: var(--color-brand);
   font: var(--type-page-title);
+  font-family: var(--font-heading);
   font-size: 2rem;
 }
 
@@ -125,14 +126,14 @@
 }
 
 .icon-sample strong {
-  font: var(--type-caption);
+  font: var(--type-pill);
 }
 
 .icon-sample code {
   max-width: 100%;
   overflow: hidden;
   color: var(--color-text-subtle);
-  font: var(--type-caption);
+  font: var(--type-pill);
   text-overflow: ellipsis;
 }
 
@@ -168,7 +169,7 @@
 
 .content-sample code {
   color: var(--color-text-subtle);
-  font: var(--type-caption);
+  font: var(--type-pill);
 }
 
 .usage-grid,
