@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MTM Design System Asset Package</title>
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="./design-system-plan.css" />
+    <link rel="stylesheet" href="./design-system-package.css" />
+  </head>
+  <body>
+    <header class="plan-header">
+      <div class="plan-header-copy">
+        <a class="back-link" href="./design-system-plan.html#step-8">Back to Step 8</a>
+        <p class="eyebrow">Step 8 · Implementation-neutral assets</p>
+        <h1>Asset package</h1>
+        <p class="lede">The smallest portable package for an ASP.NET developer: tokens, approved fonts, active icons, report content, usage rules, and replacement boundaries.</p>
+      </div>
+      <div class="progress-card" aria-label="Asset package version">
+        <span>Review version</span>
+        <strong>0.1.0</strong>
+        <small>Local handoff package</small>
+      </div>
+    </header>
+
+    <main>
+      <section class="review-hero">
+        <div>
+          <p class="eyebrow">Package contents</p>
+          <h2>What is included</h2>
+          <p>Only assets referenced by Dashboard, Reports, YourData, or Forecasting are included. Archived variants, unused SVGs, and the unused Source Serif font remain outside the active package.</p>
+        </div>
+        <span class="status-badge">Approved</span>
+      </section>
+
+      <section class="package-summary" aria-label="Package summary">
+        <article class="package-stat"><span>Token groups</span><strong>7</strong><p>Color, spacing, radius, border, elevation, font, and typography.</p></article>
+        <article class="package-stat"><span>Active fonts</span><strong>3</strong><p>Locally hosted Roboto at weights 400, 500, and 700.</p></article>
+        <article class="package-stat"><span>Approved SVGs</span><strong>19</strong><p>Identity, navigation, language, and control assets.</p></article>
+        <article class="package-stat"><span>Raster content</span><strong>15</strong><p>Twelve report covers and three preview pages.</p></article>
+      </section>
+
+      <section class="package-file-grid" aria-label="Package files">
+        <article class="package-file">
+          <h3>Portable tokens</h3>
+          <code>design-tokens.json</code>
+          <p>DTCG-compatible token groups derived from the approved browser values. This is the portable handoff contract.</p>
+          <a href="../design-tokens.json">Open token JSON</a>
+        </article>
+        <article class="package-file">
+          <h3>Generated browser CSS</h3>
+          <code>tokens.css</code>
+          <p>The approved static-site output, including local Roboto declarations and complete typography recipes.</p>
+          <a href="../tokens.css">Open token CSS</a>
+        </article>
+        <article class="package-file">
+          <h3>Source binaries</h3>
+          <code>public/assets/</code>
+          <p>Original files stay in their current location so the handoff does not create a second asset copy.</p>
+          <a href="../public/assets/">Open packaged asset folder</a>
+        </article>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">Active identity and interface SVGs</p>
+          <h2>Semantic asset map</h2>
+          <p>Opaque filenames remain stable IDs. Use the semantic role from the manifest rather than guessing from the generated name.</p>
+        </div>
+        <div class="asset-inventory">
+          <article class="inventory-card">
+            <div class="inventory-heading"><h3>Shell and navigation</h3><span>11 assets</span></div>
+            <div class="icon-grid">
+              <div class="icon-sample"><img src="/assets/51b71.svg" alt="" /><strong>Expanded logo</strong><code>51b71.svg</code></div>
+              <div class="icon-sample"><img src="/assets/ac7fa.svg" alt="" /><strong>Collapsed logo</strong><code>ac7fa.svg</code></div>
+              <div class="icon-sample"><img src="/assets/1f0f6.svg" alt="" /><strong>Dashboard</strong><code>1f0f6.svg</code></div>
+              <div class="icon-sample"><img src="/assets/9386a.svg" alt="" /><strong>Reports</strong><code>9386a.svg</code></div>
+              <div class="icon-sample"><img src="/assets/6ad05.svg" alt="" /><strong>Data Analysis</strong><code>6ad05.svg</code></div>
+              <div class="icon-sample"><img src="/assets/3d8b9.svg" alt="" /><strong>Trending</strong><code>3d8b9.svg</code></div>
+              <div class="icon-sample"><img src="/assets/55fac.svg" alt="" /><strong>Forecasting</strong><code>55fac.svg</code></div>
+              <div class="icon-sample"><img src="/assets/32fa6.svg" alt="" /><strong>YourData</strong><code>32fa6.svg</code></div>
+              <div class="icon-sample"><img src="/assets/de3ff.svg" alt="" /><strong>Census</strong><code>de3ff.svg</code></div>
+              <div class="icon-sample"><img src="/assets/89426.svg" alt="" /><strong>Resources</strong><code>89426.svg</code></div>
+              <div class="icon-sample"><img src="/assets/6329b.svg" alt="" /><strong>Contact Us</strong><code>6329b.svg</code></div>
+            </div>
+          </article>
+
+          <article class="inventory-card">
+            <div class="inventory-heading"><h3>Profile, language, and controls</h3><span>8 assets</span></div>
+            <div class="icon-grid">
+              <div class="icon-sample"><img src="/assets/55083.svg" alt="" /><strong>Profile avatar</strong><code>55083.svg</code></div>
+              <div class="icon-sample"><img src="/assets/418f0.svg" alt="" /><strong>Profile accent</strong><code>418f0.svg</code></div>
+              <div class="icon-sample"><img src="/assets/c265a.svg" alt="" /><strong>French</strong><code>c265a.svg</code></div>
+              <div class="icon-sample"><img src="/assets/d2a77.svg" alt="" /><strong>English</strong><code>d2a77.svg</code></div>
+              <div class="icon-sample"><img src="/assets/af962.svg" alt="" /><strong>Search</strong><code>af962.svg</code></div>
+              <div class="icon-sample"><img src="/assets/57301.svg" alt="" /><strong>Selected check</strong><code>57301.svg</code></div>
+              <div class="icon-sample"><img src="/assets/5a09a.svg" alt="" /><strong>Export/download</strong><code>5a09a.svg</code></div>
+              <div class="icon-sample"><img src="/assets/eye.svg" alt="" /><strong>Preview</strong><code>eye.svg</code></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">Content assets</p>
+          <h2>Reports are content, not UI primitives</h2>
+          <p>The package includes the current prototype references. Production should replace report imagery with current approved content while preserving dimensions, accessible names, and the surrounding component contract.</p>
+        </div>
+        <div class="asset-inventory">
+          <article class="inventory-card">
+            <div class="inventory-heading"><h3>Report-cover families</h3><span>12 assets</span></div>
+            <div class="content-strip">
+              <div class="content-sample"><img src="/assets/Report-images/mtm-18 01.png" alt="" /><div><strong>MTM 18+</strong><code>mtm-18 01–04.png</code></div></div>
+              <div class="content-sample"><img src="/assets/Report-images/mtm-jr 01.png" alt="" /><div><strong>Junior</strong><code>mtm-jr 01–04.png</code></div></div>
+              <div class="content-sample"><img src="/assets/Report-images/mtm-nc 01.png" alt="" /><div><strong>Newcomers</strong><code>mtm-nc 01–04.png</code></div></div>
+            </div>
+          </article>
+          <article class="inventory-card">
+            <div class="inventory-heading"><h3>Report preview pages</h3><span>3 assets</span></div>
+            <div class="content-strip">
+              <div class="content-sample"><img src="/assets/93537.png" alt="" /><div><strong>Preview page 1</strong><code>93537.png</code></div></div>
+              <div class="content-sample"><img src="/assets/68726.png" alt="" /><div><strong>Preview page 2</strong><code>68726.png</code></div></div>
+              <div class="content-sample"><img src="/assets/1e0b6.png" alt="" /><div><strong>Preview page 3</strong><code>1e0b6.png</code></div></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">Implementation rules</p>
+          <h2>How assets are used safely</h2>
+        </div>
+        <div class="usage-grid">
+          <article class="usage-card"><h3>Icon sizing</h3><code>1rem–1.375rem by component context</code><p>Size the wrapper; preserve SVG aspect ratio and viewBox. Do not edit each icon to a component-specific size.</p></article>
+          <article class="usage-card"><h3>Accessible naming</h3><code>label the control, not the asset</code><p>Decorative icons use empty alt text or aria-hidden. Icon-only controls need an action-specific accessible name.</p></article>
+          <article class="usage-card"><h3>Font delivery</h3><code>Roboto 400 / 500 / 700</code><p>Keep the files and OFL license together. Do not introduce Inter, Source Serif, or external font URLs.</p></article>
+          <article class="usage-card"><h3>Replacement boundary</h3><code>same role, size, and accessibility</code><p>Replacing a binary is allowed only when its semantic purpose and visual contract remain intact; record origin and licensing.</p></article>
+        </div>
+        <div class="package-boundary">
+          <strong>License follow-up</strong>
+          <p>Roboto has an included OFL notice. Logo, SVG, avatar, and report-content origin records are not complete in this repository; verify their owner and usage rights before external delivery.</p>
+        </div>
+      </section>
+
+      <section class="review-section approval-section">
+        <div class="section-heading">
+          <p class="eyebrow">Step 8 approval</p>
+          <h2>What you are approving</h2>
+          <p>Approval means the package contains the right approved assets and rules so Step 9 may write the final handoff guide.</p>
+        </div>
+        <label class="approval-choice"><input type="checkbox" /> The portable token JSON and generated CSS roles are clear.</label>
+        <label class="approval-choice"><input type="checkbox" /> Roboto is the only active handoff typeface.</label>
+        <label class="approval-choice"><input type="checkbox" /> The SVG and raster inventory covers the approved pages.</label>
+        <label class="approval-choice"><input type="checkbox" /> Icon sizing, accessibility, naming, and replacement rules are sufficient.</label>
+        <label class="approval-choice"><input type="checkbox" /> Unused assets and incomplete licensing remain explicit follow-up items.</label>
+        <label class="approval-choice"><input type="checkbox" /> Step 9 may define the quick-start and complete handoff documentation.</label>
+        <div class="approval-note approved"><strong>Step 8 approved</strong><span>The asset package is complete; Steps 9 and 10 provide the handoff guide and validation report.</span></div>
+      </section>
+    </main>
+  </body>
+</html>

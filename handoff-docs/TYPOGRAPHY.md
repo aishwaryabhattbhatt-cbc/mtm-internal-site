@@ -10,8 +10,8 @@ Inter, remote font services, or a new type scale for each page.
 Use the **semantic role**, not just a similarly sized font token. Each
 `--type-<role>` recipe includes weight, size, line height, and family.
 Pair it with its tracking token. Action roles and filter headings also define
-capitalization. These tokens are global in [tokens.css](tokens.css); the homepage
-uses them in [reports.css](reports.css). Variant layouts have not been restyled.
+capitalization. These tokens are global in [tokens.css](../tokens.css); the homepage
+uses them in [reports.css](../reports.css). Variant layouts have not been restyled.
 
 Sizes and line heights below are in `rem`. Line height means the height of one
 line of text, **not** the control's height or padding. Similar small-label styles

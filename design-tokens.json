@@ -1,0 +1,1512 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/latest/schema.json",
+  "$description": "MTM design-system handoff tokens. tokens.css remains the approved browser implementation output for the static prototype.",
+  "mtm": {
+    "color": {
+      "text-primary": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "alpha": 1.0,
+          "hex": "#000"
+        },
+        "$description": "Portable handoff token derived from --color-text-primary."
+      },
+      "text-strong": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.08235294117647059,
+            0.13725490196078433,
+            0.23137254901960785
+          ],
+          "alpha": 1.0,
+          "hex": "#15233b"
+        },
+        "$description": "Portable handoff token derived from --color-text-strong."
+      },
+      "text-heading": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.06274509803921569,
+            0.09411764705882353,
+            0.1568627450980392
+          ],
+          "alpha": 1.0,
+          "hex": "#101828"
+        },
+        "$description": "Portable handoff token derived from --color-text-heading."
+      },
+      "text-muted": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4392156862745098,
+            0.4392156862745098,
+            0.4392156862745098
+          ],
+          "alpha": 1.0,
+          "hex": "#707070"
+        },
+        "$description": "Portable handoff token derived from --color-text-muted."
+      },
+      "text-subtle": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.41568627450980394,
+            0.4470588235294118,
+            0.5098039215686274
+          ],
+          "alpha": 1.0,
+          "hex": "#6a7282"
+        },
+        "$description": "Portable handoff token derived from --color-text-subtle."
+      },
+      "text-placeholder": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4588235294117647,
+            0.4588235294117647,
+            0.4588235294117647
+          ],
+          "alpha": 1.0,
+          "hex": "#757575"
+        },
+        "$description": "Portable handoff token derived from --color-text-placeholder."
+      },
+      "text-disabled": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6784313725490196,
+            0.6784313725490196,
+            0.6784313725490196
+          ],
+          "alpha": 1.0,
+          "hex": "#adadad"
+        },
+        "$description": "Portable handoff token derived from --color-text-disabled."
+      },
+      "surface": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "alpha": 1.0,
+          "hex": "#fff"
+        },
+        "$description": "Portable handoff token derived from --color-surface."
+      },
+      "surface-subtle": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9764705882352941,
+            0.9803921568627451,
+            0.984313725490196
+          ],
+          "alpha": 1.0,
+          "hex": "#f9fafb"
+        },
+        "$description": "Portable handoff token derived from --color-surface-subtle."
+      },
+      "surface-hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9372549019607843,
+            0.9686274509803922,
+            1.0
+          ],
+          "alpha": 1.0,
+          "hex": "#eff7ff"
+        },
+        "$description": "Portable handoff token derived from --color-surface-hover."
+      },
+      "surface-hover-neutral": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9411764705882353,
+            0.9529411764705882,
+            0.9686274509803922
+          ],
+          "alpha": 1.0,
+          "hex": "#f0f3f7"
+        },
+        "$description": "Portable handoff token derived from --color-surface-hover-neutral."
+      },
+      "surface-selected": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9490196078431372,
+            0.9607843137254902,
+            0.9764705882352941
+          ],
+          "alpha": 1.0,
+          "hex": "#f2f5f9"
+        },
+        "$description": "Portable handoff token derived from --color-surface-selected."
+      },
+      "surface-inset": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9411764705882353,
+            0.9529411764705882,
+            0.9764705882352941
+          ],
+          "alpha": 1.0,
+          "hex": "#f0f3f9"
+        },
+        "$description": "Portable handoff token derived from --color-surface-inset."
+      },
+      "surface-image": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9137254901960784,
+            0.9294117647058824,
+            0.9568627450980393
+          ],
+          "alpha": 1.0,
+          "hex": "#e9edf4"
+        },
+        "$description": "Portable handoff token derived from --color-surface-image."
+      },
+      "border": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8980392156862745,
+            0.9058823529411765,
+            0.9215686274509803
+          ],
+          "alpha": 1.0,
+          "hex": "#e5e7eb"
+        },
+        "$description": "Portable handoff token derived from --color-border."
+      },
+      "border-subtle": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9019607843137255,
+            0.9019607843137255,
+            0.9019607843137255
+          ],
+          "alpha": 1.0,
+          "hex": "#e6e6e6"
+        },
+        "$description": "Portable handoff token derived from --color-border-subtle."
+      },
+      "border-faint": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9529411764705882,
+            0.9568627450980393,
+            0.9647058823529412
+          ],
+          "alpha": 1.0,
+          "hex": "#f3f4f6"
+        },
+        "$description": "Portable handoff token derived from --color-border-faint."
+      },
+      "border-muted": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8745098039215686,
+            0.8901960784313725,
+            0.9137254901960784
+          ],
+          "alpha": 1.0,
+          "hex": "#dfe3e9"
+        },
+        "$description": "Portable handoff token derived from --color-border-muted."
+      },
+      "border-accent": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8627450980392157,
+            0.9254901960784314,
+            0.9921568627450981
+          ],
+          "alpha": 1.0,
+          "hex": "#dcecfd"
+        },
+        "$description": "Portable handoff token derived from --color-border-accent."
+      },
+      "border-hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.47843137254901963,
+            0.6549019607843137,
+            0.8666666666666667
+          ],
+          "alpha": 1.0,
+          "hex": "#7aa7dd"
+        },
+        "$description": "Portable handoff token derived from --color-border-hover."
+      },
+      "border-card-hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.788235294117647,
+            0.8196078431372549,
+            0.8666666666666667
+          ],
+          "alpha": 1.0,
+          "hex": "#c9d1dd"
+        },
+        "$description": "Portable handoff token derived from --color-border-card-hover."
+      },
+      "border-selected": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6509803921568628,
+            0.6901960784313725,
+            0.7725490196078432
+          ],
+          "alpha": 1.0,
+          "hex": "#a6b0c5"
+        },
+        "$description": "Portable handoff token derived from --color-border-selected."
+      },
+      "border-handle": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8431372549019608,
+            0.8627450980392157,
+            0.8941176470588236
+          ],
+          "alpha": 1.0,
+          "hex": "#d7dce4"
+        },
+        "$description": "Portable handoff token derived from --color-border-handle."
+      },
+      "border-dashed": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8274509803921568,
+            0.8509803921568627,
+            0.8862745098039215
+          ],
+          "alpha": 1.0,
+          "hex": "#d3d9e2"
+        },
+        "$description": "Portable handoff token derived from --color-border-dashed."
+      },
+      "border-chat-add": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7019607843137254,
+            0.7019607843137254,
+            0.7019607843137254
+          ],
+          "alpha": 1.0,
+          "hex": "#b3b3b3"
+        },
+        "$description": "Portable handoff token derived from --color-border-chat-add."
+      },
+      "border-image": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "alpha": 0.12
+        },
+        "$description": "Portable handoff token derived from --color-border-image."
+      },
+      "scrollbar": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7725490196078432,
+            0.788235294117647,
+            0.807843137254902
+          ],
+          "alpha": 1.0,
+          "hex": "#c5c9ce"
+        },
+        "$description": "Portable handoff token derived from --color-scrollbar."
+      },
+      "text-dark": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.12549019607843137,
+            0.12549019607843137,
+            0.12549019607843137
+          ],
+          "alpha": 1.0,
+          "hex": "#202020"
+        },
+        "$description": "Portable handoff token derived from --color-text-dark."
+      },
+      "brand": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.08627450980392157,
+            0.34901960784313724,
+            0.9529411764705882
+          ],
+          "alpha": 1.0,
+          "hex": "#1659f3"
+        },
+        "$description": "Portable handoff token derived from --color-brand."
+      },
+      "product-adult": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.054901960784313725,
+            0.4980392156862745,
+            0.8705882352941177
+          ],
+          "alpha": 1.0,
+          "hex": "#0e7fde"
+        },
+        "$description": "Portable handoff token derived from --color-product-adult."
+      },
+      "product-junior": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.796078431372549,
+            0.3803921568627451,
+            0.8470588235294118
+          ],
+          "alpha": 1.0,
+          "hex": "#cb61d8"
+        },
+        "$description": "Portable handoff token derived from --color-product-junior."
+      },
+      "product-newcomers": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.13333333333333333,
+            0.6196078431372549,
+            0.5568627450980392
+          ],
+          "alpha": 1.0,
+          "hex": "#229e8e"
+        },
+        "$description": "Portable handoff token derived from --color-product-newcomers."
+      },
+      "product-census": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3215686274509804,
+            0.6431372549019608,
+            0.7607843137254902
+          ],
+          "alpha": 1.0,
+          "hex": "#52a4c2"
+        },
+        "$description": "Portable handoff token derived from --color-product-census."
+      },
+      "overlay": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0392156862745098,
+            0.07450980392156863,
+            0.12549019607843137
+          ],
+          "alpha": 0.24
+        },
+        "$description": "Portable handoff token derived from --color-overlay."
+      },
+      "grid-overlay": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.08627450980392157,
+            0.34901960784313724,
+            0.9529411764705882
+          ],
+          "alpha": 0.12
+        },
+        "$description": "Portable handoff token derived from --color-grid-overlay."
+      },
+      "brand-wash": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.08627450980392157,
+            0.34901960784313724,
+            0.9529411764705882
+          ],
+          "alpha": 0.08
+        },
+        "$description": "Portable handoff token derived from --color-brand-wash."
+      },
+      "brand-focus": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.08627450980392157,
+            0.34901960784313724,
+            0.9529411764705882
+          ],
+          "alpha": 0.2
+        },
+        "$description": "Portable handoff token derived from --color-brand-focus."
+      },
+      "brand-focus-strong": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.08627450980392157,
+            0.34901960784313724,
+            0.9529411764705882
+          ],
+          "alpha": 0.25
+        },
+        "$description": "Portable handoff token derived from --color-brand-focus-strong."
+      },
+      "on-accent-hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "alpha": 0.18
+        },
+        "$description": "Portable handoff token derived from --color-on-accent-hover."
+      }
+    },
+    "spacing": {
+      "0": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.0,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --space-0."
+      },
+      "0-5": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.125,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --space-0-5."
+      },
+      "1": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.25,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --space-1."
+      },
+      "2": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.5,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --space-2."
+      },
+      "3": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.75,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --space-3."
+      },
+      "4": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.0,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --space-4."
+      },
+      "5": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.5,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --space-5."
+      },
+      "6": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2.0,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --space-6."
+      },
+      "7": {
+        "$type": "dimension",
+        "$value": {
+          "value": 3.0,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --space-7."
+      },
+      "shell-top": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4.75,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --space-shell-top."
+      },
+      "shell-inline": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.125,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --space-shell-inline."
+      },
+      "shell-bottom": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.875,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --space-shell-bottom."
+      },
+      "shell-sidebar": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4.6875,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --space-shell-sidebar."
+      },
+      "filter-indent": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2.75,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --space-filter-indent."
+      },
+      "control-inline": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.6875,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --space-control-inline."
+      }
+    },
+    "radius": {
+      "none": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.0,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --radius-none."
+      },
+      "xs": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.125,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --radius-xs."
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.25,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --radius-sm."
+      },
+      "compact": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.3125,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --radius-compact."
+      },
+      "control": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.4375,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --radius-control."
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.5,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --radius-md."
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.625,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --radius-lg."
+      },
+      "card": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.75,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --radius-card."
+      },
+      "pill": {
+        "$type": "dimension",
+        "$value": {
+          "value": 62.4375,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --radius-pill."
+      },
+      "circle": {
+        "$type": "string",
+        "$value": "50%",
+        "$description": "Portable handoff token derived from --radius-circle."
+      }
+    },
+    "border": {
+      "border-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.0625,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --border-width."
+      },
+      "border-width-strong": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.125,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --border-width-strong."
+      }
+    },
+    "elevation": {
+      "sidebar": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "offsetX": {
+              "value": 0.625,
+              "unit": "rem"
+            },
+            "offsetY": {
+              "value": 0,
+              "unit": "rem"
+            },
+            "blur": {
+              "value": 1.75,
+              "unit": "rem"
+            },
+            "color": {
+              "colorSpace": "srgb",
+              "components": [
+                0.10980392156862745,
+                0.15294117647058825,
+                0.21568627450980393
+              ],
+              "alpha": 0.09
+            }
+          }
+        ],
+        "$description": "Portable handoff token derived from --shadow-sidebar."
+      },
+      "popover": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "offsetX": {
+              "value": 0,
+              "unit": "rem"
+            },
+            "offsetY": {
+              "value": 0.75,
+              "unit": "rem"
+            },
+            "blur": {
+              "value": 1.5,
+              "unit": "rem"
+            },
+            "color": {
+              "colorSpace": "srgb",
+              "components": [
+                0.10980392156862745,
+                0.15294117647058825,
+                0.21568627450980393
+              ],
+              "alpha": 0.1
+            }
+          }
+        ],
+        "$description": "Portable handoff token derived from --shadow-popover."
+      },
+      "card": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "offsetX": {
+              "value": 0,
+              "unit": "rem"
+            },
+            "offsetY": {
+              "value": 0.0625,
+              "unit": "rem"
+            },
+            "blur": {
+              "value": 0.125,
+              "unit": "rem"
+            },
+            "color": {
+              "colorSpace": "srgb",
+              "components": [
+                0.047058823529411764,
+                0.047058823529411764,
+                0.050980392156862744
+              ],
+              "alpha": 0.05
+            }
+          }
+        ],
+        "$description": "Portable handoff token derived from --shadow-card."
+      },
+      "card-hover": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "offsetX": {
+              "value": 0,
+              "unit": "rem"
+            },
+            "offsetY": {
+              "value": 0.5,
+              "unit": "rem"
+            },
+            "blur": {
+              "value": 1.375,
+              "unit": "rem"
+            },
+            "color": {
+              "colorSpace": "srgb",
+              "components": [
+                0.09803921568627451,
+                0.14901960784313725,
+                0.23137254901960785
+              ],
+              "alpha": 0.08
+            }
+          }
+        ],
+        "$description": "Portable handoff token derived from --shadow-card-hover."
+      },
+      "card-selected": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "offsetX": {
+              "value": 0,
+              "unit": "rem"
+            },
+            "offsetY": {
+              "value": 0.75,
+              "unit": "rem"
+            },
+            "blur": {
+              "value": 2.0,
+              "unit": "rem"
+            },
+            "color": {
+              "colorSpace": "srgb",
+              "components": [
+                0.09803921568627451,
+                0.14901960784313725,
+                0.23137254901960785
+              ],
+              "alpha": 0.18
+            }
+          }
+        ],
+        "$description": "Portable handoff token derived from --shadow-card-selected."
+      },
+      "drawer": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "offsetX": {
+              "value": -1.125,
+              "unit": "rem"
+            },
+            "offsetY": {
+              "value": 0,
+              "unit": "rem"
+            },
+            "blur": {
+              "value": 3.75,
+              "unit": "rem"
+            },
+            "color": {
+              "colorSpace": "srgb",
+              "components": [
+                0.058823529411764705,
+                0.10588235294117647,
+                0.17647058823529413
+              ],
+              "alpha": 0.2
+            }
+          }
+        ],
+        "$description": "Portable handoff token derived from --shadow-drawer."
+      },
+      "floating": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "offsetX": {
+              "value": 0,
+              "unit": "rem"
+            },
+            "offsetY": {
+              "value": 0.5,
+              "unit": "rem"
+            },
+            "blur": {
+              "value": 1.5,
+              "unit": "rem"
+            },
+            "color": {
+              "colorSpace": "srgb",
+              "components": [
+                0.09803921568627451,
+                0.14901960784313725,
+                0.23137254901960785
+              ],
+              "alpha": 0.22
+            }
+          }
+        ],
+        "$description": "Portable handoff token derived from --shadow-floating."
+      }
+    },
+    "font": {
+      "body": {
+        "$type": "fontFamily",
+        "$value": [
+          "Roboto",
+          "Arial",
+          "sans-serif"
+        ],
+        "$description": "Portable handoff token derived from --font-body."
+      },
+      "heading": {
+        "$type": "fontFamily",
+        "$value": [
+          "Roboto",
+          "Arial",
+          "sans-serif"
+        ],
+        "$description": "Portable handoff token derived from --font-heading."
+      },
+      "weight-regular": {
+        "$type": "fontWeight",
+        "$value": 400,
+        "$description": "Portable handoff token derived from --font-weight-regular."
+      },
+      "weight-medium": {
+        "$type": "fontWeight",
+        "$value": 500,
+        "$description": "Portable handoff token derived from --font-weight-medium."
+      },
+      "weight-bold": {
+        "$type": "fontWeight",
+        "$value": 700,
+        "$description": "Portable handoff token derived from --font-weight-bold."
+      },
+      "size-micro": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.625,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --font-size-micro."
+      },
+      "size-action": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.6875,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --font-size-action."
+      },
+      "size-caption": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.75,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --font-size-caption."
+      },
+      "size-small": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.875,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --font-size-small."
+      },
+      "size-body": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.875,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --font-size-body."
+      },
+      "size-filter-heading": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.89375,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --font-size-filter-heading."
+      },
+      "size-title": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.9375,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --font-size-title."
+      },
+      "size-large": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.0,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --font-size-large."
+      },
+      "size-display": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.25,
+          "unit": "rem"
+        },
+        "$description": "Portable handoff token derived from --font-size-display."
+      }
+    },
+    "typography": {
+      "metrics": {
+        "type-page-title-line-height": {
+          "$type": "dimension",
+          "$value": {
+            "value": 1.375,
+            "unit": "rem"
+          },
+          "$description": "Portable handoff token derived from --type-page-title-line-height."
+        },
+        "type-page-title-tracking": {
+          "$type": "dimension",
+          "$value": {
+            "value": -0.03125,
+            "unit": "rem"
+          },
+          "$description": "Portable handoff token derived from --type-page-title-tracking."
+        },
+        "type-card-title-line-height": {
+          "$type": "dimension",
+          "$value": {
+            "value": 1.125,
+            "unit": "rem"
+          },
+          "$description": "Portable handoff token derived from --type-card-title-line-height."
+        },
+        "type-card-title-tracking": {
+          "$type": "dimension",
+          "$value": "var(--letter-spacing-tight)",
+          "$description": "Portable handoff token derived from --type-card-title-tracking."
+        },
+        "type-preview-title-line-height": {
+          "$type": "dimension",
+          "$value": {
+            "value": 1.3125,
+            "unit": "rem"
+          },
+          "$description": "Portable handoff token derived from --type-preview-title-line-height."
+        },
+        "type-preview-title-tracking": {
+          "$type": "dimension",
+          "$value": "var(--letter-spacing-tight)",
+          "$description": "Portable handoff token derived from --type-preview-title-tracking."
+        },
+        "type-body-large-line-height": {
+          "$type": "dimension",
+          "$value": {
+            "value": 1.2,
+            "unit": "rem"
+          },
+          "$description": "Portable handoff token derived from --type-body-large-line-height."
+        },
+        "type-body-large-tracking": {
+          "$type": "dimension",
+          "$value": "var(--letter-spacing-tight)",
+          "$description": "Portable handoff token derived from --type-body-large-tracking."
+        },
+        "type-search-line-height": {
+          "$type": "dimension",
+          "$value": {
+            "value": 1.4,
+            "unit": "rem"
+          },
+          "$description": "Portable handoff token derived from --type-search-line-height."
+        },
+        "type-search-tracking": {
+          "$type": "dimension",
+          "$value": "var(--letter-spacing-tight)",
+          "$description": "Portable handoff token derived from --type-search-tracking."
+        },
+        "type-navigation-line-height": {
+          "$type": "dimension",
+          "$value": {
+            "value": 0.875,
+            "unit": "rem"
+          },
+          "$description": "Portable handoff token derived from --type-navigation-line-height."
+        },
+        "type-navigation-tracking": {
+          "$type": "dimension",
+          "$value": "var(--letter-spacing-normal)",
+          "$description": "Portable handoff token derived from --type-navigation-tracking."
+        },
+        "type-account-name-line-height": {
+          "$type": "dimension",
+          "$value": {
+            "value": 1.25,
+            "unit": "rem"
+          },
+          "$description": "Portable handoff token derived from --type-account-name-line-height."
+        },
+        "type-account-name-tracking": {
+          "$type": "dimension",
+          "$value": {
+            "value": -0.009375,
+            "unit": "rem"
+          },
+          "$description": "Portable handoff token derived from --type-account-name-tracking."
+        },
+        "type-control-line-height": {
+          "$type": "dimension",
+          "$value": {
+            "value": 1.0,
+            "unit": "rem"
+          },
+          "$description": "Portable handoff token derived from --type-control-line-height."
+        },
+        "type-control-tracking": {
+          "$type": "dimension",
+          "$value": "var(--letter-spacing-normal)",
+          "$description": "Portable handoff token derived from --type-control-tracking."
+        },
+        "type-filter-heading-line-height": {
+          "$type": "dimension",
+          "$value": {
+            "value": 0.983125,
+            "unit": "rem"
+          },
+          "$description": "Portable handoff token derived from --type-filter-heading-line-height."
+        },
+        "type-filter-heading-tracking": {
+          "$type": "dimension",
+          "$value": {
+            "value": 0.017875,
+            "unit": "rem"
+          },
+          "$description": "Portable handoff token derived from --type-filter-heading-tracking."
+        },
+        "type-body-small-line-height": {
+          "$type": "dimension",
+          "$value": {
+            "value": 1.2,
+            "unit": "rem"
+          },
+          "$description": "Portable handoff token derived from --type-body-small-line-height."
+        },
+        "type-body-small-tracking": {
+          "$type": "dimension",
+          "$value": "var(--letter-spacing-normal)",
+          "$description": "Portable handoff token derived from --type-body-small-tracking."
+        },
+        "type-caption-line-height": {
+          "$type": "dimension",
+          "$value": {
+            "value": 0.9,
+            "unit": "rem"
+          },
+          "$description": "Portable handoff token derived from --type-caption-line-height."
+        },
+        "type-caption-tracking": {
+          "$type": "dimension",
+          "$value": "var(--letter-spacing-normal)",
+          "$description": "Portable handoff token derived from --type-caption-tracking."
+        },
+        "type-action-line-height": {
+          "$type": "dimension",
+          "$value": {
+            "value": 0.75625,
+            "unit": "rem"
+          },
+          "$description": "Portable handoff token derived from --type-action-line-height."
+        },
+        "type-action-tracking": {
+          "$type": "dimension",
+          "$value": {
+            "value": 0.01875,
+            "unit": "rem"
+          },
+          "$description": "Portable handoff token derived from --type-action-tracking."
+        },
+        "type-action-compact-line-height": {
+          "$type": "dimension",
+          "$value": {
+            "value": 0.6875,
+            "unit": "rem"
+          },
+          "$description": "Portable handoff token derived from --type-action-compact-line-height."
+        },
+        "type-action-compact-tracking": {
+          "$type": "dimension",
+          "$value": {
+            "value": 0.0125,
+            "unit": "rem"
+          },
+          "$description": "Portable handoff token derived from --type-action-compact-tracking."
+        },
+        "type-action-large-line-height": {
+          "$type": "dimension",
+          "$value": {
+            "value": 0.825,
+            "unit": "rem"
+          },
+          "$description": "Portable handoff token derived from --type-action-large-line-height."
+        },
+        "type-overline-tracking": {
+          "$type": "dimension",
+          "$value": {
+            "value": 0.015,
+            "unit": "rem"
+          },
+          "$description": "Portable handoff token derived from --type-overline-tracking."
+        },
+        "type-toolbar-line-height": {
+          "$type": "dimension",
+          "$value": {
+            "value": 0.75,
+            "unit": "rem"
+          },
+          "$description": "Portable handoff token derived from --type-toolbar-line-height."
+        },
+        "type-toolbar-tracking": {
+          "$type": "dimension",
+          "$value": "var(--letter-spacing-normal)",
+          "$description": "Portable handoff token derived from --type-toolbar-tracking."
+        },
+        "type-message-line-height": {
+          "$type": "dimension",
+          "$value": {
+            "value": 1.178125,
+            "unit": "rem"
+          },
+          "$description": "Portable handoff token derived from --type-message-line-height."
+        },
+        "type-message-tracking": {
+          "$type": "dimension",
+          "$value": {
+            "value": -0.0125,
+            "unit": "rem"
+          },
+          "$description": "Portable handoff token derived from --type-message-tracking."
+        },
+        "type-helper-line-height": {
+          "$type": "dimension",
+          "$value": {
+            "value": 1.225,
+            "unit": "rem"
+          },
+          "$description": "Portable handoff token derived from --type-helper-line-height."
+        },
+        "type-helper-tracking": {
+          "$type": "dimension",
+          "$value": "var(--letter-spacing-normal)",
+          "$description": "Portable handoff token derived from --type-helper-tracking."
+        }
+      },
+      "recipes": {
+        "page-title": {
+          "$type": "typography",
+          "$value": {
+            "fontWeight": "{mtm.font.weight-regular}",
+            "fontSize": "{mtm.font.size-display}",
+            "lineHeight": "{mtm.typography.metrics.type-page-title-line-height}",
+            "fontFamily": "{mtm.font.heading}",
+            "letterSpacing": "{mtm.typography.metrics.type-page-title-tracking}"
+          },
+          "$description": "Portable handoff token derived from --type-page-title."
+        },
+        "card-title": {
+          "$type": "typography",
+          "$value": {
+            "fontWeight": "{mtm.font.weight-regular}",
+            "fontSize": "{mtm.font.size-title}",
+            "lineHeight": "{mtm.typography.metrics.type-card-title-line-height}",
+            "fontFamily": "{mtm.font.body}",
+            "letterSpacing": "{mtm.typography.metrics.type-card-title-tracking}"
+          },
+          "$description": "Portable handoff token derived from --type-card-title."
+        },
+        "preview-title": {
+          "$type": "typography",
+          "$value": {
+            "fontWeight": "{mtm.font.weight-regular}",
+            "fontSize": "{mtm.font.size-title}",
+            "lineHeight": "{mtm.typography.metrics.type-preview-title-line-height}",
+            "fontFamily": "{mtm.font.body}",
+            "letterSpacing": "{mtm.typography.metrics.type-preview-title-tracking}"
+          },
+          "$description": "Portable handoff token derived from --type-preview-title."
+        },
+        "body-large": {
+          "$type": "typography",
+          "$value": {
+            "fontWeight": "{mtm.font.weight-regular}",
+            "fontSize": "{mtm.font.size-large}",
+            "lineHeight": "{mtm.typography.metrics.type-body-large-line-height}",
+            "fontFamily": "{mtm.font.body}",
+            "letterSpacing": "{mtm.typography.metrics.type-body-large-tracking}"
+          },
+          "$description": "Portable handoff token derived from --type-body-large."
+        },
+        "search": {
+          "$type": "typography",
+          "$value": {
+            "fontWeight": "{mtm.font.weight-regular}",
+            "fontSize": "{mtm.font.size-large}",
+            "lineHeight": "{mtm.typography.metrics.type-search-line-height}",
+            "fontFamily": "{mtm.font.body}",
+            "letterSpacing": "{mtm.typography.metrics.type-search-tracking}"
+          },
+          "$description": "Portable handoff token derived from --type-search."
+        },
+        "navigation": {
+          "$type": "typography",
+          "$value": {
+            "fontWeight": "{mtm.font.weight-medium}",
+            "fontSize": "{mtm.font.size-body}",
+            "lineHeight": "{mtm.typography.metrics.type-navigation-line-height}",
+            "fontFamily": "{mtm.font.body}",
+            "letterSpacing": "{mtm.typography.metrics.type-navigation-tracking}"
+          },
+          "$description": "Portable handoff token derived from --type-navigation."
+        },
+        "account-name": {
+          "$type": "typography",
+          "$value": {
+            "fontWeight": "{mtm.font.weight-medium}",
+            "fontSize": "{mtm.font.size-body}",
+            "lineHeight": "{mtm.typography.metrics.type-account-name-line-height}",
+            "fontFamily": "{mtm.font.body}",
+            "letterSpacing": "{mtm.typography.metrics.type-account-name-tracking}"
+          },
+          "$description": "Portable handoff token derived from --type-account-name."
+        },
+        "control": {
+          "$type": "typography",
+          "$value": {
+            "fontWeight": "{mtm.font.weight-regular}",
+            "fontSize": "{mtm.font.size-body}",
+            "lineHeight": "{mtm.typography.metrics.type-control-line-height}",
+            "fontFamily": "{mtm.font.body}",
+            "letterSpacing": "{mtm.typography.metrics.type-control-tracking}"
+          },
+          "$description": "Portable handoff token derived from --type-control."
+        },
+        "filter-heading": {
+          "$type": "typography",
+          "$value": {
+            "fontWeight": "{mtm.font.weight-medium}",
+            "fontSize": "{mtm.font.size-filter-heading}",
+            "lineHeight": "{mtm.typography.metrics.type-filter-heading-line-height}",
+            "fontFamily": "{mtm.font.body}",
+            "letterSpacing": "{mtm.typography.metrics.type-filter-heading-tracking}"
+          },
+          "$description": "Portable handoff token derived from --type-filter-heading."
+        },
+        "body-small": {
+          "$type": "typography",
+          "$value": {
+            "fontWeight": "{mtm.font.weight-regular}",
+            "fontSize": "{mtm.font.size-small}",
+            "lineHeight": "{mtm.typography.metrics.type-body-small-line-height}",
+            "fontFamily": "{mtm.font.body}",
+            "letterSpacing": "{mtm.typography.metrics.type-body-small-tracking}"
+          },
+          "$description": "Portable handoff token derived from --type-body-small."
+        },
+        "caption": {
+          "$type": "typography",
+          "$value": {
+            "fontWeight": "{mtm.font.weight-regular}",
+            "fontSize": "{mtm.font.size-caption}",
+            "lineHeight": "{mtm.typography.metrics.type-caption-line-height}",
+            "fontFamily": "{mtm.font.body}",
+            "letterSpacing": "{mtm.typography.metrics.type-caption-tracking}"
+          },
+          "$description": "Portable handoff token derived from --type-caption."
+        },
+        "action": {
+          "$type": "typography",
+          "$value": {
+            "fontWeight": "{mtm.font.weight-medium}",
+            "fontSize": "{mtm.font.size-action}",
+            "lineHeight": "{mtm.typography.metrics.type-action-line-height}",
+            "fontFamily": "{mtm.font.body}",
+            "letterSpacing": "{mtm.typography.metrics.type-action-tracking}"
+          },
+          "$description": "Portable handoff token derived from --type-action."
+        },
+        "action-compact": {
+          "$type": "typography",
+          "$value": {
+            "fontWeight": "{mtm.font.weight-medium}",
+            "fontSize": "{mtm.font.size-micro}",
+            "lineHeight": "{mtm.typography.metrics.type-action-compact-line-height}",
+            "fontFamily": "{mtm.font.body}",
+            "letterSpacing": "{mtm.typography.metrics.type-action-compact-tracking}"
+          },
+          "$description": "Portable handoff token derived from --type-action-compact."
+        },
+        "action-large": {
+          "$type": "typography",
+          "$value": {
+            "fontWeight": "{mtm.font.weight-medium}",
+            "fontSize": "{mtm.font.size-caption}",
+            "lineHeight": "{mtm.typography.metrics.type-action-large-line-height}",
+            "fontFamily": "{mtm.font.body}"
+          },
+          "$description": "Portable handoff token derived from --type-action-large."
+        },
+        "toolbar": {
+          "$type": "typography",
+          "$value": {
+            "fontWeight": "{mtm.font.weight-medium}",
+            "fontSize": "{mtm.font.size-caption}",
+            "lineHeight": "{mtm.typography.metrics.type-toolbar-line-height}",
+            "fontFamily": "{mtm.font.body}",
+            "letterSpacing": "{mtm.typography.metrics.type-toolbar-tracking}"
+          },
+          "$description": "Portable handoff token derived from --type-toolbar."
+        },
+        "message": {
+          "$type": "typography",
+          "$value": {
+            "fontWeight": "{mtm.font.weight-regular}",
+            "fontSize": "{mtm.font.size-small}",
+            "lineHeight": "{mtm.typography.metrics.type-message-line-height}",
+            "fontFamily": "{mtm.font.body}",
+            "letterSpacing": "{mtm.typography.metrics.type-message-tracking}"
+          },
+          "$description": "Portable handoff token derived from --type-message."
+        },
+        "helper": {
+          "$type": "typography",
+          "$value": {
+            "fontWeight": "{mtm.font.weight-regular}",
+            "fontSize": "{mtm.font.size-body}",
+            "lineHeight": "{mtm.typography.metrics.type-helper-line-height}",
+            "fontFamily": "{mtm.font.body}",
+            "letterSpacing": "{mtm.typography.metrics.type-helper-tracking}"
+          },
+          "$description": "Portable handoff token derived from --type-helper."
+        }
+      }
+    }
+  }
+}

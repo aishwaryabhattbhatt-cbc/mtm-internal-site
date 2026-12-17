@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MTM Design System Page Map</title>
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="./design-system-plan.css" />
+    <link rel="stylesheet" href="./design-system-page-map.css" />
+  </head>
+  <body>
+    <header class="plan-header">
+      <div class="plan-header-copy">
+        <a class="back-link" href="./design-system-plan.html#step-7">Back to Step 7</a>
+        <p class="eyebrow">Step 7 · Approved pages</p>
+        <h1>Page-to-system map</h1>
+        <p class="lede">A traceable reference from every approved screen region to a shared shell, block, component, token group, or documented page-only rule.</p>
+      </div>
+      <div class="progress-card" aria-label="Map coverage">
+        <span>Mapped pages</span>
+        <strong>4 of 4</strong>
+        <small>Canonical references + exceptions</small>
+      </div>
+    </header>
+
+    <main>
+      <section class="map-header">
+        <div>
+          <p class="eyebrow">Developer trace</p>
+          <h2>How to use this map</h2>
+          <p>Start with the page region, follow its block or component reference, then use the canonical source file and library anchor for visual and behavioral evidence. Page-only items stay local and are never promoted by proximity alone.</p>
+        </div>
+        <span class="status-badge">Approved</span>
+      </section>
+
+      <section class="mapping-overview" aria-label="Mapping summary">
+        <article class="mapping-stat"><span>Approved pages</span><strong>4</strong></article>
+        <article class="mapping-stat"><span>Shared blocks</span><strong>9</strong></article>
+        <article class="mapping-stat"><span>Canonical page references</span><strong>4</strong></article>
+        <article class="mapping-stat"><span>Page-only rules</span><strong>12</strong></article>
+      </section>
+
+      <div class="map-key" aria-label="Map key">
+        <span class="shared">Reusable system</span>
+        <span class="page-only">Documented page-only rule</span>
+        <span class="reference">Canonical source</span>
+      </div>
+
+      <section class="page-map-grid" aria-label="Approved page maps">
+        <article class="page-map">
+          <header class="page-map-header">
+            <div><h3>Dashboard</h3><p>Shell reference and reserved page-level canvas.</p></div>
+            <a href="../index.html">Open page</a>
+          </header>
+          <div class="region-map" role="table" aria-label="Dashboard region map">
+            <div class="region-map-row" role="row"><span role="columnheader">Screen region</span><span role="columnheader">System level</span><span role="columnheader">Components and tokens</span><span role="columnheader">Developer trace</span></div>
+            <div class="region-map-row" role="row">
+              <strong role="cell">Global shell</strong>
+              <span role="cell">Block · ApplicationShell</span>
+              <div class="component-stack" role="cell"><code>Sidebar</code><code>Topbar</code><code>AccountMenu</code><code>LanguageSelector</code><code>IconButton</code></div>
+              <p role="cell">Use <code>index.html</code> as the canonical shell markup source. Visual examples: <a href="../handoff-docs/design-system-library.html#foundations">foundations</a> and <a href="../handoff-docs/design-system-library.html#controls">controls</a>. Shell geometry comes from <code>reports.css</code>; semantic values come from <code>tokens.css</code>.</p>
+            </div>
+            <div class="region-map-row" role="row">
+              <strong role="cell">Dashboard canvas</strong>
+              <span role="cell">Page-only composition</span>
+              <div class="component-stack" role="cell"><code>Spacing</code><code>Grid</code><code>Page title</code></div>
+              <p role="cell">The approved prototype reserves <code>#dashboard-page</code> but does not define a reusable dashboard block. Future content must be composed from approved cards or blocks; it must not be inferred from the currently empty container.</p>
+            </div>
+            <div class="region-map-row" role="row">
+              <strong role="cell">Reports infrastructure</strong>
+              <span role="cell">Hidden implementation artifact</span>
+              <div class="component-stack" role="cell"><code>ReportsBrowser</code><code>ReportPreview</code><code>AskMTMPanel</code></div>
+              <p role="cell">The root file contains hidden Reports markup shared by the prototype script. It is not a Dashboard pattern; <code>reports.html</code> remains the only canonical source for Reports behavior.</p>
+            </div>
+          </div>
+          <div class="exception-list"><strong>Approved exceptions</strong><ul><li>Dashboard content is not yet a reusable block.</li><li>Hidden Reports markup is prototype infrastructure, not page inventory.</li><li>No Dashboard-specific business data, actions, or chart behavior is approved.</li></ul></div>
+        </article>
+
+        <article class="page-map">
+          <header class="page-map-header">
+            <div><h3>Reports</h3><p>Canonical search, filtering, report display, preview, and Ask MTM references.</p></div>
+            <a href="../reports.html">Open page</a>
+          </header>
+          <div class="region-map" role="table" aria-label="Reports region map">
+            <div class="region-map-row" role="row"><span role="columnheader">Screen region</span><span role="columnheader">System level</span><span role="columnheader">Components and tokens</span><span role="columnheader">Developer trace</span></div>
+            <div class="region-map-row" role="row">
+              <strong role="cell">Shell</strong>
+              <span role="cell">Block · ApplicationShell</span>
+              <div class="component-stack" role="cell"><code>Sidebar</code><code>Topbar</code><code>LanguageSelector</code><code>AccountMenu</code></div>
+              <p role="cell">This routed page keeps a rendered copy of the canonical shell from <code>index.html</code>. Use <code>reports.html</code> as the source only for Reports-specific content and behavior.</p>
+            </div>
+            <div class="region-map-row" role="row">
+              <strong role="cell">Browse and filter</strong>
+              <span role="cell">Block · ReportsBrowser</span>
+              <div class="component-stack" role="cell"><code>Search</code><code>SearchSuggestions</code><code>FilterPanel</code><code>Filter</code><code>Checkbox</code><code>SegmentedControl</code></div>
+              <p role="cell">Canonical references: <code>#search-wrap</code>, <code>#filter-area</code>, and <code>#report-grid</code>. Use library <a href="../handoff-docs/design-system-library.html#controls">controls</a> for visual and accessibility rules; data and ordering stay developer-owned.</p>
+            </div>
+            <div class="region-map-row" role="row">
+              <strong role="cell">Report results</strong>
+              <span role="cell">Component composition</span>
+              <div class="component-stack" role="cell"><code>ReportCard</code><code>ReportListItem</code><code>ProductPill</code><code>Tag</code><code>ButtonGroup</code><code>EmptyState</code></div>
+              <p role="cell">Canonical grid/list rendering is in <code>reports.js</code>. Library <a href="../handoff-docs/design-system-library.html#data">data and selection</a> defines the static anatomy; report metadata, dates, links, and search logic remain outside the design contract.</p>
+            </div>
+            <div class="region-map-row" role="row">
+              <strong role="cell">Preview and assistant</strong>
+              <span role="cell">Blocks · ReportPreview / AskMTMPanel</span>
+              <div class="component-stack" role="cell"><code>Drawer</code><code>IconButton</code><code>Button</code><code>ChatMessage</code><code>Prompt</code></div>
+              <p role="cell">Use <code>#preview-drawer</code> and <code>#chat-panel</code> as composition references. The library defines overlay anatomy and states, while document loading, downloads, and answer generation stay page/developer-owned.</p>
+            </div>
+          </div>
+          <div class="exception-list"><strong>Approved exceptions</strong><ul><li>Report titles, dates, descriptions, topics, links, and imagery are content/data.</li><li>The resize handle is a Reports-only interaction until another drawer needs it.</li><li>Ask MTM references and generated responses are page-specific behavior.</li></ul></div>
+        </article>
+
+        <article class="page-map">
+          <header class="page-map-header">
+            <div><h3>YourData</h3><p>Canonical tabs, selection, grouped saved views, tables, and export reference.</p></div>
+            <a href="../yourdata.html">Open page</a>
+          </header>
+          <div class="region-map" role="table" aria-label="YourData region map">
+            <div class="region-map-row" role="row"><span role="columnheader">Screen region</span><span role="columnheader">System level</span><span role="columnheader">Components and tokens</span><span role="columnheader">Developer trace</span></div>
+            <div class="region-map-row" role="row">
+              <strong role="cell">Shell</strong>
+              <span role="cell">Block · ApplicationShell</span>
+              <div class="component-stack" role="cell"><code>Sidebar</code><code>Topbar</code><code>LanguageSelector</code><code>AccountMenu</code></div>
+              <p role="cell">Use the shared shell, with YourData title/icon and active navigation state. Page layout begins after the approved topbar; do not redefine shell offsets in <code>yourdata.css</code>.</p>
+            </div>
+            <div class="region-map-row" role="row">
+              <strong role="cell">Source and bulk actions</strong>
+              <span role="cell">Block · SavedDataLibrary</span>
+              <div class="component-stack" role="cell"><code>Tabs</code><code>Button</code><code>IconLabel</code><code>EmptyState</code></div>
+              <p role="cell">Canonical tab and keyboard behavior comes from <code>.source-tabs</code>, <code>yourdata.js</code>, and the library <a href="../handoff-docs/design-system-library.html#controls">Tabs example</a>.</p>
+            </div>
+            <div class="region-map-row" role="row">
+              <strong role="cell">Saved group and views</strong>
+              <span role="cell">Block · SavedDataLibrary</span>
+              <div class="component-stack" role="cell"><code>Checkbox</code><code>ProductPill</code><code>ButtonGroup</code><code>DataTable</code><code>PageFooterActions</code></div>
+              <p role="cell">Use <code>#group-template</code>, <code>.saved-table</code>, and <code>.action-footer</code> as canonical references. Saved item content, creation menus, and destructive action behavior remain data/business concerns.</p>
+            </div>
+            <div class="region-map-row" role="row">
+              <strong role="cell">Export workflow</strong>
+              <span role="cell">Block · ExportDrawer</span>
+              <div class="component-stack" role="cell"><code>Drawer</code><code>Checkbox</code><code>Radio</code><code>Button</code><code>Toast</code></div>
+              <p role="cell">Use <code>#export-drawer</code> as the canonical export composition. Format compatibility, per-view orientation, file generation, and export success/failure stay developer-owned.</p>
+            </div>
+          </div>
+          <div class="exception-list"><strong>Approved exceptions</strong><ul><li>Saved groups, source names, view rows, and creation options are product data.</li><li>Export format compatibility and download generation are business rules.</li><li>YourData’s sticky action footer remains specific to bulk export selection.</li></ul></div>
+        </article>
+
+        <article class="page-map">
+          <header class="page-map-header">
+            <div><h3>Forecasting</h3><p>Canonical dense filtering, chart workspace, settings, and assumptions reference.</p></div>
+            <a href="../forecasting.html">Open page</a>
+          </header>
+          <div class="region-map" role="table" aria-label="Forecasting region map">
+            <div class="region-map-row" role="row"><span role="columnheader">Screen region</span><span role="columnheader">System level</span><span role="columnheader">Components and tokens</span><span role="columnheader">Developer trace</span></div>
+            <div class="region-map-row" role="row">
+              <strong role="cell">Shell</strong>
+              <span role="cell">Block · ApplicationShell</span>
+              <div class="component-stack" role="cell"><code>Sidebar</code><code>Topbar</code><code>LanguageSelector</code><code>AccountMenu</code></div>
+              <p role="cell">Use the shared shell. The <code>forecast-shell</code> class is a page extension for the workspace only and does not redefine the global sidebar or topbar.</p>
+            </div>
+            <div class="region-map-row" role="row">
+              <strong role="cell">Context and filters</strong>
+              <span role="cell">Blocks · ForecastFilter / ChartWorkspace</span>
+              <div class="component-stack" role="cell"><code>Button</code><code>IconButton</code><code>Filter</code><code>FilterPanel</code><code>Checkbox</code><code>IconLabel</code></div>
+              <p role="cell">Canonical dense filter composition is <code>.forecast-filter-area</code>. It reuses Reports filter controls with Forecasting-specific grouping and open-state behavior.</p>
+            </div>
+            <div class="region-map-row" role="row">
+              <strong role="cell">Chart and settings</strong>
+              <span role="cell">Block · ForecastWorkspace</span>
+              <div class="component-stack" role="cell"><code>Popover</code><code>Radio</code><code>SegmentedControl</code><code>RangeField</code><code>EmptyState</code><code>ErrorState</code></div>
+              <p role="cell">Use <code>#chart-display-panel</code> and <code>.chart-surface</code> as the chart-workspace reference. Canvas drawing, values, forecast semantics, and chart-library selection remain implementation-owned.</p>
+            </div>
+            <div class="region-map-row" role="row">
+              <strong role="cell">Reference drawers</strong>
+              <span role="cell">Blocks · Assumptions / VideoDrawer</span>
+              <div class="component-stack" role="cell"><code>Dialog</code><code>Drawer</code><code>Accordion</code><code>IconButton</code><code>Toast</code></div>
+              <p role="cell">Use the Forecasting drawers for local reference content. Dialog anatomy follows the library; assumptions text, links, embedded media, and data rationale remain page content.</p>
+            </div>
+            <div class="region-map-row" role="row">
+              <strong role="cell">Analysis actions</strong>
+              <span role="cell">Component composition</span>
+              <div class="component-stack" role="cell"><code>ButtonGroup</code><code>Button</code><code>PageFooterActions</code></div>
+              <p role="cell">Use the approved footer action composition. Export and Add to YourData state, validation, and service behavior stay developer-owned.</p>
+            </div>
+          </div>
+          <div class="exception-list"><strong>Approved exceptions</strong><ul><li>Forecast values, chart rendering, labels, and accessibility descriptions are domain-specific.</li><li>Market and technology group names are content, not component variants.</li><li>Assumption wording, video content, model rules, and export output stay page-owned.</li></ul></div>
+        </article>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">Canonical reference index</p>
+          <h2>Where the developer should look first</h2>
+        </div>
+        <div class="canonical-grid">
+          <article class="canonical-card"><h3>Global shell</h3><code>index.html · reports.css</code><p><code>index.html</code> owns canonical shell markup. Routed pages keep rendered copies; <code>reports.css</code> owns shared geometry and responsive behavior.</p></article>
+          <article class="canonical-card"><h3>Tokens and type</h3><code>tokens.css · TYPOGRAPHY.md</code><p>Semantic visual values and complete typography recipes. Do not invent raw page-specific recipes.</p></article>
+          <article class="canonical-card"><h3>Visual components and blocks</h3><code>design-system-library.html</code><p>Static examples, approved anatomy, states, responsive behavior, and accessibility intent.</p></article>
+          <article class="canonical-card"><h3>Reports interactions</h3><code>reports.html · reports.js</code><p>Canonical browsing, search, filters, card/list views, preview, download, and Ask MTM behavior.</p></article>
+          <article class="canonical-card"><h3>Saved data interactions</h3><code>yourdata.html · yourdata.js</code><p>Canonical tabs, grouped selection, table expansion, bulk actions, export drawer, and toast behavior.</p></article>
+          <article class="canonical-card"><h3>Forecast interactions</h3><code>forecasting.html · forecasting.js</code><p>Canonical dense filter workspace, chart settings, chart states, assumptions, and reference drawers.</p></article>
+        </div>
+      </section>
+
+      <section class="review-section approval-section">
+        <div class="section-heading">
+          <p class="eyebrow">Step 7 approval</p>
+          <h2>What you are approving</h2>
+          <p>Approval means each visible region has a traceable reusable reference or an explicit page-only rule, and Step 8 may package implementation-neutral assets.</p>
+        </div>
+        <label class="approval-choice"><input type="checkbox" /> Every approved page is mapped.</label>
+        <label class="approval-choice"><input type="checkbox" /> Canonical component and source locations are unambiguous.</label>
+        <label class="approval-choice"><input type="checkbox" /> Dashboard’s empty canvas and hidden prototype markup are correctly excluded as reusable patterns.</label>
+        <label class="approval-choice"><input type="checkbox" /> Reports, YourData, and Forecasting exceptions remain page-owned.</label>
+        <label class="approval-choice"><input type="checkbox" /> Step 8 may package tokens, fonts, icons, and imagery without changing product pages.</label>
+        <div class="approval-note approved"><strong>Step 7 approved</strong><span>Every approved route is mapped; Step 8 may package the implementation-neutral assets.</span></div>
+      </section>
+    </main>
+  </body>
+</html>

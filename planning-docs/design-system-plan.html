@@ -4,21 +4,21 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Design system handoff plan | MTM</title>
-    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="../tokens.css" />
     <link rel="stylesheet" href="./design-system-plan.css" />
   </head>
   <body>
     <header class="plan-header">
       <div class="plan-header-copy">
-        <a class="back-link" href="./">Back to MTM</a>
+        <a class="back-link" href="../index.html">Back to MTM</a>
         <p class="eyebrow">Design-system side quest</p>
         <h1>Developer handoff plan</h1>
         <p class="lede">A staged, design-only process. Review one step at a time; nothing advances until you approve it.</p>
       </div>
       <div class="progress-card" aria-label="Plan progress">
         <span>Current progress</span>
-        <strong>Step 6 of 11</strong>
-        <small>Visual library</small>
+        <strong>Step 11 of 11</strong>
+        <small>Governance complete</small>
       </div>
     </header>
 
@@ -29,12 +29,12 @@
         <a class="step-link complete" href="#step-3"><span>3</span> Tokens</a>
         <a class="step-link complete" href="#step-4"><span>4</span> Components</a>
         <a class="step-link complete" href="#step-5"><span>5</span> Blocks</a>
-        <a class="step-link current" href="#step-6" aria-current="step"><span>6</span> Library</a>
-        <span class="step-link"><span>7</span> Page maps</span>
-        <span class="step-link"><span>8</span> Assets</span>
-        <span class="step-link"><span>9</span> Handoff docs</span>
-        <span class="step-link"><span>10</span> Validation</span>
-        <span class="step-link"><span>11</span> Governance</span>
+        <a class="step-link complete" href="#step-6"><span>6</span> Library</a>
+        <a class="step-link complete" href="#step-7"><span>7</span> Page maps</a>
+        <a class="step-link complete" href="#step-8"><span>8</span> Assets</a>
+        <a class="step-link complete" href="#step-9"><span>9</span> Handoff docs</a>
+        <a class="step-link complete" href="#step-10"><span>10</span> Validation</a>
+        <a class="step-link current" href="#step-11" aria-current="step"><span>11</span> Governance</a>
       </nav>
 
       <section class="review-hero" id="step-1">
@@ -43,7 +43,7 @@
           <h2>Existing UI inventory</h2>
           <p>Review what is shared, what stays page-specific, and which inconsistencies should be standardized first.</p>
         </div>
-        <span class="status-badge">Approval required</span>
+        <span class="status-badge">Approved</span>
       </section>
 
       <section class="summary-grid" aria-label="Inventory summary">
@@ -217,7 +217,7 @@
           <h2>Design-system taxonomy</h2>
           <p>Review how the system is named, what owns each rule, and which approved page is canonical for each shared pattern.</p>
         </div>
-        <span class="status-badge">Approval required</span>
+        <span class="status-badge">Approved</span>
       </section>
 
       <section class="review-section">
@@ -282,7 +282,7 @@
           <div class="ownership-row owner-head"><span>Decision</span><span>Canonical reference</span><span>Rule</span></div>
           <div class="ownership-row"><strong>Foundation tokens</strong><span><code>tokens.css</code></span><span>One semantic source owns each value.</span></div>
           <div class="ownership-row"><strong>Typography usage</strong><span><code>TYPOGRAPHY.md</code> + <code>tokens.css</code></span><span>Pages select recipes by purpose, not font size.</span></div>
-          <div class="ownership-row"><strong>Global shell</strong><span>Approved root / Reports shell</span><span>Sidebar and top bar geometry are shared across built pages.</span></div>
+          <div class="ownership-row"><strong>Global shell</strong><span><code>index.html</code> + <code>reports.css</code></span><span>The root owns canonical shell markup; routed pages keep rendered copies.</span></div>
           <div class="ownership-row"><strong>Search and filtering</strong><span>Reports</span><span>Reports owns the common pattern; Forecasting may define a dense domain variant.</span></div>
           <div class="ownership-row"><strong>Tabs and data tables</strong><span>YourData</span><span>Use these as the canonical interaction and responsive references.</span></div>
           <div class="ownership-row"><strong>Chart workspace</strong><span>Forecasting</span><span>Chart rendering is page/domain-specific until another chart page requires reuse.</span></div>
@@ -347,8 +347,8 @@
           <a href="./DESIGN-SYSTEM-HANDOFF-PLAN.md"><strong>DESIGN-SYSTEM-HANDOFF-PLAN.md</strong><span>Updated plan and Step 3 approval record</span></a>
           <a href="./design-system-plan.html"><strong>design-system-plan.html</strong><span>Browser review page structure and content</span></a>
           <a href="./design-system-plan.css"><strong>design-system-plan.css</strong><span>Review-page presentation</span></a>
-          <a href="./tokens.css"><strong>tokens.css</strong><span>Current token source being reviewed</span></a>
-          <a href="./TYPOGRAPHY.md"><strong>TYPOGRAPHY.md</strong><span>Approved typography recipes and usage rules</span></a>
+          <a href="../tokens.css"><strong>tokens.css</strong><span>Current token source being reviewed</span></a>
+          <a href="../handoff-docs/TYPOGRAPHY.md"><strong>TYPOGRAPHY.md</strong><span>Approved typography recipes and usage rules</span></a>
         </div>
         <p class="review-files-note"><strong>Not changed yet:</strong> <code>tokens.css</code> and <code>TYPOGRAPHY.md</code>. They are linked as source evidence; Step 3 only prepares the normalization decision.</p>
       </section>
@@ -541,9 +541,10 @@
           <a href="./DESIGN-SYSTEM-HANDOFF-PLAN.md"><strong>DESIGN-SYSTEM-HANDOFF-PLAN.md</strong><span>Updated component-contract review and decisions</span></a>
           <a href="./design-system-plan.html"><strong>design-system-plan.html</strong><span>Browser review page structure and Step 4 content</span></a>
           <a href="./design-system-plan.css"><strong>design-system-plan.css</strong><span>Review-page presentation</span></a>
-          <a href="./reports.html"><strong>reports.html</strong><span>Canonical shell, search, filter, card, drawer, and chat references</span></a>
-          <a href="./yourdata.html"><strong>yourdata.html</strong><span>Tabs, data table, selection, and export references</span></a>
-          <a href="./forecasting.html"><strong>forecasting.html</strong><span>Filter, popover, chart, and overlay references</span></a>
+          <a href="../index.html"><strong>index.html</strong><span>Canonical ApplicationShell markup and root page reference</span></a>
+          <a href="../reports.html"><strong>reports.html</strong><span>Search, filter, card, drawer, and chat references</span></a>
+          <a href="../yourdata.html"><strong>yourdata.html</strong><span>Tabs, data table, selection, and export references</span></a>
+          <a href="../forecasting.html"><strong>forecasting.html</strong><span>Filter, popover, chart, and overlay references</span></a>
         </div>
         <p class="review-files-note"><strong>Changed:</strong> the plan and browser-review files. The approved pages are linked as evidence only.</p>
       </section>
@@ -652,9 +653,10 @@
         <div class="review-file-links">
           <a href="./DESIGN-SYSTEM-HANDOFF-PLAN.md"><strong>DESIGN-SYSTEM-HANDOFF-PLAN.md</strong><span>Updated block inventory and approval criteria</span></a>
           <a href="./design-system-plan.html"><strong>design-system-plan.html</strong><span>Browser review page structure and Step 5 content</span></a>
-          <a href="./reports.html"><strong>reports.html</strong><span>ApplicationShell, ReportsBrowser, ReportPreview, and AskMTM references</span></a>
-          <a href="./yourdata.html"><strong>yourdata.html</strong><span>SavedDataLibrary and ExportDrawer references</span></a>
-          <a href="./forecasting.html"><strong>forecasting.html</strong><span>ForecastFilter, ForecastWorkspace, and Assumptions references</span></a>
+          <a href="../index.html"><strong>index.html</strong><span>Canonical ApplicationShell reference</span></a>
+          <a href="../reports.html"><strong>reports.html</strong><span>ReportsBrowser, ReportPreview, and AskMTM references</span></a>
+          <a href="../yourdata.html"><strong>yourdata.html</strong><span>SavedDataLibrary and ExportDrawer references</span></a>
+          <a href="../forecasting.html"><strong>forecasting.html</strong><span>ForecastFilter, ForecastWorkspace, and Assumptions references</span></a>
         </div>
         <p class="review-files-note"><strong>Changed:</strong> the plan and browser-review files. Approved product pages are evidence only.</p>
       </section>
@@ -673,7 +675,7 @@
         </div>
         <div class="ownership-table block-table">
           <div class="ownership-row owner-head"><span>Block</span><span>Composed from</span><span>Reference page</span></div>
-          <div class="ownership-row"><strong>ApplicationShell</strong><span>Sidebar, navigation, account menu, topbar, language</span><span>Root / Reports</span></div>
+          <div class="ownership-row"><strong>ApplicationShell</strong><span>Sidebar, navigation, account menu, topbar, language</span><span><code>index.html</code> root</span></div>
           <div class="ownership-row"><strong>ReportsBrowser</strong><span>Search, filters, chips, view toggle, report cards/list</span><span>Reports</span></div>
           <div class="ownership-row"><strong>ReportPreview</strong><span>Drawer, header, content, resize/collapse controls</span><span>Reports</span></div>
           <div class="ownership-row"><strong>SavedDataLibrary</strong><span>Tabs, grouped panel, selection, table, bulk actions</span><span>YourData</span></div>
@@ -755,7 +757,7 @@
           <h2>Visual design-system library</h2>
           <p>Review the first browser-visible library built from the approved MTM system, components, states, and blocks.</p>
         </div>
-        <span class="status-badge">Approval required</span>
+        <span class="status-badge">Approved</span>
       </section>
 
       <section class="library-launch">
@@ -764,7 +766,7 @@
           <h3>MTM Design System Library</h3>
           <p>Foundations, controls, data, feedback, blocks, responsive behavior, and accessibility examples in one reference page.</p>
         </div>
-        <a href="./design-system-library.html">Open the visual library</a>
+        <a href="../handoff-docs/design-system-library.html">Open the visual library</a>
       </section>
 
       <section class="review-section review-files">
@@ -773,12 +775,13 @@
           <h2>Files created for Step 6</h2>
         </div>
         <div class="review-file-links">
-          <a href="./design-system-library.html"><strong>design-system-library.html</strong><span>Visual foundations, components, states, blocks, and accessibility examples</span></a>
-          <a href="./design-system-library.css"><strong>design-system-library.css</strong><span>Library layout and existing MTM visual treatments</span></a>
-          <a href="./tokens.css"><strong>tokens.css</strong><span>Token source used by the library</span></a>
-          <a href="./reports.html"><strong>reports.html</strong><span>Shell, search, filter, card, drawer, and chat source reference</span></a>
-          <a href="./yourdata.html"><strong>yourdata.html</strong><span>Tabs, selection, table, and export source reference</span></a>
-          <a href="./forecasting.html"><strong>forecasting.html</strong><span>Filter, chart, popover, and overlay source reference</span></a>
+          <a href="../handoff-docs/design-system-library.html"><strong>design-system-library.html</strong><span>Visual foundations, components, states, blocks, and accessibility examples</span></a>
+          <a href="../handoff-docs/design-system-library.css"><strong>design-system-library.css</strong><span>Library layout and existing MTM visual treatments</span></a>
+          <a href="../tokens.css"><strong>tokens.css</strong><span>Token source used by the library</span></a>
+          <a href="../index.html"><strong>index.html</strong><span>Canonical shell source reference</span></a>
+          <a href="../reports.html"><strong>reports.html</strong><span>Search, filter, card, drawer, and chat source reference</span></a>
+          <a href="../yourdata.html"><strong>yourdata.html</strong><span>Tabs, selection, table, and export source reference</span></a>
+          <a href="../forecasting.html"><strong>forecasting.html</strong><span>Filter, chart, popover, and overlay source reference</span></a>
         </div>
         <p class="review-files-note"><strong>Changed:</strong> the two new library files. Product pages and <code>tokens.css</code> are unchanged evidence sources.</p>
       </section>
@@ -815,9 +818,316 @@
         <label class="approval-choice"><input type="checkbox" /> Approved and proposed content is clearly distinguished.</label>
         <label class="approval-choice"><input type="checkbox" /> The library provides enough visual context without becoming a product page.</label>
         <label class="approval-choice"><input type="checkbox" /> Step 7 may map every approved page to this library.</label>
-        <div class="approval-note">
-          <strong>To approve in chat</strong>
-          <span>Write: “Approve Step 6” or describe the library changes needed.</span>
+        <div class="approval-note approved">
+          <strong>Step 6 approved</strong>
+          <span>The visual library is approved and Step 7 mapping is now available for review.</span>
+        </div>
+      </section>
+
+      <section class="review-hero" id="step-7">
+        <div>
+          <p class="eyebrow">Step 7 review</p>
+          <h2>Approved-page mapping</h2>
+          <p>Trace Dashboard, Reports, YourData, and Forecasting to canonical shell markup, shared blocks, components, tokens, and explicit page-only behavior.</p>
+        </div>
+        <span class="status-badge">Approved</span>
+      </section>
+
+      <section class="library-launch">
+        <div>
+          <span class="status-label approved">Local review</span>
+          <h3>Page-to-system map</h3>
+          <p>Four approved routed pages, four canonical references, and documented exceptions in one implementation trace.</p>
+        </div>
+        <a href="./design-system-page-map.html">Open the page map</a>
+      </section>
+
+      <section class="review-section review-files">
+        <div class="section-heading">
+          <p class="eyebrow">Review files</p>
+          <h2>Files created for Step 7</h2>
+        </div>
+        <div class="review-file-links">
+          <a href="./design-system-page-map.html"><strong>design-system-page-map.html</strong><span>Dashboard, Reports, YourData, and Forecasting traceability</span></a>
+          <a href="./design-system-page-map.css"><strong>design-system-page-map.css</strong><span>Responsive page-map presentation</span></a>
+          <a href="../index.html"><strong>index.html</strong><span>Canonical ApplicationShell markup source</span></a>
+          <a href="../reports.css"><strong>reports.css</strong><span>Shared shell geometry and responsive behavior</span></a>
+        </div>
+        <p class="review-files-note"><strong>Changed:</strong> plan and mapping files only. Approved product pages remain unchanged.</p>
+      </section>
+
+      <section class="summary-grid compact-summary">
+        <article class="summary-card"><span>Approved pages</span><strong>4</strong><p>Dashboard, Reports, YourData, Forecasting.</p></article>
+        <article class="summary-card"><span>Shell source</span><strong>Root</strong><p><code>index.html</code> owns canonical shell markup.</p></article>
+        <article class="summary-card"><span>Mapped blocks</span><strong>9</strong><p>Every block resolves to an approved route.</p></article>
+        <article class="summary-card"><span>Product pages changed</span><strong>0</strong><p>Step 7 documents existing approved behavior.</p></article>
+      </section>
+
+      <section class="review-section approval-section">
+        <div class="section-heading">
+          <p class="eyebrow">Step 7 approval</p>
+          <h2>What you are approving</h2>
+          <p>Approval means each visible region has a traceable reusable reference or an explicit page-only rule, and Step 8 may package implementation-neutral assets.</p>
+        </div>
+        <label class="approval-choice"><input type="checkbox" /> Every approved routed page is mapped.</label>
+        <label class="approval-choice"><input type="checkbox" /> Canonical component and source locations are unambiguous.</label>
+        <label class="approval-choice"><input type="checkbox" /> <code>index.html</code> owns the shell source while other routes keep required rendered copies.</label>
+        <label class="approval-choice"><input type="checkbox" /> Reports, YourData, and Forecasting exceptions remain page-owned.</label>
+        <label class="approval-choice"><input type="checkbox" /> Step 8 may package tokens, fonts, icons, and imagery without changing product pages.</label>
+        <div class="approval-note approved">
+          <strong>Step 7 approved</strong>
+          <span>Every approved route is mapped; Step 8 may package tokens, fonts, icons, and imagery.</span>
+        </div>
+      </section>
+
+      <section class="review-hero" id="step-8">
+        <div>
+          <p class="eyebrow">Step 8 review</p>
+          <h2>Implementation-neutral asset package</h2>
+          <p>Review the portable token contract, active fonts, semantic SVG inventory, report imagery, usage rules, and licensing follow-ups.</p>
+        </div>
+        <span class="status-badge">Approved</span>
+      </section>
+
+      <section class="library-launch">
+        <div>
+          <span class="status-label approved">Local review</span>
+          <h3>MTM Asset Package 0.1.0</h3>
+          <p>Tokens, three Roboto weights, 19 active SVGs, 15 raster content files, and the rules needed to replace them safely.</p>
+        </div>
+        <a href="./design-system-package.html">Open the asset package</a>
+      </section>
+
+      <section class="review-section review-files">
+        <div class="section-heading">
+          <p class="eyebrow">Review files</p>
+          <h2>Files created for Step 8</h2>
+        </div>
+        <div class="review-file-links">
+          <a href="./design-system-package.html"><strong>design-system-package.html</strong><span>Browser review for tokens, fonts, icons, imagery, and rules</span></a>
+          <a href="./design-system-package.css"><strong>design-system-package.css</strong><span>Responsive package-review presentation</span></a>
+          <a href="../design-tokens.json"><strong>design-tokens.json</strong><span>Portable DTCG-compatible token handoff</span></a>
+          <a href="../tokens.css"><strong>tokens.css</strong><span>Current approved generated browser CSS output</span></a>
+          <a href="../public/assets/"><strong>public/assets/</strong><span>Approved source binaries and local font files</span></a>
+        </div>
+        <p class="review-files-note"><strong>Unchanged:</strong> product pages and binaries in <code>public/assets/</code>. This step packages references rather than creating duplicate assets.</p>
+      </section>
+
+      <section class="summary-grid compact-summary">
+        <article class="summary-card"><span>Portable token groups</span><strong>7</strong><p>Implementation-neutral token categories.</p></article>
+        <article class="summary-card"><span>Active fonts</span><strong>3</strong><p>Roboto 400, 500, and 700.</p></article>
+        <article class="summary-card"><span>Active SVGs</span><strong>19</strong><p>Identity, navigation, language, and controls.</p></article>
+        <article class="summary-card"><span>Raster content</span><strong>15</strong><p>Report covers and preview fixtures.</p></article>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">01 / Package boundaries</p>
+          <h2>What the developer receives</h2>
+        </div>
+        <ol class="gap-list">
+          <li><strong>Portable token contract</strong><p><code>design-tokens.json</code> expresses semantic groups without choosing an ASP.NET transformation tool.</p></li>
+          <li><strong>Approved browser output</strong><p><code>tokens.css</code> remains the working reference for the existing static prototype and its complete type recipes.</p></li>
+          <li><strong>One semantic asset inventory</strong><p>Generated filenames map to stable roles, with sizing, accessibility, and replacement rules in the manifest.</p></li>
+          <li><strong>Explicit exclusions</strong><p>Unused SVGs, variants, archive pages, and Source Serif are not part of the active handoff.</p></li>
+          <li><strong>Licensing follow-up</strong><p>Roboto includes its OFL notice; ownership records for logo, icon, avatar, and report content still require verification.</p></li>
+        </ol>
+      </section>
+
+      <section class="review-section approval-section">
+        <div class="section-heading">
+          <p class="eyebrow">Step 8 approval</p>
+          <h2>What you are approving</h2>
+          <p>Approval means the package contains the right approved assets and rules so Step 9 may write the final handoff guide.</p>
+        </div>
+        <label class="approval-choice"><input type="checkbox" /> The portable token JSON and generated CSS roles are clear.</label>
+        <label class="approval-choice"><input type="checkbox" /> Roboto is the only active handoff typeface.</label>
+        <label class="approval-choice"><input type="checkbox" /> The SVG and raster inventory covers the approved pages.</label>
+        <label class="approval-choice"><input type="checkbox" /> Icon sizing, accessibility, naming, and replacement rules are sufficient.</label>
+        <label class="approval-choice"><input type="checkbox" /> Unused assets and incomplete licensing remain explicit follow-up items.</label>
+        <label class="approval-choice"><input type="checkbox" /> Step 9 may define the quick-start and complete handoff documentation.</label>
+        <div class="approval-note approved">
+          <strong>Step 8 approved</strong>
+          <span>The portable assets are ready; Step 9 documents how developers use them.</span>
+        </div>
+      </section>
+
+      <section class="review-hero" id="step-9">
+        <div>
+          <p class="eyebrow">Step 9 review</p>
+          <h2>Developer handoff documentation</h2>
+          <p>Use one concise guide to move from tokens and visual specimens to canonical pages, reusable contracts, assets, and accessibility acceptance.</p>
+        </div>
+        <span class="status-badge">Approved</span>
+      </section>
+
+      <section class="library-launch">
+        <div>
+          <span class="status-label approved">Local handoff</span>
+          <h3>DESIGN-SYSTEM.md</h3>
+          <p>Quick start, canonical files, complete component and block indexes, implementation boundary, page map, accessibility checklist, and change log.</p>
+        </div>
+        <a href="../handoff-docs/DESIGN-SYSTEM.md">Open the handoff guide</a>
+      </section>
+
+      <section class="review-section review-files">
+        <div class="section-heading">
+          <p class="eyebrow">Review files</p>
+          <h2>Files completed for Step 9</h2>
+        </div>
+        <div class="review-file-links">
+          <a href="../handoff-docs/DESIGN-SYSTEM.md"><strong>DESIGN-SYSTEM.md</strong><span>Complete implementation-neutral handoff index and reusable contracts</span></a>
+          <a href="../AGENTS.md"><strong>AGENTS.md</strong><span>Links future Copilot sessions to the handoff guide</span></a>
+          <a href="../handoff-docs/design-system-library.html"><strong>design-system-library.html</strong><span>Visual specimens; canonical pages fill the remaining composition references</span></a>
+          <a href="./design-system-page-map.html"><strong>design-system-page-map.html</strong><span>Trace every route to the system contract and exceptions</span></a>
+        </div>
+        <p class="review-files-note"><strong>Coverage rule:</strong> every reusable item has a written contract, with either an isolated specimen or a canonical approved-page visual reference.</p>
+      </section>
+
+      <section class="summary-grid compact-summary">
+        <article class="summary-card"><span>Component contracts</span><strong>Complete</strong><p>Every approved reusable control and pattern is named.</p></article>
+        <article class="summary-card"><span>Block contracts</span><strong>9</strong><p>All MTM product compositions are indexed.</p></article>
+        <article class="summary-card"><span>ASP.NET code</span><strong>0</strong><p>Implementation mechanism remains developer-owned.</p></article>
+        <article class="summary-card"><span>Accessibility</span><strong>Checklist</strong><p>Keyboard, focus, status, naming, contrast, and responsive checks.</p></article>
+      </section>
+
+      <section class="review-section approval-section">
+        <div class="section-heading">
+          <p class="eyebrow">Step 9 approval</p>
+          <h2>Documentation result</h2>
+          <p>The handoff has one entry point and a complete contract index without pretending the static library is a production component runtime.</p>
+        </div>
+        <label class="approval-choice"><input type="checkbox" /> The quick-start path is clear.</label>
+        <label class="approval-choice"><input type="checkbox" /> Every approved component and block has a reusable contract.</label>
+        <label class="approval-choice"><input type="checkbox" /> Canonical sources, page maps, tokens, and assets are indexed.</label>
+        <label class="approval-choice"><input type="checkbox" /> Application behavior remains outside the design-system contract.</label>
+        <label class="approval-choice"><input type="checkbox" /> The accessibility checklist is sufficient for developer acceptance.</label>
+        <div class="approval-note approved">
+          <strong>Step 9 approved</strong>
+          <span>The developer handoff is complete enough for package validation.</span>
+        </div>
+      </section>
+
+      <section class="review-hero" id="step-10">
+        <div>
+          <p class="eyebrow">Step 10 review</p>
+          <h2>Package validation</h2>
+          <p>Verify ownership, reusable coverage, token and asset references, accessibility contracts, and documented follow-up risk without changing approved product pages.</p>
+        </div>
+        <span class="status-badge">Review required</span>
+      </section>
+
+      <section class="library-launch">
+        <div>
+          <span class="status-label approved">Validation complete</span>
+          <h3>One accessibility decision remains</h3>
+          <p>References and reusable coverage pass. White product-pill text fails normal-text contrast and requires a design-approved treatment before the package is called accessibility-complete.</p>
+        </div>
+        <a href="../VALIDATION-REPORT.md">Open the validation report</a>
+      </section>
+
+      <section class="review-section review-files">
+        <div class="section-heading">
+          <p class="eyebrow">Validation evidence</p>
+          <h2>Checks completed</h2>
+        </div>
+        <div class="review-file-links">
+          <a href="../VALIDATION-REPORT.md"><strong>VALIDATION-REPORT.md</strong><span>Automated checks, coverage, accessibility review, and findings</span></a>
+          <a href="../handoff-docs/DESIGN-SYSTEM.md"><strong>DESIGN-SYSTEM.md</strong><span>Complete component and block contract index</span></a>
+          <a href="../design-tokens.json"><strong>design-tokens.json</strong><span>Portable token JSON</span></a>
+          <a href="../public/assets/"><strong>public/assets/</strong><span>Active source files and font licenses</span></a>
+        </div>
+      </section>
+
+      <section class="summary-grid compact-summary">
+        <article class="summary-card"><span>Reference checks</span><strong>Pass</strong><p>Plan, library, page-map, package, token, and asset links.</p></article>
+        <article class="summary-card"><span>Reusable coverage</span><strong>Pass</strong><p>Every approved repeated UI item has a contract or page exception.</p></article>
+        <article class="summary-card"><span>Application edits</span><strong>0</strong><p>Approved product pages stayed unchanged.</p></article>
+        <article class="summary-card"><span>Follow-up findings</span><strong>4</strong><p>Licensing, contrast decision, runtime boundary, and implementation testing.</p></article>
+      </section>
+
+      <section class="review-section approval-section">
+        <div class="section-heading">
+          <p class="eyebrow">Step 10 approval</p>
+          <h2>Validation result</h2>
+          <p>The package structure is complete. Step 11 can be finalized after the product-pill contrast treatment is approved and revalidated.</p>
+        </div>
+        <label class="approval-choice"><input type="checkbox" /> Repeated UI is owned by a component or explicit page exception.</label>
+        <label class="approval-choice"><input type="checkbox" /> Token, naming, responsive, asset, and page-reference consistency checks pass.</label>
+        <label class="approval-choice"><input type="checkbox" /> The remaining risks are documented without blocking the handoff.</label>
+        <label class="approval-choice"><input type="checkbox" /> Keep the existing pill colors and the contrast treatment as an explicit future decision.</label>
+        <div class="approval-note approved">
+          <strong>Step 10 complete</strong>
+          <span>The contrast issue remains documented and does not silently change the approved palette.</span>
+        </div>
+      </section>
+
+      <section class="review-hero" id="step-11">
+        <div>
+          <p class="eyebrow">Step 11 review</p>
+          <h2>Governance and final local package</h2>
+          <p>Define how the system changes after handoff without allowing page-specific code or an unreviewed experiment to become the new source of truth.</p>
+        </div>
+        <span class="status-badge">Complete locally</span>
+      </section>
+
+      <section class="library-launch">
+        <div>
+          <span class="status-label approved">Package 0.1.0 review</span>
+          <h3>MTM design system is ready for local handoff</h3>
+          <p>The entry point, visual library, page map, tokens, assets, and validation report are connected. Publishing and deployment still require separate approval.</p>
+        </div>
+        <a href="../handoff-docs/DESIGN-SYSTEM.md">Open the design system</a>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">01 / Lightweight process</p>
+          <h2>How a system change is accepted</h2>
+        </div>
+        <ol class="gap-list">
+          <li><strong>1. Propose</strong><p>State the need, affected pages, and whether this is a new item, extension, or exception.</p></li>
+          <li><strong>2. Review visually</strong><p>Show the default and affected states in the local reference.</p></li>
+          <li><strong>3. Review accessibility</strong><p>Check keyboard, focus, naming, contrast, responsive behavior, and status announcements.</p></li>
+          <li><strong>4. Approve and version</strong><p>Record the accepted change and assign a patch, minor, or major version.</p></li>
+          <li><strong>5. Migrate</strong><p>Update canonical references, affected pages, and migration notes together.</p></li>
+        </ol>
+      </section>
+
+      <section class="summary-grid compact-summary">
+        <article class="summary-card"><span>Patch</span><strong>Fix</strong><p>No intended visual or behavior change.</p></article>
+        <article class="summary-card"><span>Minor</span><strong>Add</strong><p>Compatible component, block, variant, token, or asset.</p></article>
+        <article class="summary-card"><span>Major</span><strong>Break</strong><p>Renamed/removed token or contract/behavior change.</p></article>
+        <article class="summary-card"><span>Publication</span><strong>Separate</strong><p>Step 11 does not authorize push or deployment.</p></article>
+      </section>
+
+      <section class="review-section">
+        <div class="section-heading">
+          <p class="eyebrow">02 / Final package</p>
+          <h2>What the developer receives</h2>
+        </div>
+        <div class="review-file-links">
+          <a href="../handoff-docs/DESIGN-SYSTEM.md"><strong>DESIGN-SYSTEM.md</strong><span>Concise entry point and governance rules</span></a>
+          <a href="../handoff-docs/design-system-library.html"><strong>design-system-library.html</strong><span>Visual components, states, and foundations</span></a>
+          <a href="./design-system-page-map.html"><strong>design-system-page-map.html</strong><span>Approved page traceability and exceptions</span></a>
+          <a href="./design-system-package.html"><strong>design-system-package.html</strong><span>Tokens, assets, and usage review</span></a>
+          <a href="../VALIDATION-REPORT.md"><strong>VALIDATION-REPORT.md</strong><span>Validation findings and open design decision</span></a>
+        </div>
+      </section>
+
+      <section class="review-section approval-section">
+        <div class="section-heading">
+          <p class="eyebrow">Step 11 result</p>
+          <h2>Governance complete</h2>
+          <p>The local design-system package is complete. The current product-pill palette remains approved, while its text contrast treatment stays explicitly open for a later design decision.</p>
+        </div>
+        <label class="approval-choice"><input type="checkbox" /> The contribution and review process is concise.</label>
+        <label class="approval-choice"><input type="checkbox" /> Versioning distinguishes patch, minor, and major changes.</label>
+        <label class="approval-choice"><input type="checkbox" /> Local completion does not authorize publishing or deployment.</label>
+        <label class="approval-choice"><input type="checkbox" /> Page-specific code remains page-specific until separately approved as reusable.</label>
+        <div class="approval-note approved">
+          <strong>All 11 steps complete locally</strong>
+          <span>Package 0.1.0 is ready for local handoff; external sharing still requires separate approval.</span>
         </div>
       </section>
     </main>

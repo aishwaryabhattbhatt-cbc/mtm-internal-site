@@ -142,7 +142,7 @@
   /*
    * Typography recipes: use font + tracking together, and case for action/overline roles.
    * Each named line height is a text line box, not a component height. Values preserve
-   * the Reports page, with near-identical labels consolidated. See TYPOGRAPHY.md for examples.
+   * the Reports page, with near-identical labels consolidated. See handoff-docs/TYPOGRAPHY.md for examples.
    */
 
   /* Top-bar page heading; not report-card or panel headings. */

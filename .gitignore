@@ -22,3 +22,5 @@ logs/
 
 # Personal design-process journal; never publish or force-add.
 /DESIGN-JOURNAL.local.md
+/AGENTS.md
+/CLAUDE.md

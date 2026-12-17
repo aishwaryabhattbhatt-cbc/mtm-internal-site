@@ -126,8 +126,8 @@ Do not batch later steps or treat approval of one artifact as approval to procee
 - `reports.html`, `reports.css`, `reports.js`
 - `yourdata.html`, `yourdata.css`, `yourdata.js`
 - `forecasting.html`, `forecasting.css`, `forecasting.js`
-- `tokens.css`
-- `TYPOGRAPHY.md`
+- `../tokens.css`
+- `../handoff-docs/TYPOGRAPHY.md`
 
 ### Approval requested
 
@@ -167,9 +167,9 @@ Approve these decisions to unlock **Step 2 only**:
 
 | Decision | Canonical reference | Rule |
 | --- | --- | --- |
-| Foundation tokens | `tokens.css` | One semantic source owns each value. |
-| Typography usage | `TYPOGRAPHY.md` and `tokens.css` | Select recipes by purpose, not font size. |
-| Global shell | Approved root / Reports shell | Sidebar and top-bar geometry are shared across built pages. |
+| Foundation tokens | `../tokens.css` | One semantic source owns each value. |
+| Typography usage | `../handoff-docs/TYPOGRAPHY.md` and `../tokens.css` | Select recipes by purpose, not font size. |
+| Global shell | `index.html` plus `reports.css` | The root page owns canonical shell markup; routed pages keep local rendered copies. |
 | Search and filtering | Reports | Reports owns the common pattern; Forecasting may use a dense domain variant. |
 | Tabs and data tables | YourData | Canonical interaction and responsive references. |
 | Chart workspace | Forecasting | Page/domain-specific until another chart page requires reuse. |
@@ -207,11 +207,11 @@ Typography responsiveness: keep approved internal-app font sizes and compact pag
 
 ### Recommendation
 
-Keep `tokens.css` as the primary source of truth for now. Do not introduce a new design-token framework, generator, or wholesale rename. The developer handoff can document a small public token API and export it later only if the ASP.NET team needs machine-readable values.
+Keep `../tokens.css` as the primary source of truth for now. Do not introduce a new design-token framework, generator, or wholesale rename. The developer handoff can document a small public token API and export it later only if the ASP.NET team needs machine-readable values.
 
 ### What Step 3 will produce
 
-- A clearer `tokens.css` with two visible sections: **developer-facing semantic tokens** and **internal recipe primitives**.
+- A clearer `../tokens.css` with two visible sections: **developer-facing semantic tokens** and **internal recipe primitives**.
 - A short token guide explaining which tokens developers may use directly and which values only support the 17 typography recipes.
 - A small approved cleanup list: eight unused declarations to remove, a limited set of duplicate roles to consolidate, and missing accessibility/state roles to add.
 - A before/after token inventory and visual regression check. No visual or accessibility change is approved by the plan itself.
@@ -310,7 +310,7 @@ Keep **internal recipe primitives** behind complete type recipes: font sizes, we
 
 Approve these decisions to unlock **Step 4 only**:
 
-- [x] `tokens.css` remains the primary source and is not duplicated into a competing token framework.
+- [x] `../tokens.css` remains the primary source and is not duplicated into a competing token framework.
 - [x] The six-pass cleanup sequence is the right process.
 - [x] Unused tokens are removed only after reference checking.
 - [x] WCAG color pairs are fixed before the token set is finalized.
@@ -433,7 +433,7 @@ Define the smallest set of MTM-specific compositions needed to demonstrate the s
 
 | Block | Composed from | Page reference |
 | --- | --- | --- |
-| ApplicationShell | Sidebar, NavigationItem, AccountMenu, Topbar, LanguageSelector | Root / Reports |
+| ApplicationShell | Sidebar, NavigationItem, AccountMenu, Topbar, LanguageSelector | `index.html` root |
 | ReportsBrowser | Search, Filter pattern, Chip, ReportCard / ReportListItem, view toggle | Reports |
 | ReportPreview | Drawer, header, preview content, resize/collapse controls | Reports |
 | SavedDataLibrary | Tabs, grouped detail panel, selection, DataTable, bulk actions | YourData |
@@ -507,7 +507,7 @@ Approve these decisions to unlock **Step 6 and the first visible library**:
 - [x] Future additions follow a reviewable proposed-then-approved process.
 - [x] The visual library is a static design reference, not an ASP.NET implementation.
 
-**Step 5 approved:** Begin the visual library in Step 6. The later handoff includes a concise `DESIGN-SYSTEM.md` linked from `AGENTS.md`.
+**Step 5 approved:** Begin the visual library in Step 6. The later handoff includes a concise `../handoff-docs/DESIGN-SYSTEM.md` linked from `../AGENTS.md`.
 
 ## Step 6 review — Visual design-system library
 
@@ -541,8 +541,8 @@ Approval of Step 6 means the visual reference is clear enough to use for page ma
 
 ### Visual deliverable
 
-- `design-system-library.html`
-- `design-system-library.css`
+- `../handoff-docs/design-system-library.html`
+- `../handoff-docs/design-system-library.css`
 
 ### Approval requested
 
@@ -551,6 +551,170 @@ Approval of Step 6 means the visual reference is clear enough to use for page ma
 - [x] Resolved and pending decisions are clearly distinguished.
 - [x] The library provides enough visual context without becoming a product page.
 - [x] Step 7 may map every approved page to this library.
+
+## Step 7 review — Approved-page mapping
+
+### Status
+
+**Approved. Step 8 may package implementation-neutral assets.**
+
+### Scope
+
+Map Dashboard, Reports, YourData, and Forecasting from every visible screen region to a shared block, component, token group, or documented page-only rule.
+
+### Canonical source rule
+
+- `index.html` owns the canonical ApplicationShell markup.
+- `reports.css` owns the shared shell geometry and responsive behavior.
+- Reports, YourData, and Forecasting keep local rendered copies of the shell because they are static routed pages; they do not become shell sources.
+- Reports remains canonical only for report browsing, preview, download, and Ask MTM behavior.
+- Page-only content and behavior are documented exceptions, not automatic system candidates.
+
+### Visual deliverable
+
+- `design-system-page-map.html`
+- `design-system-page-map.css`
+
+### Approval gate
+
+Approval of Step 7 means every approved page has a traceable implementation reference and explicit exceptions, so Step 8 may package implementation-neutral assets without changing product pages.
+
+### Approval requested
+
+- [x] Every approved routed page is mapped.
+- [x] Canonical component and source locations are unambiguous.
+- [x] `index.html` owns the shell source and routed pages retain only required rendered copies.
+- [x] Reports, YourData, and Forecasting exceptions remain page-owned.
+- [x] Step 8 may package tokens, fonts, icons, and imagery without changing product pages.
+
+## Step 8 review — Implementation-neutral asset package
+
+### Status
+
+**Approved. Step 9 documentation may begin.**
+
+### Scope
+
+Package the approved tokens, fonts, interface SVGs, report content references, asset rules, and licensing follow-ups without duplicating binaries or changing product pages.
+
+### Package contents
+
+1. `../design-tokens.json`: portable DTCG-compatible token handoff.
+2. `../tokens.css`: current approved browser CSS output, including local Roboto declarations.
+3. `design-system-package.html` and `design-system-package.css`: browser review and asset usage rules.
+4. `public/assets/`: the existing source binaries; Step 8 does not copy or relocate them.
+
+### Package boundaries
+
+- Active scope is Dashboard, Reports, YourData, and Forecasting.
+- Roboto 400, 500, and 700 are the only active handoff fonts.
+- Interface SVGs are mapped by semantic role; generated filenames remain stable IDs.
+- Report covers and preview pages are content fixtures, not reusable UI assets.
+- Archived, variant, and unused assets remain outside the package.
+- Roboto licensing is recorded; logo, icon, avatar, and report-content origin records remain follow-up items.
+
+### Approval gate
+
+Approval of Step 8 means the token and asset package is clear enough to write the final handoff guide. It does not publish the package or change application behavior.
+
+### Approval requested
+
+- [x] The portable token JSON and generated CSS roles are clear.
+- [x] Roboto is the only active handoff typeface.
+- [x] The SVG and raster inventory covers the approved pages.
+- [x] Icon sizing, accessibility, naming, and replacement rules are sufficient.
+- [x] Unused assets and incomplete licensing remain explicit follow-up items.
+- [x] Step 9 may define the quick-start and complete handoff documentation.
+
+## Step 9 review — Handoff documentation
+
+### Status
+
+**Approved for validation. Step 10 may verify the completed package.**
+
+### Deliverable
+
+`../handoff-docs/DESIGN-SYSTEM.md` provides the quick-start guide, canonical references, implementation boundary, token reference, complete component contracts, block index, page map, accessibility checklist, and change log. `../AGENTS.md` links to it as the future Copilot handoff entry point.
+
+### Coverage rule
+
+A reusable item can have either an isolated visual specimen or a canonical approved-page visual reference, but it must have a written contract. This resolves the difference between the static catalog and the complete implementation-neutral handoff.
+
+### Approval requested
+
+- [x] The quick-start path is clear.
+- [x] Every approved component and block has a reusable contract.
+- [x] Canonical sources, page maps, tokens, and assets are indexed.
+- [x] The ASP.NET implementation boundary is explicit.
+- [x] The accessibility checklist is sufficient for developer acceptance.
+- [x] Step 10 may validate the package and record non-blocking findings.
+
+## Step 10 review — Package validation
+
+### Status
+
+**Validation complete with one accessibility design decision required.**
+
+### Deliverable
+
+`VALIDATION-REPORT.md` records package checks, component coverage, accessibility review, resolved issues, and four explicit follow-up findings.
+
+### Result
+
+- Portable token JSON, page-map, asset, component, block, and local-reference checks pass.
+- No product page was changed during Steps 8-10.
+- The visual library is correctly treated as a reference, not an ASP.NET runtime.
+- White text on the Adult, Junior, and Newcomers pill colors fails normal-text contrast. The colors remain unchanged until the treatment is approved.
+- Asset origin/licensing and future implementation accessibility testing remain follow-up items.
+
+### Approval requested
+
+- [x] Repeated UI is owned by a component or explicit page exception.
+- [x] Token, naming, responsive, asset, and page-reference consistency checks pass.
+- [x] Remaining risks are documented without blocking the handoff.
+- [x] Keep the approved product-pill colors unchanged and record the contrast treatment as an explicit future decision.
+
+## Step 11 review — Governance and final local package
+
+### Status
+
+**Complete locally. No publication or deployment is authorized.**
+
+### Governance
+
+1. **Propose** a system change with the need, affected pages, and scope.
+2. **Review visually** with default and affected states in the local reference.
+3. **Review accessibility** for keyboard, focus, naming, contrast, responsive behavior, and status announcements.
+4. **Approve and version** with a patch, minor, or major package change.
+5. **Migrate** canonical references, affected pages, and migration notes together.
+
+### Versioning
+
+- Patch: correction without intended visual or behavior change.
+- Minor: compatible new component, block, variant, token, or asset.
+- Major: breaking renamed/removed token, changed contract, or visual/behavior change.
+
+### Current package
+
+- Version: `0.1.0` review
+- Entry point: `../handoff-docs/DESIGN-SYSTEM.md`
+- Visual reference: `../handoff-docs/design-system-library.html`
+- Page reference: `design-system-page-map.html`
+- Tokens: `../tokens.css` and `../design-tokens.json`
+- Assets: `public/assets/`
+- Validation: `VALIDATION-REPORT.md`
+
+### Outstanding design decision
+
+Keep the current Adult, Junior, and Newcomers product-pill colors unchanged. Before the system is described as accessibility-complete, approve and revalidate a compliant text/color treatment.
+
+### Approval gate
+
+- [x] The contribution and review process is concise.
+- [x] Versioning distinguishes patch, minor, and major changes.
+- [x] Local completion does not authorize publishing, pushing, deployment, or external handoff.
+- [x] Page-specific code remains page-specific until separately approved as reusable.
+- [x] The product-pill contrast issue remains visible as an open design decision.
 
 ## Todos
 
@@ -566,7 +730,7 @@ Approval of Step 6 means the visual reference is clear enough to use for page ma
    - Distinguish system-wide rules from Reports-, Forecasting-, YourData-, or Support-specific exceptions.
 
 3. **Normalize the token model**
-   - Review `tokens.css` for duplicate, overly specific, missing, and incorrectly named tokens.
+   - Review `../tokens.css` for duplicate, overly specific, missing, and incorrectly named tokens.
    - Organize tokens into semantic groups: color, typography, spacing, radius, border, elevation, motion, focus, grid, and breakpoints.
    - Create a platform-neutral DTCG-compatible JSON token source of truth.
    - Define generated CSS as an implementation output rather than the only token source.
@@ -602,8 +766,8 @@ Approval of Step 6 means the visual reference is clear enough to use for page ma
    - Include naming, versioning, licensing/origin, and replacement guidance where needed.
 
 9. **Define handoff documentation**
-   - Provide a quick-start guide, token reference, component index, block index, page map, asset manifest, accessibility checklist, and change log.
-   - Create a concise `DESIGN-SYSTEM.md` for future Copilot sessions and link it from `AGENTS.md`.
+   - Provide a quick-start guide, token reference, component index, block index, page map, accessibility checklist, and change log.
+   - Create a concise `../handoff-docs/DESIGN-SYSTEM.md` for future Copilot sessions and link it from `../AGENTS.md`.
    - Add a concise "implementation boundary" section stating that the developer chooses the ASP.NET component mechanism.
    - Add examples as HTML/CSS/JavaScript references only, not as production ASP.NET code.
 
